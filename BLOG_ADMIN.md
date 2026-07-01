@@ -28,6 +28,10 @@ The admin server binds to localhost only. Do not upload `tools/blog-admin` to Ho
 6. Click `Preview` to render the article locally.
 7. Click `Generate Static Site` to write deployable files.
 
+The `Title` field becomes the public article headline. Do not repeat the title as the first Markdown heading in the `Content` field unless you intentionally want that heading inside the article body.
+
+After any draft, publish, or schedule change, click `Generate Static Site` before uploading the site files. Saving a post updates the source JSON only; generating writes the public `blog/` files.
+
 ## Scheduling Behavior
 
 HostGator static hosting cannot safely publish future posts by itself without exposing future content or adding a backend. Scheduled posts become public when all three are true:
@@ -37,6 +41,8 @@ HostGator static hosting cannot safely publish future posts by itself without ex
 3. The static site is generated again and deployed.
 
 For automatic scheduling, use a local Windows scheduled task or another deployment job that runs the generator after the scheduled time, then uploads the generated static files.
+
+Future scheduled posts are intentionally excluded from `blog/index.html`, `blog/posts.json`, RSS, `sitemap.xml`, and generated post pages until the publish date has passed and the static site is generated again.
 
 ## Generated Public Files
 
@@ -84,6 +90,8 @@ Keep this local unless you have a specific reason to publish it:
 ```text
 tools/blog-admin/
 ```
+
+Do not add a public admin login, database, or WordPress install for this workflow. The intended setup is local editing plus static HostGator-friendly output.
 
 ## Source Content Backup
 

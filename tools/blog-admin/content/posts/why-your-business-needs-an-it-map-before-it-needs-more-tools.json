@@ -1,0 +1,22 @@
+{
+  "id": "a37d2474-3392-41a9-b6ec-5f5cd2db1f41",
+  "title": "Why Your Business Needs an IT Map Before It Needs More Tools",
+  "slug": "why-your-business-needs-an-it-map-before-it-needs-more-tools",
+  "status": "scheduled",
+  "author": "8 West IT, LLC",
+  "category": "Field Notes",
+  "tags": [
+    "Field Notes",
+    "planning",
+    "documentation",
+    "small business IT"
+  ],
+  "excerpt": "A simple IT map helps small businesses understand systems, vendors, access, and risk before spending money on more software.",
+  "coverImage": "",
+  "metaTitle": "Why Your Business Needs an IT Map Before More Tools",
+  "metaDescription": "A practical field note on using a simple IT map before buying more small business software or services.",
+  "content": "It is easy to solve an IT problem by adding another product. Sometimes that is the right move. But many small businesses already have more tools than they understand.\n\nAn IT map gives the owner a clearer picture before another subscription, device, or vendor is added.\n\n# What belongs on the map\n\nKeep it simple. The first version should show:\n\n- Internet, firewall, Wi-Fi, and key network equipment\n- Microsoft 365, email, domains, and DNS\n- Shared files, backups, and important cloud storage\n- Security tools, MFA, and administrator accounts\n- Vendors, renewal dates, and support contacts\n\nThis does not need to be a complicated diagram. A clean spreadsheet or one-page document is often enough.\n\n# Why it helps\n\nWith an IT map, support gets faster because the important details are not buried in someone's inbox. Planning gets easier because the owner can see where systems overlap. Security improves because stale accounts, unknown admins, and unowned vendors become easier to spot.\n\nThe map also helps decide when a new tool is truly needed. Sometimes the answer is better setup, better documentation, or removing an unused service.\n\n# Start small\n\nPick the five systems the business depends on most. Write down who owns each one, how support is reached, and what would happen if it stopped working tomorrow.\n\nThat is enough to begin making better IT decisions.",
+  "publishedAt": "2026-07-15T16:00:00.000Z",
+  "createdAt": "2026-07-01T17:06:11.925Z",
+  "updatedAt": "2026-07-01T17:08:45.244Z"
+}

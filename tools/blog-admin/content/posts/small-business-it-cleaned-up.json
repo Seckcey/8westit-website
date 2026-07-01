@@ -1,0 +1,22 @@
+{
+  "id": "starter-small-business-it-cleanup-checklist",
+  "title": "Small Business IT, Cleaned Up",
+  "slug": "small-business-it-cleaned-up",
+  "status": "published",
+  "author": "8 West IT, LLC",
+  "category": "Small Business IT",
+  "tags": [
+    "Small Business IT",
+    "Microsoft 365",
+    "security",
+    "documentation"
+  ],
+  "excerpt": "A practical way for small businesses to clean up accounts, devices, backups, and support paths without turning IT into a full-time distraction.",
+  "coverImage": "",
+  "metaTitle": "Small Business IT, Cleaned Up",
+  "metaDescription": "A practical small business IT cleanup plan for accounts, devices, backups, documentation, and support paths.",
+  "content": "Small business IT usually gets messy for normal reasons. A new laptop is added in a hurry. A former employee keeps showing up in a user list. The Wi-Fi password lives in someone's text messages. Backups were set up years ago, but nobody has tested a restore lately.\n\nThat does not mean the business needs a huge technology project. It usually needs a calm cleanup plan.\n\n# Start with what the business actually uses\n\nBefore buying another tool, make a short inventory of the systems that already matter:\n\n- Email and Microsoft 365 accounts\n- Workstations, laptops, tablets, and shared devices\n- Internet, Wi-Fi, firewall, and network equipment\n- Line-of-business software and vendor portals\n- File storage, backups, and shared folders\n- Security tools, MFA, and admin accounts\n\nThe goal is not paperwork for its own sake. The goal is to make support faster, reduce surprises, and help the owner know what is covered.\n\n# Clean up access first\n\nAccess cleanup is one of the highest-value IT improvements for a small team. Confirm every active account belongs to a real person or documented business process. Disable stale accounts. Require multi-factor authentication for email, admin portals, and remote access.\n\nThis is also a good time to separate daily user accounts from administrative accounts. Owners and managers should not have to remember every technical detail, but the business should know who has keys to important systems.\n\n# Check whether backups can actually restore\n\nA backup that has never been tested is only a hope. Pick one important file or folder and confirm it can be restored. Then write down where backups live, who receives alerts, and what should happen if a laptop fails or a cloud file is deleted.\n\nFor many small businesses, this one exercise exposes the gaps that matter most.\n\n# Document the support path\n\nWhen something breaks, the owner should not have to guess who to call. Keep a simple support map that lists the internet provider, Microsoft 365 tenant, domain/DNS provider, line-of-business vendors, security tools, and the internal person who approves changes.\n\n8 West IT helps small businesses turn that map into a practical support rhythm: cleaner accounts, clearer ownership, better documentation, and fewer avoidable emergencies.",
+  "publishedAt": "2026-07-01T17:06:11.657Z",
+  "createdAt": "2026-07-01T16:30:00.000Z",
+  "updatedAt": "2026-07-01T17:08:45.239Z"
+}

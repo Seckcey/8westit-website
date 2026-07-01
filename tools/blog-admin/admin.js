@@ -31,23 +31,21 @@ let posts = [];
 let currentOriginalSlug = '';
 let slugEditedManually = false;
 
-const starterContent = `# Small Business IT Cleanup Checklist
+const starterContent = `Start with a short, plain-language opening paragraph that explains the business problem and why it matters.
 
-Use this starter draft as a writing template, then replace it with your own article.
-
-## Start with accounts
+# Start with accounts
 
 - Confirm every user account has a clear owner.
 - Remove stale accounts that no longer belong to active staff.
 - Turn on multi-factor authentication for email and administrative access.
 
-## Review devices and backups
+# Review devices and backups
 
 - Confirm workstations are patched.
 - Document key network equipment.
 - Test whether important business data can actually be restored.
 
-## Document the support path
+# Document the support path
 
 Write down who handles email, internet, Wi-Fi, backups, security alerts, and vendor support. The goal is simple: reduce guesswork before something breaks.`;
 
