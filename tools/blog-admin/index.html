@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8 West IT Blog Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23061936'/%3E%3Cpath d='M17 44V20h8l7 11 7-11h8v24h-8V32l-5 8h-4l-5-8v12z' fill='%237ddcff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <header class="admin-header">
+      <div>
+        <p class="eyebrow">8 West IT</p>
+        <h1>Blog Admin</h1>
+      </div>
+      <div class="header-actions">
+        <button class="button button-secondary" type="button" data-preview-button>Preview</button>
+        <button class="button button-primary" type="button" data-generate-button>Generate Static Site</button>
+      </div>
+    </header>
+
+    <section class="status-strip" aria-live="polite">
+      <div>
+        <span data-total-posts>0</span>
+        <p>Total posts</p>
+      </div>
+      <div>
+        <span data-published-posts>0</span>
+        <p>Public now</p>
+      </div>
+      <div>
+        <span data-scheduled-posts>0</span>
+        <p>Scheduled</p>
+      </div>
+      <div>
+        <span data-draft-posts>0</span>
+        <p>Drafts</p>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <aside class="post-rail">
+        <div class="rail-header">
+          <h2>Posts</h2>
+          <button class="icon-button" type="button" aria-label="Create new post" title="Create new post" data-new-post>+</button>
+        </div>
+        <div class="post-list" data-post-list></div>
+      </aside>
+
+      <section class="editor-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Editor</p>
+            <h2 data-editor-title>New Post</h2>
+          </div>
+          <span class="save-state" data-save-state>Ready</span>
+        </div>
+
+        <form class="post-form" data-post-form>
+          <div class="field-grid two">
+            <label>
+              Title
+              <input name="title" type="text" autocomplete="off" required data-field="title">
+            </label>
+            <label>
+              Slug
+              <input name="slug" type="text" autocomplete="off" required data-field="slug">
+            </label>
+          </div>
+
+          <div class="field-grid four">
+            <label>
+              Status
+              <select name="status" data-field="status">
+                <option value="draft">Draft</option>
+                <option value="scheduled">Scheduled</option>
+                <option value="published">Published</option>
+              </select>
+            </label>
+            <label>
+              Publish Date
+              <input name="publishedAt" type="datetime-local" data-field="publishedAt">
+            </label>
+            <label>
+              Author
+              <input name="author" type="text" autocomplete="off" data-field="author">
+            </label>
+            <label>
+              Category
+              <input name="category" type="text" autocomplete="off" data-field="category">
+            </label>
+          </div>
+
+          <label>
+            Tags
+            <input name="tags" type="text" autocomplete="off" placeholder="Microsoft 365, security, networks" data-field="tags">
+          </label>
+
+          <label>
+            Excerpt
+            <textarea name="excerpt" rows="3" maxlength="260" data-field="excerpt"></textarea>
+          </label>
+
+          <div class="field-grid two">
+            <label>
+              Meta Title
+              <input name="metaTitle" type="text" maxlength="70" autocomplete="off" data-field="metaTitle">
+            </label>
+            <label>
+              Meta Description
+              <input name="metaDescription" type="text" maxlength="160" autocomplete="off" data-field="metaDescription">
+            </label>
+          </div>
+
+          <label>
+            Cover Image URL
+            <input name="coverImage" type="text" autocomplete="off" placeholder="/assets/example.webp" data-field="coverImage">
+          </label>
+
+          <label>
+            Content
+            <textarea class="content-editor" name="content" rows="18" data-field="content"></textarea>
+          </label>
+
+          <div class="editor-actions">
+            <button class="button button-secondary" type="button" data-save-draft>Save Draft</button>
+            <button class="button button-secondary" type="button" data-schedule>Schedule</button>
+            <button class="button button-secondary" type="submit">Save Changes</button>
+            <button class="button button-primary" type="button" data-publish-now>Publish Now</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="preview-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Preview</p>
+            <h2 data-preview-title>Post Preview</h2>
+          </div>
+        </div>
+        <article class="preview-article" data-preview></article>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

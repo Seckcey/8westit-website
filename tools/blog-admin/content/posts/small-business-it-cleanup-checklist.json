@@ -1,0 +1,21 @@
+{
+  "id": "starter-small-business-it-cleanup-checklist",
+  "title": "Small Business IT Cleanup Checklist",
+  "slug": "small-business-it-cleanup-checklist",
+  "status": "draft",
+  "author": "8 West IT, LLC",
+  "category": "Small Business IT",
+  "tags": [
+    "Microsoft 365",
+    "security",
+    "documentation"
+  ],
+  "excerpt": "A practical draft outline for a small business IT cleanup article.",
+  "coverImage": "",
+  "metaTitle": "Small Business IT Cleanup Checklist",
+  "metaDescription": "A practical draft outline for cleaning up accounts, devices, backups, and IT documentation.",
+  "content": "# Small Business IT Cleanup Checklist\n\nUse this starter draft as a writing template, then replace it with your own article.\n\n## Start with accounts\n\n- Confirm every user account has a clear owner.\n- Remove stale accounts that no longer belong to active staff.\n- Turn on multi-factor authentication for email and administrative access.\n\n## Review devices and backups\n\n- Confirm workstations are patched.\n- Document key network equipment.\n- Test whether important business data can actually be restored.\n\n## Document the support path\n\nWrite down who handles email, internet, Wi-Fi, backups, security alerts, and vendor support. The goal is simple: reduce guesswork before something breaks.",
+  "publishedAt": "",
+  "createdAt": "2026-07-01T16:30:00.000Z",
+  "updatedAt": "2026-07-01T16:48:27.975Z"
+}
