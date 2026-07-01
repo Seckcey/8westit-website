@@ -1,0 +1,11 @@
+{
+  "files.exclude": {
+    "web_app": true
+  },
+  "search.exclude": {
+    "web_app": true
+  },
+  "files.watcherExclude": {
+    "**/web_app/**": true
+  }
+}
