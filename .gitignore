@@ -32,3 +32,6 @@ Desktop.ini
 
 # OneDrive sync artifacts
 *.tmp
+
+#Mileposts file root
+web_app/
