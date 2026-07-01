@@ -1,50 +1,63 @@
 # 8 West IT Blog Admin
 
-This blog system keeps the public 8westit.com site static for HostGator. The local admin tool writes source posts under `tools/blog-admin/content/posts` and generates deployable HTML, JSON, RSS, and sitemap files under `blog/` plus `sitemap.xml`.
+This blog system keeps 8westit.com static for HostGator. The admin tool is local-only: it edits source JSON files under `tools/blog-admin/content/posts/` and generates public HTML, JSON, RSS, and sitemap files for upload.
 
-## Start the Local Admin
+Do not upload `tools/blog-admin/` to HostGator. Do not add a public admin login, database, or WordPress install for this workflow.
 
-From the website root:
+## Start The Admin Tool
+
+From the website root, run:
 
 ```powershell
 node tools/blog-admin/server.js
 ```
 
-Open:
+Open the local admin page:
 
 ```text
 http://127.0.0.1:8787
 ```
 
-The admin server binds to localhost only. Do not upload `tools/blog-admin` to HostGator unless you intentionally want the source/admin files on the server.
+The server binds to `127.0.0.1` only. Press `Ctrl+C` in the terminal to stop it.
 
-## Post Workflow
+## Create A Post
 
-1. Select an existing post or click the `+` button.
-2. Write the title, excerpt, metadata, tags, and Markdown content.
-3. Use `Save Draft` for unpublished work.
-4. Use `Schedule` with a future publish date.
-5. Use `Publish Now` to make a post eligible for the public static site immediately.
-6. Click `Preview` to render the article locally.
-7. Click `Generate Static Site` to write deployable files.
+1. Click the `+` button in the Posts rail.
+2. Enter the `Title`; the `Slug` will fill automatically.
+3. Fill in `Excerpt`, `Author`, `Category`, `Tags`, `Meta Title`, and `Meta Description`.
+4. Write the article body in the `Content` field using simple Markdown.
+5. Use `Preview` to check the local rendering.
 
-The `Title` field becomes the public article headline. Do not repeat the title as the first Markdown heading in the `Content` field unless you intentionally want that heading inside the article body.
+The `Title` field becomes the public article headline. Do not repeat the title as the first Markdown heading in `Content` unless that repeated heading should appear in the article body.
 
-After any draft, publish, or schedule change, click `Generate Static Site` before uploading the site files. Saving a post updates the source JSON only; generating writes the public `blog/` files.
+## Save A Draft
 
-## Scheduling Behavior
+1. Leave `Status` as `Draft`, or click `Save Draft`.
+2. Confirm the save state changes to `Saved`.
 
-HostGator static hosting cannot safely publish future posts by itself without exposing future content or adding a backend. Scheduled posts become public when all three are true:
+Drafts stay local in `tools/blog-admin/content/posts/`. Drafts are excluded from `blog/index.html`, `blog/posts.json`, `blog/rss.xml`, generated post pages, and `sitemap.xml`.
 
-1. The post status is `Scheduled`.
-2. The publish date/time has passed.
-3. The static site is generated again and deployed.
+## Schedule A Post
 
-For automatic scheduling, use a local Windows scheduled task or another deployment job that runs the generator after the scheduled time, then uploads the generated static files.
+1. Set `Status` to `Scheduled`.
+2. Set `Publish Date` to the intended local date and time.
+3. Click `Schedule`.
+4. Click `Generate Static Site` before deployment.
 
-Future scheduled posts are intentionally excluded from `blog/index.html`, `blog/posts.json`, RSS, `sitemap.xml`, and generated post pages until the publish date has passed and the static site is generated again.
+Future scheduled posts stay private until the scheduled time has passed and the static site is generated again. HostGator will not publish scheduled posts automatically by itself because this is a static site.
 
-## Generated Public Files
+## Publish Now
+
+1. Open the post.
+2. Click `Publish Now`.
+3. The tool sets `Status` to `Published` and updates `Publish Date` to the current time.
+4. Click `Generate Static Site`.
+
+Published posts appear publicly only after the generated files are uploaded to HostGator.
+
+## Regenerate Public Blog Files
+
+Click `Generate Static Site` in the admin header after any draft, schedule, publish, or edit action. This writes the public blog output and updates `sitemap.xml`.
 
 The generator writes:
 
@@ -53,52 +66,63 @@ blog/index.html
 blog/blog.js
 blog/posts.json
 blog/rss.xml
-blog/posts/<slug>/index.html
+blog/posts/<published-slug>/index.html
 sitemap.xml
 ```
 
-Only currently public posts are written into `blog/posts.json`, RSS, the blog listing, post pages, and `sitemap.xml`.
-
-## HostGator Deployment
-
-Upload the static website files needed for the public site:
+The generator also maintains this local tracking file:
 
 ```text
-index.html
-services.html
-service-area.html
-privacy.html
-404.html
-styles.css
-script.js
-analytics.js
-robots.txt
-sitemap.xml
-site.webmanifest
-assets/
-blog/
+blog/.generated-posts.json
 ```
 
-Do not upload or modify:
+That hidden tracking file is not required on HostGator.
+
+## Upload After Blog Changes
+
+Upload these generated public files after regenerating:
+
+```text
+blog/index.html
+blog/blog.js
+blog/posts.json
+blog/rss.xml
+blog/posts/
+sitemap.xml
+```
+
+Also upload any changed shared public assets that the post uses, such as files under `assets/`, `images/`, `css/`, `js/`, or changed root files like `styles.css`.
+
+## Keep Local Only
+
+Never upload these paths to HostGator public hosting:
 
 ```text
 web_app/
-```
-
-Keep this local unless you have a specific reason to publish it:
-
-```text
 tools/blog-admin/
+tools/blog-admin/content/posts/
+blog/.generated-posts.json
+.git/
+.vscode/
 ```
 
-Do not add a public admin login, database, or WordPress install for this workflow. The intended setup is local editing plus static HostGator-friendly output.
+Draft-only and scheduled source JSON files should remain local unless they are being backed up to a private storage location such as OneDrive. Do not place source drafts in HostGator `public_html`.
+
+## Blog Publishing Checklist
+
+1. Start the local admin tool with `node tools/blog-admin/server.js`.
+2. Create, draft, schedule, or publish the post.
+3. Click `Generate Static Site`.
+4. Confirm future scheduled posts are not listed in `blog/posts.json` or `sitemap.xml`.
+5. Upload only the public files listed in `DEPLOYMENT_MANIFEST.md`.
+6. Do not upload `tools/blog-admin/`, `web_app/`, draft JSON files, or source-only documents.
 
 ## Source Content Backup
 
-Back up this folder regularly:
+Back up this folder privately:
 
 ```text
 tools/blog-admin/content/posts/
 ```
 
-Each post is a JSON file. The owner should use the admin UI for normal editing rather than editing JSON by hand.
+Each post is stored as one JSON file. Use the admin UI for normal editing instead of editing JSON by hand.

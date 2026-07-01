@@ -15,6 +15,9 @@ DirectoryIndex index.html
   # Prefer non-www canonical domain
   RewriteCond %{HTTP_HOST} ^www\.8westit\.com$ [NC]
   RewriteRule ^ https://8westit.com%{REQUEST_URI} [L,R=301]
+
+  # Defense-in-depth: local tooling and app workspaces should never be public.
+  RewriteRule ^(tools|web_app)(/|$) - [R=404,L]
 </IfModule>
 
 # Custom 404 page
