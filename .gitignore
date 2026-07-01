@@ -1,34 +1,51 @@
-# Node dependencies
-node_modules/
+# 8 West IT Frontdoor Website Git Ignore
 
-# Build output
-dist/
-build/
+# ------------------------------------------------------------
+# DO NOT TRACK MILEPOST APP WORKSPACE
+# web_app is Claude's Milepost workspace.
+# It must not be edited, staged, committed, searched, or managed
+# as part of the 8 West IT frontdoor website repo.
+# ------------------------------------------------------------
+web_app/
+web_app/**
 
-# Environment files
+# Operating system junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Environment files and secrets
 .env
 .env.*
+*.key
+*.pem
+*.p12
+*.pfx
 
-# Local VS Code settings
-.vscode/settings.local.json
-
-# Log files
-*.log
-npm-debug.log*
-pnpm-debug.log*
-
-# Windows files
-Thumbs.db
-Desktop.ini
-
-# macOS
-.DS_Store
+# Node / frontend dependency folders and build outputs
+node_modules/
+.next/
+dist/
+build/
+coverage/
 
 # Temporary files
 *.tmp
 *.temp
-# Microsoft Office temp files
+*.bak
+*.old
+*.swp
+*.swo
 ~$*
 
-# OneDrive sync artifacts
-*.tmp
+# Browser/download temp files
+*.crdownload
+*.part
+
+# OneDrive / Office conflict junk
+*conflicted copy*
+*Conflict*
