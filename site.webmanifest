@@ -1,15 +1,25 @@
 {
   "name": "8 West IT, LLC",
   "short_name": "8 West IT",
+  "description": "Practical managed IT support, Microsoft 365 administration, network services, cybersecurity basics, and business technology support.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#061936",
+  "background_color": "#031022",
   "theme_color": "#061936",
+  "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "assets/favicon.svg",
+      "src": "/assets/avatar-primary.svg",
       "sizes": "any",
-      "type": "image/svg+xml"
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/avatar-light.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }
