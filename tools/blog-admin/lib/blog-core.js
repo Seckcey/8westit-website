@@ -560,6 +560,13 @@ function renderPostPage(post, relatedPosts) {
   const date = formatDisplayDate(post.publishedAt);
   const time = readingTime(post.content);
   const tags = (post.tags || []).map((tag) => `<span>${escapeHtml(tag)}</span>`).join('');
+  const coverImage = sanitizeAssetUrl(post.coverImage);
+  const coverImageAlt = cleanSingleLine(post.imageAlt || post.title);
+  const coverImageMarkup = coverImage
+    ? `<div class="blog-post-cover reveal delay-1">
+          <img src="${escapeAttr(coverImage)}" alt="${escapeAttr(coverImageAlt)}">
+        </div>`
+    : '';
   const contentHtml = markdownToHtml(post.content);
   const relatedMarkup = relatedPosts.length
     ? relatedPosts.map(renderBlogCard).join('\n')
@@ -580,6 +587,7 @@ function renderPostPage(post, relatedPosts) {
           </div>
           ${tags ? `<div class="blog-tags blog-post-tags">${tags}</div>` : ''}
         </div>
+        ${coverImageMarkup}
         <div class="hero-glow" aria-hidden="true"></div>
       </header>
 
