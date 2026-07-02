@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>8 West IT Blog</title>
+  <link>https://8westit.com/blog/</link>
+  <description>Practical IT guidance from 8 West IT.</description>
+  <language>en-us</language>
+  <item>
+    <title>Small Business IT, Cleaned Up</title>
+    <link>https://8westit.com/blog/posts/small-business-it-cleaned-up/</link>
+    <guid>https://8westit.com/blog/posts/small-business-it-cleaned-up/</guid>
+    <pubDate>Wed, 01 Jul 2026 17:06:11 GMT</pubDate>
+    <description>A practical way for small businesses to clean up accounts, devices, backups, and support paths without turning IT into a full-time distraction.</description>
+  </item>
+</channel>
+</rss>
