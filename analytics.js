@@ -1,107 +1,127 @@
 (function () {
   "use strict";
 
-  /*
-    8 West IT Frontdoor Analytics Readiness
+  const ANALYTICS_SCRIPT = "https://analytics.8westventures.com/script.js";
+  const WEBSITE_ID = "55ff5195-9059-495e-a2fc-5a707081404d";
+  const ALLOWED_HOSTS = ["8westit.com", "www.8westit.com"];
+  const pendingEvents = [];
 
-    This file is intentionally privacy-safe by default.
-
-    Google Analytics is NOT active unless a real GA4 Measurement ID is added.
-    Replace the placeholder below only after the GA4 property is created and
-    privacy review is complete.
-
-    Example GA4 Measurement ID format:
-    G-XXXXXXXXXX
-  */
-
-  const GA_MEASUREMENT_ID = "G-REPLACE-WITH-REAL-ID";
-
-  const analyticsEnabled =
-    typeof GA_MEASUREMENT_ID === "string" &&
-    GA_MEASUREMENT_ID.startsWith("G-") &&
-    GA_MEASUREMENT_ID !== "G-REPLACE-WITH-REAL-ID";
-
-  function loadGoogleTag(measurementId) {
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
-    document.head.appendChild(script);
-
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag() {
-      window.dataLayer.push(arguments);
-    };
-
-    window.gtag("js", new Date());
-    window.gtag("config", measurementId, {
-      anonymize_ip: true
-    });
+  function sourceArea(link) {
+    if (link.closest(".site-header")) return "primary_navigation";
+    if (link.closest(".hero")) return "hero";
+    if (link.closest("#services")) return "services";
+    if (link.closest("#milepost")) return "milepost";
+    if (link.closest("#security")) return "security";
+    if (link.closest("#contact") || link.closest(".contact")) return "contact";
+    if (link.closest(".site-footer")) return "footer";
+    return "page";
   }
 
-  function trackEvent(eventName, params) {
-    if (!analyticsEnabled || typeof window.gtag !== "function") {
+  function flushEvents() {
+    if (!window.umami || typeof window.umami.track !== "function") return;
+
+    while (pendingEvents.length) {
+      const event = pendingEvents.shift();
+      try {
+        window.umami.track(event.name, event.data);
+      } catch (_) {
+        pendingEvents.length = 0;
+      }
+    }
+  }
+
+  function trackEvent(name, data) {
+    const eventData = Object.assign({ environment: "production" }, data || {});
+
+    if (window.umami && typeof window.umami.track === "function") {
+      try {
+        window.umami.track(name, eventData);
+      } catch (_) {
+        // Analytics must never interrupt navigation or contact actions.
+      }
       return;
     }
 
-    window.gtag("event", eventName, params || {});
+    if (pendingEvents.length < 20) {
+      pendingEvents.push({ name: name, data: eventData });
+    }
   }
 
-  function getLinkLabel(link) {
-    return (
-      link.getAttribute("aria-label") ||
-      link.textContent ||
-      link.href ||
-      "unknown_link"
-    ).trim();
-  }
+  function trackApprovedLink(link) {
+    const href = link.getAttribute("href") || "";
+    const area = sourceArea(link);
 
-  function attachContactTracking() {
-    const contactLinks = document.querySelectorAll('a[href^="mailto:"]');
-
-    contactLinks.forEach(function (link) {
-      link.addEventListener("click", function () {
-        trackEvent("contact_click", {
-          link_text: getLinkLabel(link),
-          link_url: link.href
-        });
-      });
-    });
-  }
-
-  function attachOutboundTracking() {
-    const currentHost = window.location.hostname;
-    const links = document.querySelectorAll("a[href^='http']");
-
-    links.forEach(function (link) {
-      try {
-        const linkHost = new URL(link.href).hostname;
-
-        if (linkHost && linkHost !== currentHost) {
-          link.addEventListener("click", function () {
-            trackEvent("outbound_link_click", {
-              link_text: getLinkLabel(link),
-              link_url: link.href
-            });
-          });
-        }
-      } catch (error) {
-        // Ignore malformed URLs. The internet made them, not us.
-      }
-    });
-  }
-
-  function initAnalyticsReadiness() {
-    if (analyticsEnabled) {
-      loadGoogleTag(GA_MEASUREMENT_ID);
+    if (href === "#contact" || href === "/#contact") {
+      trackEvent("consultation_button_clicked", { source_area: area });
+      return;
     }
 
-    attachContactTracking();
-    attachOutboundTracking();
+    if (/^mailto:/i.test(href)) {
+      trackEvent("contact_email_clicked", { source_area: area });
+      return;
+    }
+
+    if (/^https:\/\/support\.8westit\.com\/?(?:$|[?#])/i.test(href)) {
+      trackEvent("milepost_login_clicked", { source_area: area });
+      return;
+    }
+
+    if (href === "/services.html" || href === "services.html") {
+      trackEvent("service_link_clicked", {
+        destination_category: "services",
+        source_area: area
+      });
+      return;
+    }
+
+    if (href === "/service-area.html" || href === "service-area.html") {
+      trackEvent("service_link_clicked", {
+        destination_category: "service_area",
+        source_area: area
+      });
+      return;
+    }
+
+    if (href === "#security" || href === "/#security") {
+      trackEvent("service_link_clicked", {
+        destination_category: "security",
+        source_area: area
+      });
+      return;
+    }
+
+    if (href === "/blog/" || href.indexOf("/blog/") === 0) {
+      trackEvent("blog_link_clicked", { source_area: area });
+    }
+  }
+
+  function attachEvents() {
+    document.addEventListener("click", function (event) {
+      const target = event.target;
+      const link = target && target.closest ? target.closest("a[href]") : null;
+      if (link) trackApprovedLink(link);
+    });
+  }
+
+  function loadAnalytics() {
+    if (ALLOWED_HOSTS.indexOf(window.location.hostname) === -1) return;
+
+    attachEvents();
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = ANALYTICS_SCRIPT;
+    script.setAttribute("data-website-id", WEBSITE_ID);
+    script.setAttribute("data-domains", ALLOWED_HOSTS.join(","));
+    script.setAttribute("data-exclude-search", "true");
+    script.setAttribute("data-exclude-hash", "true");
+    script.addEventListener("load", flushEvents, { once: true });
+    document.head.appendChild(script);
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initAnalyticsReadiness);
+    document.addEventListener("DOMContentLoaded", loadAnalytics, { once: true });
   } else {
-    initAnalyticsReadiness();
+    loadAnalytics();
   }
 })();
