@@ -17,6 +17,7 @@ platform.html
 privacy.html
 service-area.html
 services.html
+signin.html
 styles.css
 script.js
 analytics.js
