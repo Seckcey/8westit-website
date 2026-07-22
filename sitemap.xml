@@ -30,6 +30,13 @@
     <priority>0.7</priority>
   </url>
 
+  <url>
+    <loc>https://8westit.com/platform.html</loc>
+    <lastmod>2026-07-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
     <url>
     <loc>https://8westit.com/privacy.html</loc>
     <lastmod>2026-07-02</lastmod>

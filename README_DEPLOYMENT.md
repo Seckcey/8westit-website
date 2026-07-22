@@ -52,7 +52,7 @@ Local-only files and folders that must not be uploaded
    TS=$(date -u +%Y%m%dT%H%M%SZ); REL="deploy-$TS"
    PREV=$(ssh milepost-ec2 "basename \$(sudo -n readlink -f /srv/8west/www/8westit.com/current)")
    ssh milepost-ec2 "sudo -n cp -a /srv/8west/www/8westit.com/releases/$PREV /srv/8west/www/8westit.com/releases/$REL"
-   tar czf - .htaccess 404.html index.html signin.html privacy.html service-area.html \
+   tar czf - .htaccess 404.html index.html platform.html signin.html privacy.html service-area.html \
      services.html styles.css script.js analytics.js robots.txt sitemap.xml site.webmanifest \
      assets blog/index.html blog/blog.js blog/posts.json blog/rss.xml blog/posts \
      | ssh milepost-ec2 "sudo -n tar xzf - -C /srv/8west/www/8westit.com/releases/$REL/public"

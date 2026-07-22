@@ -13,6 +13,7 @@ Deploy these files into the release's `public/` docroot:
 .htaccess
 404.html
 index.html
+platform.html
 privacy.html
 service-area.html
 services.html
