@@ -100,6 +100,8 @@ ssh milepost-ec2 "sudo -n ls /srv/8west/www/8westit.com/releases/"
 | `suite-20260722T163205Z` | 2026-07-22 | MSP suite platform page + pricing (`platform.html`) |
 | `signin-20260722T164421Z` | 2026-07-22 | Tenant sign-in app launcher (`signin.html`) with suite app tiles |
 | `mspplatform-20260722T165632Z` | 2026-07-22 | `signin.html` becomes the MSP Platform page; `platform.html` removed; "Try 8 West IT 365" mailto CTA |
+| `platform-split-20260722T170617Z` | 2026-07-22 | `platform.html` rebuilt as marketing page; `signin.html` kept as interim launcher |
+| `tenant-login-20260722T173658Z` | 2026-07-22 | Tenant Login points to 8 West ID (`https://id.8westit.com`) |
 
 Keep this table updated on every deploy.
 
