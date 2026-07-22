@@ -1,6 +1,10 @@
-# 8 West IT HostGator Deployment Guide
+# 8 West IT Deployment Guide
 
-This repository contains the static public website for **8 West IT, LLC**. The blog admin tool is local-only and generates static files for upload. The site must remain simple, static, and HostGator-friendly.
+This repository contains the static public website for **8 West IT, LLC**. The blog admin tool is local-only and generates static files for upload. The site must remain simple and static.
+
+> **Hosting note (2026-07):** The site was migrated off HostGator and is now served from the
+> Milepost EC2 server (`milepost-ec2` SSH alias, Apache). The HostGator workflow below the
+> EC2 section is retained for historical reference only — do not use it.
 
 ## Critical Boundary
 
@@ -20,6 +24,76 @@ Use `DEPLOYMENT_MANIFEST.md` as the authoritative upload list. It separates:
 Public files and folders to upload
 Local-only files and folders that must not be uploaded
 ```
+
+## EC2 Deployment (current process)
+
+### Server layout
+
+- SSH alias: `milepost-ec2` (defined in the OneDrive-synced SSH config; passwordless `sudo` is available).
+- Web server: Apache. The `8westit.com` vhost (`/etc/apache2/sites-enabled/8westit.conf`) points at:
+
+  ```text
+  DocumentRoot /srv/8west/www/8westit.com/current/public
+  ```
+
+- Releases live in `/srv/8west/www/8westit.com/releases/<name>/public`, and `current` is a
+  symlink to the active release. Each release contains a `public/` docroot. Some files exist
+  only on the server (e.g. `metrics_history.php`) — always seed a new release by copying the
+  current one, never from scratch.
+
+### Deploy steps (from the repo root, Git Bash)
+
+1. Make sure the working tree is what you intend to ship and it has been pushed to `origin/main`.
+
+2. Create a new release as a copy of the active one, overlay the public files from the repo,
+   and flip the symlink:
+
+   ```bash
+   TS=$(date -u +%Y%m%dT%H%M%SZ); REL="deploy-$TS"
+   ssh milepost-ec2 "sudo -n cp -a \$(readlink -f /srv/8west/www/8westit.com/current) /srv/8west/www/8westit.com/releases/$REL"
+   tar czf - .htaccess 404.html index.html platform.html privacy.html service-area.html \
+     services.html styles.css script.js analytics.js robots.txt sitemap.xml site.webmanifest \
+     assets blog/index.html blog/blog.js blog/posts.json blog/rss.xml blog/posts \
+     | ssh milepost-ec2 "sudo -n tar xzf - -C /srv/8west/www/8westit.com/releases/$REL/public"
+   ssh milepost-ec2 "sudo -n ln -sfn /srv/8west/www/8westit.com/releases/$REL /srv/8west/www/8westit.com/current"
+   ```
+
+   Adjust the `tar` file list if `DEPLOYMENT_MANIFEST.md` changes. Never include `web_app/`,
+   `tools/`, `blog/.generated-posts.json`, or any other manifest "do not upload" entry.
+
+3. Verify:
+
+   ```bash
+   for u in https://8westit.com/ https://8westit.com/platform.html https://8westit.com/blog/; do
+     echo -n "$u -> "; curl -s -o /dev/null -w "%{http_code}\n" "$u";
+   done
+   ```
+
+   Also open one published blog post URL.
+
+### Rollback
+
+Point `current` back at the previous release:
+
+```bash
+ssh milepost-ec2 "sudo -n ln -sfn /srv/8west/www/8westit.com/releases/<previous-release> /srv/8west/www/8westit.com/current"
+```
+
+List available releases with:
+
+```bash
+ssh milepost-ec2 "sudo -n ls /srv/8west/www/8westit.com/releases/"
+```
+
+### Release history
+
+| Release | Date (UTC) | Notes |
+| --- | --- | --- |
+| `hostgator-20260717T121624Z` | 2026-07-17 | Final HostGator-era snapshot |
+| `analytics-20260720T091437Z` | 2026-07-20 | Umami analytics replacement |
+| `suite-20260722T163205Z` | 2026-07-22 | MSP suite platform page + pricing (`platform.html`) |
+
+Keep this table updated on every deploy.
 
 ## Blog Deployment Steps
 
@@ -58,56 +132,7 @@ Local-only files and folders that must not be uploaded
    blog/posts/
    ```
 
-7. Upload only the public website files listed in `DEPLOYMENT_MANIFEST.md`.
-
-## HostGator Upload Checklist
-
-Upload these public files and folders to the HostGator site root, usually `public_html/`:
-
-```text
-.htaccess
-404.html
-index.html
-privacy.html
-service-area.html
-services.html
-styles.css
-script.js
-analytics.js
-robots.txt
-sitemap.xml
-site.webmanifest
-assets/
-blog/index.html
-blog/blog.js
-blog/posts.json
-blog/rss.xml
-blog/posts/
-```
-
-If a post references images or downloads outside `assets/`, also upload those specific public asset folders only after confirming they are intended for the website.
-
-## Do Not Upload
-
-Never upload the local admin tool:
-
-```text
-tools/blog-admin/
-```
-
-Never upload the separate app workspace:
-
-```text
-web_app/
-```
-
-Do not upload draft-only or scheduled source content unless the goal is a private source backup outside HostGator public hosting:
-
-```text
-tools/blog-admin/content/posts/
-```
-
-Do not upload local project files, source documents, Git folders, workspace settings, temporary files, or secrets.
+7. Deploy to EC2 with the steps above (the tar list already includes the public blog files).
 
 ## Scheduled Posts
 
@@ -116,17 +141,23 @@ Scheduled posts become public only when all of these are true:
 1. The post status is `Scheduled`.
 2. The publish date/time has passed.
 3. `Generate Static Site` has been run again.
-4. The regenerated public files have been uploaded to HostGator.
+4. The regenerated public files have been deployed to EC2.
 
 Future scheduled posts must not appear in `blog/posts.json`, RSS, generated post pages, or `sitemap.xml`.
 
-## Final Pre-Upload Check
+## Final Pre-Deploy Check
 
 1. Review `DEPLOYMENT_MANIFEST.md`.
 2. Confirm `robots.txt` only references public crawl instructions and the public sitemap.
-3. Confirm `sitemap.xml` includes published public blog URLs only.
-4. Confirm `tools/blog-admin/` and `web_app/` are not in the upload queue.
-5. Upload the public files.
-6. Visit `https://8westit.com/`, `https://8westit.com/blog/`, and one published post URL after upload.
+3. Confirm `sitemap.xml` includes published public URLs only.
+4. Confirm `tools/blog-admin/`, `web_app/`, and draft source JSON are not in the tar list.
+5. Deploy, then verify `https://8westit.com/`, `https://8westit.com/blog/`, and one published post URL.
 
 For admin usage details, see `BLOG_ADMIN.md`.
+
+## HostGator (historical, do not use)
+
+The site was previously uploaded manually to HostGator `public_html/`. That hosting was
+retired in July 2026; DNS for `8westit.com` now points at the EC2 server. The public
+`.htaccess` guardrail that returns 404 for `/tools` and `/web_app` still ships with the
+site as defense-in-depth.

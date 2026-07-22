@@ -1,10 +1,13 @@
 # 8 West IT Deployment Manifest
 
-Use this manifest before every HostGator upload. The goal is to publish only the public static website and keep the blog admin/source system local.
+Use this manifest before every EC2 deploy. The goal is to publish only the public static website and keep the blog admin/source system local. See `README_DEPLOYMENT.md` for the full EC2 release/symlink process.
 
-## Upload To HostGator Public Root
+> The site moved from HostGator to the Milepost EC2 server in July 2026. The live docroot is
+> `/srv/8west/www/8westit.com/current/public` on `milepost-ec2`.
 
-Upload these files to the HostGator site root, usually `public_html/`:
+## Upload To EC2 Public Docroot
+
+Deploy these files into the release's `public/` docroot:
 
 ```text
 .htaccess
@@ -46,7 +49,7 @@ blog/posts/small-business-it-cleaned-up/index.html
 
 If a page intentionally depends on another public folder such as `images/`, `css/`, or `js/`, upload only the specific needed public assets after reviewing them.
 
-## Do Not Upload To HostGator
+## Do Not Upload To EC2
 
 Never upload these folders or files to public hosting:
 
@@ -76,7 +79,7 @@ logs/
 .env.*
 ```
 
-Draft-only and scheduled source JSON files live under `tools/blog-admin/content/posts/`. Keep them local or in private backup storage only. Do not place them in HostGator `public_html`.
+Draft-only and scheduled source JSON files live under `tools/blog-admin/content/posts/`. Keep them local or in private backup storage only. Do not place them in the public docroot.
 
 The public `.htaccess` file returns 404 for `/tools` and `/web_app` if those folders are accidentally uploaded. That guardrail is only defense-in-depth; those folders still must not be uploaded.
 
