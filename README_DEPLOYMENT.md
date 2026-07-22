@@ -50,13 +50,19 @@ Local-only files and folders that must not be uploaded
 
    ```bash
    TS=$(date -u +%Y%m%dT%H%M%SZ); REL="deploy-$TS"
-   ssh milepost-ec2 "sudo -n cp -a \$(readlink -f /srv/8west/www/8westit.com/current) /srv/8west/www/8westit.com/releases/$REL"
-   tar czf - .htaccess 404.html index.html platform.html privacy.html service-area.html \
+   PREV=$(ssh milepost-ec2 "basename \$(sudo -n readlink -f /srv/8west/www/8westit.com/current)")
+   ssh milepost-ec2 "sudo -n cp -a /srv/8west/www/8westit.com/releases/$PREV /srv/8west/www/8westit.com/releases/$REL"
+   tar czf - .htaccess 404.html index.html platform.html signin.html privacy.html service-area.html \
      services.html styles.css script.js analytics.js robots.txt sitemap.xml site.webmanifest \
      assets blog/index.html blog/blog.js blog/posts.json blog/rss.xml blog/posts \
      | ssh milepost-ec2 "sudo -n tar xzf - -C /srv/8west/www/8westit.com/releases/$REL/public"
    ssh milepost-ec2 "sudo -n ln -sfn /srv/8west/www/8westit.com/releases/$REL /srv/8west/www/8westit.com/current"
    ```
+
+   Never put `$(readlink -f /srv/8west/www/8westit.com/current)` directly inside an `ssh` command
+   from Git Bash — it can be expanded locally (to nothing) before SSH sees it, which once flipped
+   `current` to an empty release. Resolve the previous release name in its own step as above, and
+   confirm the symlink only after the new release is fully populated.
 
    Adjust the `tar` file list if `DEPLOYMENT_MANIFEST.md` changes. Never include `web_app/`,
    `tools/`, `blog/.generated-posts.json`, or any other manifest "do not upload" entry.
@@ -92,6 +98,7 @@ ssh milepost-ec2 "sudo -n ls /srv/8west/www/8westit.com/releases/"
 | `hostgator-20260717T121624Z` | 2026-07-17 | Final HostGator-era snapshot |
 | `analytics-20260720T091437Z` | 2026-07-20 | Umami analytics replacement |
 | `suite-20260722T163205Z` | 2026-07-22 | MSP suite platform page + pricing (`platform.html`) |
+| `signin-20260722T164421Z` | 2026-07-22 | Tenant sign-in app launcher (`signin.html`) with suite app tiles |
 
 Keep this table updated on every deploy.
 
