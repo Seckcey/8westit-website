@@ -10,6 +10,7 @@ Upload these files to the HostGator site root, usually `public_html/`:
 .htaccess
 404.html
 index.html
+platform.html
 privacy.html
 service-area.html
 services.html

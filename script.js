@@ -39,3 +39,25 @@ if ('IntersectionObserver' in window) {
 } else {
   revealEls.forEach((el) => el.classList.add('is-visible'));
 }
+
+/* MSP platform pricing: monthly/annual billing toggle */
+const billingToggle = document.querySelector('[data-billing-toggle]');
+if (billingToggle) {
+  const buttons = billingToggle.querySelectorAll('[data-billing]');
+  const applyBilling = (period) => {
+    buttons.forEach((btn) => {
+      const isActive = btn.dataset.billing === period;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
+    document.querySelectorAll('.pricing-amount[data-monthly]').forEach((el) => {
+      el.textContent = period === 'monthly' ? el.dataset.monthly : el.dataset.annual;
+    });
+    document.querySelectorAll('.pricing-billed[data-monthly]').forEach((el) => {
+      el.textContent = period === 'monthly' ? el.dataset.monthly : el.dataset.annual;
+    });
+  };
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => applyBilling(btn.dataset.billing));
+  });
+}
