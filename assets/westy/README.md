@@ -15,6 +15,26 @@ to edit.
 | `westy-approve.png` | Westy section, second bullet | **Holding out a card, clipboard or tray** toward the viewer, offering it | This is his hard boundary: he drafts, you approve. A pose that *offers* rather than *does* is the visual version of the sentence. If only one new pose gets drawn, make it this one. |
 | `westy-heal.png` | Westy section, third bullet | **Tour-guide pose** — beckoning, or showing the way | Onboarding a new hire. Currently named for an earlier idea; the filename is kept so the markup does not need changing, but the pose wanted is "come with me". |
 
+## Generating a new pose
+
+Ask for a **solid magenta `#FF00FF` background**, never a transparent one. An
+image model cannot output alpha, so "transparent background" makes it paint a
+picture *of* a checkerboard — fully opaque, and within two levels of Westy's
+white sticker outline, which makes it impossible to key out without eating the
+outline. Magenta appears nowhere on him, so it lifts perfectly.
+
+Also ask for **no drop shadow on the background**; the page adds one in CSS.
+
+Send the magenta original and it gets keyed and normalised with
+`key_westy.py` (in the session scratchpad). Two things that script has to get
+right, both learned the hard way:
+
+- **Magenta needs red and blue to be roughly equal**, not just "red high, green
+  low". Westy's red band is `RGB(249, 3, 33)` and a looser test destroys it.
+- **Normalise on standing height, not the longer side.** Scale by the longer
+  side and the waving pose — arm fully out, wider than tall — shrinks to fit,
+  so Westy visibly changes size between poses.
+
 ## Specs
 
 - **Square**, transparent PNG. The shipped avatar is 274×274 and that is fine.
