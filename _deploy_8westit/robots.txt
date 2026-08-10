@@ -1,6 +1,0 @@
-User-agent: *
-Disallow: /tools/
-Disallow: /web_app/
-Allow: /
-
-Sitemap: https://8westit.com/sitemap.xml

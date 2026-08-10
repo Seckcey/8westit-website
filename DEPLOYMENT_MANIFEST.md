@@ -48,7 +48,8 @@ blog/posts/
 blog/posts/small-business-it-cleaned-up/index.html
 ```
 
-If a page intentionally depends on another public folder such as `images/`, `css/`, or `js/`, upload only the specific needed public assets after reviewing them.
+All CSS and JS are single files at the docroot root; there are no `css/`, `js/`, or `images/`
+folders. If a page ever gains one, add it here explicitly and upload only the reviewed assets.
 
 ## Do Not Upload To EC2
 
@@ -65,7 +66,6 @@ blog/.generated-posts.json
 .gitignore
 .vscode/
 8WestIT.code-workspace
-FRONTDOOR_PHASE_*_CHECKLIST.md
 BLOG_ADMIN.md
 README_DEPLOYMENT.md
 DEPLOYMENT_MANIFEST.md
