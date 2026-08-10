@@ -40,6 +40,36 @@ if ('IntersectionObserver' in window) {
   revealEls.forEach((el) => el.classList.add('is-visible'));
 }
 
+/* Founding Crew availability.
+ *
+ * The number is fetched rather than baked into the markup so it can move
+ * without a site deploy. It is a real count of places genuinely left in a real
+ * cohort of 36 — not a decoration. This page's entire argument is that we tell
+ * you the price when the rest of the market will not, and a countdown that
+ * does not match what the signup page actually accepts is the single cheapest
+ * way to throw that away.
+ *
+ * Fails quiet: if the fetch fails the markup's own number stands, so a visitor
+ * never sees a blank or a zero that would read as sold out.
+ */
+const foundingCounts = document.querySelectorAll('[data-founding-remaining]');
+if (foundingCounts.length) {
+  fetch('/assets/founding.json', { cache: 'no-store' })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((data) => {
+      if (!data || typeof data.remaining !== 'number' || data.remaining < 0) return;
+      const left = data.remaining;
+      foundingCounts.forEach((el) => {
+        el.textContent = left === 0
+          ? 'The Founding Crew is full'
+          : `${left} place${left === 1 ? '' : 's'} left`;
+      });
+    })
+    .catch(() => {
+      /* Availability is not worth interrupting the page for. */
+    });
+}
+
 /* MSP platform pricing: monthly/annual billing toggle */
 const billingToggle = document.querySelector('[data-billing-toggle]');
 if (billingToggle) {

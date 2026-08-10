@@ -113,8 +113,8 @@
   <div class="founding-bar">
     <div class="container">
       <p>
-        <span class="founding-count">50 places</span> — the Founding Crew rate is
-        $39 per technician, locked for the life of the account.
+        <span class="founding-count" data-founding-remaining>36 places left</span> — the Founding
+        Crew rate is $39 per technician, locked for the life of the account.
       </p>
       <a href="https://id.8westit.com/signup.php?plan=founding" rel="noopener">Claim one &rarr;</a>
     </div>
@@ -134,6 +134,7 @@
 
       <nav class="site-nav" aria-label="Primary navigation" data-nav>
         <a href="#how">How it works</a>
+        <a href="#westy">Westy</a>
         <a href="#apps">What&rsquo;s included</a>
         <a href="/pricing.html">Pricing</a>
         <a href="/blog/">Blog</a>
@@ -171,6 +172,17 @@
             <span>No seat minimum</span>
             <span>No onboarding fee</span>
             <span>Cancel anytime</span>
+          </div>
+
+          <div class="westy-hello">
+            <!-- AVATAR SLOT 1 of 4 - westy-wave.png - Westy waving hello. -->
+            <img class="westy-avatar-sm" src="assets/westy/westy-wave.png"
+                 alt="Westy, the 8 West IT 365 assistant" width="62" height="62">
+            <p class="westy-says">
+              <strong>Hi, I&rsquo;m Westy.</strong> I live in the corner of every app in
+              here. Ask me anything about the screen you are on &mdash; I draft, you
+              approve. <a href="#westy">What I do &rarr;</a>
+            </p>
           </div>
         </div>
 
@@ -285,6 +297,108 @@
       </div>
     </section>
 
+    <section id="self-healing" class="services section-pad">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow mono">Self-healing</p>
+          <h2>And the ones where nobody wakes up.</h2>
+          <p>
+            Some faults do not need a technician, they need the same six commands
+            somebody types every time. Milepost runs those itself: it opens the
+            ticket, applies the fix, tells the client, and closes it — and you read
+            about it afterwards.
+          </p>
+        </div>
+
+        <div class="heal-grid">
+          <div class="heal-log reveal" role="img" aria-label="An illustration of a Safeharbor ticket that resolved itself. At 02:14 Milepost detected a stopped print spooler on a workstation and opened ticket 4207. At 02:14 an approved playbook ran. At 02:15 the service was confirmed running for five minutes. At 02:15 the client was emailed. At 02:16 the ticket closed as resolved, with six minutes of technician time recorded as zero.">
+            <div class="heal-log-head mono">
+              <span>Safeharbor &middot; #4207</span>
+              <span>Unattended</span>
+            </div>
+
+            <div class="heal-entry">
+              <span class="heal-at">02:14</span>
+              <span class="heal-what">
+                <b>Print spooler stopped</b> on TANNER-WS-11.
+                <span class="heal-who">Milepost &middot; detected</span>
+              </span>
+            </div>
+
+            <div class="heal-entry">
+              <span class="heal-at">02:14</span>
+              <span class="heal-what">
+                Ticket opened with the device, the client and the last hour of telemetry attached.
+                <span class="heal-who">Safeharbor &middot; created</span>
+              </span>
+            </div>
+
+            <div class="heal-entry">
+              <span class="heal-at">02:14</span>
+              <span class="heal-what">
+                <b>Approved playbook ran:</b> restart spooler, clear the stuck queue.
+                <span class="heal-who">Milepost &middot; automation</span>
+              </span>
+            </div>
+
+            <div class="heal-entry">
+              <span class="heal-at">02:15</span>
+              <span class="heal-what">
+                Service confirmed running for five minutes before the fix was accepted.
+                <span class="heal-who">Milepost &middot; verified</span>
+              </span>
+            </div>
+
+            <div class="heal-entry">
+              <span class="heal-at">02:15</span>
+              <span class="heal-what">
+                Client emailed in plain language: what broke, what was done, nothing needed.
+                <span class="heal-who">Safeharbor &middot; notified</span>
+              </span>
+            </div>
+
+            <div class="heal-entry is-closed">
+              <span class="heal-at">02:16</span>
+              <span class="heal-what">
+                <b>Closed &mdash; resolved.</b>
+                <span class="heal-who">Safeharbor &middot; no technician involved</span>
+              </span>
+            </div>
+
+            <div class="heal-summary">
+              <span>2 minutes end to end</span>
+              <span>0 technician minutes</span>
+              <span class="is-lamp">Client already told</span>
+            </div>
+          </div>
+
+          <div class="reveal delay-1">
+            <h3>The fix runs. You still own it.</h3>
+            <p>
+              Nothing runs on a client machine that you have not approved — and an
+              approval is bound to that exact version of that exact script. Change
+              a line and it needs approving again. That is not friction for its own
+              sake: unattended automation you cannot audit is the reason most MSPs
+              switched theirs off.
+            </p>
+            <p>
+              Every run leaves the evidence behind it — what fired, what it did,
+              whether the service was still healthy minutes later, and the email
+              your client received. If the fix does not hold, the ticket stays open
+              and a person gets it.
+            </p>
+
+            <div class="westy-boundary">
+              <strong>Where this is today.</strong> Self-healing runs in production
+              on approved playbooks, and the library of them is still small and
+              growing. We would rather tell you that than let you find out in month
+              two.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="services section-pad">
       <div class="container">
         <div class="section-heading reveal">
@@ -330,6 +444,88 @@
       </div>
     </section>
 
+    <section id="westy" class="approach section-pad">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow mono">Meet Westy</p>
+          <h2>Every app comes with somebody who knows how it works.</h2>
+          <p>
+            Westy is the assistant in the corner of every screen in the suite. He
+            answers questions in the app you are standing in, drafts the fiddly
+            things, and shows a new technician around on their first morning.
+          </p>
+        </div>
+
+        <div class="westy-grid">
+          <!-- AVATAR SLOT 1 of 4 — westy-wave.png — Westy waving hello.
+               Currently the shipped avatar from the Westy package, which is
+               already a wave. See assets/westy/README.md for the full slot list. -->
+          <div class="westy-stage reveal">
+            <img class="westy-avatar" src="assets/westy/westy-wave.png"
+                 alt="Westy, the 8 West IT 365 assistant, waving hello" width="240" height="240">
+          </div>
+
+          <div class="reveal delay-1">
+            <ul class="westy-points">
+              <li class="westy-point">
+                <!-- AVATAR SLOT 2 of 4 — westy-point.png — Westy pointing at something
+                     on screen, as if explaining a feature. -->
+                <img class="westy-avatar-sm" src="assets/westy/westy-point.png" alt="" aria-hidden="true"
+                     width="62" height="62" loading="lazy">
+                <div>
+                  <h3>He is in the room, not in a help centre</h3>
+                  <p>
+                    Westy already knows which client, which device and which ticket
+                    you are looking at, so the answer is about your screen rather
+                    than a generic article about somebody else&rsquo;s.
+                  </p>
+                </div>
+              </li>
+
+              <li class="westy-point">
+                <!-- AVATAR SLOT 3 of 4 — westy-approve.png — Westy holding out a card
+                     or clipboard for the human to approve. This is his core boundary. -->
+                <img class="westy-avatar-sm" src="assets/westy/westy-approve.png" alt="" aria-hidden="true"
+                     width="62" height="62" loading="lazy">
+                <div>
+                  <h3>He drafts. You approve.</h3>
+                  <p>
+                    Ask for a maintenance schedule or a policy and he writes one and
+                    hands it over as a card. Nothing changes until you click
+                    Approve, and the server re-checks the whole thing at that moment
+                    rather than trusting what he proposed.
+                  </p>
+                </div>
+              </li>
+
+              <li class="westy-point">
+                <!-- AVATAR SLOT 4 of 4 — westy-heal.png — Westy showing a new person
+                     around; a tour-guide pose. -->
+                <img class="westy-avatar-sm" src="assets/westy/westy-heal.png" alt="" aria-hidden="true"
+                     width="62" height="62" loading="lazy">
+                <div>
+                  <h3>He onboards your new hire so you do not have to</h3>
+                  <p>
+                    First run of any app, Westy walks them through it. That is a
+                    morning of somebody senior&rsquo;s time back, per hire, per app.
+                  </p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="westy-boundary">
+              <strong>Westy advises. He never acts on his own.</strong>
+              Provider keys stay on the server, he is switched off entirely if he
+              is not configured, and there is no path by which he changes your
+              clients&rsquo; systems without a person clicking Approve first. In a
+              market where the AI is usually the part that overpromises, that
+              boundary is the feature.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="apps" class="services section-pad">
       <div class="container">
         <div class="section-heading reveal">
@@ -360,7 +556,6 @@
               Email-to-ticket that never loses mail, a keyboard-first queue, collision
               detection, and time captured inside the reply.
             </p>
-            <a class="suite-card-link" href="https://safeharbor.8westit.com" rel="noopener">Open the sandbox</a>
           </article>
 
           <article class="service-card suite-card reveal delay-2">
@@ -419,7 +614,7 @@
 
         <div class="pricing-grid pricing-grid-4">
           <article class="pricing-card pricing-card-founding reveal">
-            <p class="pricing-badge pricing-badge-founding">50 places</p>
+            <p class="pricing-badge pricing-badge-founding" data-founding-remaining>36 places left</p>
             <h3>Founding Crew</h3>
             <p class="pricing-tagline">For MSPs willing to be early, in exchange for being heard.</p>
             <p class="pricing-price">

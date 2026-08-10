@@ -2491,3 +2491,302 @@ h3 {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Westy, and the tickets nobody opens
+   ==========================================================================
+
+   Two capabilities that need opposite things from the design.
+
+   Westy is a character. He is the friendliest thing in a product category
+   whose buyers are exhausted by AI claims, so his section is warm, has his
+   face in it, and leads with the boundary rather than the capability: he
+   drafts, you approve. That boundary is the actual differentiator against
+   competitors whose AI is, in their own customers' words, mostly marketing.
+
+   Self-healing is the opposite: it is unattended, and the fear it has to
+   answer is "software running scripts on my client's machine at 3am". So it
+   is rendered as a cold, precise ledger of what happened and when, and it
+   says out loud that nothing runs that the operator has not approved.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Westy
+   -------------------------------------------------------------------------- */
+
+.westy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 54px;
+  margin-top: 10px;
+}
+
+.westy-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 34px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 50% 30%, rgba(125, 220, 255, 0.16), transparent 68%),
+    var(--card);
+  box-shadow: var(--shadow);
+}
+
+.westy-avatar {
+  width: min(100%, 240px);
+  height: auto;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.36));
+}
+
+.westy-avatar-sm {
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+}
+
+/* His speech bubble. The tail is a rotated square rather than a border trick
+   so it inherits the same background and never hairlines against it. */
+.westy-says {
+  position: relative;
+  margin-top: 22px;
+  padding: 16px 18px;
+  border: 1px solid rgba(125, 220, 255, 0.4);
+  border-radius: 16px;
+  background: rgba(3, 16, 34, 0.82);
+  color: var(--muted-strong);
+  font-size: 0.95rem;
+}
+
+.westy-says::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 34px;
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+  border-left: 1px solid rgba(125, 220, 255, 0.4);
+  border-top: 1px solid rgba(125, 220, 255, 0.4);
+  background: rgba(3, 16, 34, 0.82);
+}
+
+.westy-says strong {
+  color: var(--white);
+}
+
+.westy-points {
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 18px;
+}
+
+.westy-point {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.westy-point h3 {
+  margin-bottom: 6px;
+  font-size: 1.02rem;
+}
+
+.westy-point p {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+/* The line that does the most selling in the section, so it gets the lamp. */
+.westy-boundary {
+  margin-top: 28px;
+  padding: 18px 20px;
+  border: 1px solid rgba(246, 201, 91, 0.42);
+  border-left: 3px solid var(--lamp);
+  border-radius: var(--radius-sm);
+  background: rgba(246, 201, 91, 0.07);
+  color: var(--muted-strong);
+  font-size: 0.95rem;
+}
+
+.westy-boundary strong {
+  color: var(--white);
+}
+
+/* --------------------------------------------------------------------------
+   Self-healing — a ticket log, because the claim is about what happened
+   -------------------------------------------------------------------------- */
+
+.heal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 54px;
+  margin-top: 44px;
+}
+
+.heal-log {
+  padding: 8px 22px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(3, 16, 34, 0.62);
+  box-shadow: var(--shadow);
+}
+
+.heal-log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0 13px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.heal-entry {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.heal-entry:last-child {
+  border-bottom: 0;
+}
+
+.heal-at {
+  color: var(--beam);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+}
+
+.heal-what {
+  color: var(--muted-strong);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.heal-what b {
+  color: var(--white);
+  font-weight: 800;
+}
+
+.heal-who {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Resolved. The lamp again, and the only one in this section. */
+.heal-entry.is-closed .heal-at,
+.heal-entry.is-closed .heal-what b {
+  color: var(--lamp);
+}
+
+.heal-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.heal-summary span {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted-strong);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.heal-summary span.is-lamp {
+  color: var(--lamp);
+  border-color: rgba(246, 201, 91, 0.44);
+  background: rgba(246, 201, 91, 0.08);
+}
+
+@media (max-width: 1080px) {
+  .westy-grid,
+  .heal-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .westy-stage {
+    order: -1;
+  }
+
+  .heal-log {
+    order: -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .heal-entry {
+    grid-template-columns: 54px 1fr;
+    gap: 10px;
+  }
+
+  .westy-avatar {
+    width: min(100%, 180px);
+  }
+}
+
+/* Westy's hello in the hero: his face beside the bubble, so it reads as him
+   speaking rather than as a callout box that happens to use "I". */
+.westy-hello {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 30px;
+  max-width: 34rem;
+}
+
+.westy-hello .westy-says {
+  margin-top: 0;
+  flex: 1 1 auto;
+}
+
+/* The tail points left, at him, instead of up at nothing. */
+.westy-hello .westy-says::after {
+  top: 20px;
+  left: -7px;
+  border-left: 1px solid rgba(125, 220, 255, 0.4);
+  border-top: 0;
+  border-bottom: 1px solid rgba(125, 220, 255, 0.4);
+}
+
+.westy-hello .westy-says a {
+  color: var(--beam);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .westy-hello {
+    gap: 10px;
+  }
+
+  .westy-hello .westy-avatar-sm {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+  }
+}

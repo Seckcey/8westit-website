@@ -1,0 +1,6 @@
+{
+  "_comment": "Founding Crew availability, read by script.js on page load. The cohort is genuinely 36 accounts: the number shown to visitors and the number the signup page will actually accept are the same, because a countdown that does not match reality is the one claim that would undo a page whose whole argument is that we tell you the truth about price. Keep total in step with stripe.founding_seats_total in the 8 West ID server config.",
+  "total": 36,
+  "remaining": 36,
+  "updated": "2026-08-10"
+}
