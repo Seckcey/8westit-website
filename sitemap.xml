@@ -4,7 +4,7 @@
 
   <url>
     <loc>https://8westit.com/</loc>
-    <lastmod>2026-07-02</lastmod>
+    <lastmod>2026-08-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -25,23 +25,79 @@
 
   <url>
     <loc>https://8westit.com/service-area.html</loc>
-    <lastmod>2026-07-02</lastmod>
+    <lastmod>2026-08-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://8westit.com/blog/</loc>
-    <lastmod>2026-07-02</lastmod>
+    <lastmod>2026-08-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://8westit.com/privacy.html</loc>
-    <lastmod>2026-07-02</lastmod>
+    <lastmod>2026-08-10</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://8westit.com/blog/posts/the-future-of-msp-work-is-self-healing-infrastructure/</loc>
+    <lastmod>2026-07-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://8westit.com/blog/posts/security-and-compliance-belong-inside-daily-it-operations/</loc>
+    <lastmod>2026-07-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://8westit.com/blog/posts/tool-sprawl-is-eating-msp-margins/</loc>
+    <lastmod>2026-07-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://8westit.com/blog/posts/one-technician-thousands-of-endpoints-the-real-promise-of-modern-rmm/</loc>
+    <lastmod>2026-07-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://8westit.com/blog/posts/why-your-business-needs-an-it-map-before-it-needs-more-tools/</loc>
+    <lastmod>2026-07-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://8westit.com/blog/posts/patch-management-should-not-turn-every-week-into-a-fire-drill/</loc>
+    <lastmod>2026-07-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://8westit.com/blog/posts/remote-access-should-not-fail-right-when-the-client-is-watching/</loc>
+    <lastmod>2026-07-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://8westit.com/blog/posts/alert-fatigue-is-not-a-staffing-problem-it-is-a-tooling-problem/</loc>
+    <lastmod>2026-07-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 
   <url>

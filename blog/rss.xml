@@ -6,6 +6,62 @@
   <description>Practical IT guidance from 8 West IT.</description>
   <language>en-us</language>
   <item>
+    <title>The Future of MSP Work Is Self-Healing Infrastructure</title>
+    <link>https://8westit.com/blog/posts/the-future-of-msp-work-is-self-healing-infrastructure/</link>
+    <guid>https://8westit.com/blog/posts/the-future-of-msp-work-is-self-healing-infrastructure/</guid>
+    <pubDate>Mon, 27 Jul 2026 15:00:00 GMT</pubDate>
+    <description>Self-healing infrastructure is not about removing people. It is about letting systems fix known issues before they become tickets. CTA: Ask About Milepost — https://support.8westit.com</description>
+  </item>
+  <item>
+    <title>Security and Compliance Belong Inside Daily IT Operations</title>
+    <link>https://8westit.com/blog/posts/security-and-compliance-belong-inside-daily-it-operations/</link>
+    <guid>https://8westit.com/blog/posts/security-and-compliance-belong-inside-daily-it-operations/</guid>
+    <pubDate>Thu, 23 Jul 2026 15:00:00 GMT</pubDate>
+    <description>Compliance is easier when evidence is created during normal work instead of reconstructed later in a spreadsheet crime scene. CTA: Ask About Milepost — https://support.8westit.com</description>
+  </item>
+  <item>
+    <title>Tool Sprawl Is Eating MSP Margins</title>
+    <link>https://8westit.com/blog/posts/tool-sprawl-is-eating-msp-margins/</link>
+    <guid>https://8westit.com/blog/posts/tool-sprawl-is-eating-msp-margins/</guid>
+    <pubDate>Mon, 20 Jul 2026 15:00:00 GMT</pubDate>
+    <description>Every extra tool adds cost, training, integration work, and context switching. MSP tool sprawl is not just annoying. It is a margin problem. CTA: Ask About Milepost — https://support.8westit.com</description>
+  </item>
+  <item>
+    <title>One Technician, Thousands of Endpoints: The Real Promise of Modern RMM</title>
+    <link>https://8westit.com/blog/posts/one-technician-thousands-of-endpoints-the-real-promise-of-modern-rmm/</link>
+    <guid>https://8westit.com/blog/posts/one-technician-thousands-of-endpoints-the-real-promise-of-modern-rmm/</guid>
+    <pubDate>Thu, 16 Jul 2026 15:00:00 GMT</pubDate>
+    <description>The goal is not to make technicians work harder. It is to make the platform handle the repetitive first pass so people can manage more endpoints with less chaos. CTA: Ask About Milepost — https://support.8westit.com</description>
+  </item>
+  <item>
+    <title>Why Your Business Needs an IT Map Before It Needs More Tools</title>
+    <link>https://8westit.com/blog/posts/why-your-business-needs-an-it-map-before-it-needs-more-tools/</link>
+    <guid>https://8westit.com/blog/posts/why-your-business-needs-an-it-map-before-it-needs-more-tools/</guid>
+    <pubDate>Wed, 15 Jul 2026 16:00:00 GMT</pubDate>
+    <description>A simple IT map helps small businesses understand systems, vendors, access, and risk before spending money on more software.</description>
+  </item>
+  <item>
+    <title>Patch Management Should Not Turn Every Week Into a Fire Drill</title>
+    <link>https://8westit.com/blog/posts/patch-management-should-not-turn-every-week-into-a-fire-drill/</link>
+    <guid>https://8westit.com/blog/posts/patch-management-should-not-turn-every-week-into-a-fire-drill/</guid>
+    <pubDate>Mon, 13 Jul 2026 15:00:00 GMT</pubDate>
+    <description>Patching should reduce risk, not generate a fresh pile of tickets every week. MSPs need visibility, staging, remediation, and reporting that clients can understand. CTA: Ask About Milepost — https://support.8westit.com</description>
+  </item>
+  <item>
+    <title>Remote Access Should Not Fail Right When the Client Is Watching</title>
+    <link>https://8westit.com/blog/posts/remote-access-should-not-fail-right-when-the-client-is-watching/</link>
+    <guid>https://8westit.com/blog/posts/remote-access-should-not-fail-right-when-the-client-is-watching/</guid>
+    <pubDate>Thu, 09 Jul 2026 15:00:00 GMT</pubDate>
+    <description>Remote support is not just a feature. It is the moment the client sees whether your platform can actually help. CTA: Ask About Milepost — https://support.8westit.com</description>
+  </item>
+  <item>
+    <title>Alert Fatigue Is Not a Staffing Problem. It Is a Tooling Problem.</title>
+    <link>https://8westit.com/blog/posts/alert-fatigue-is-not-a-staffing-problem-it-is-a-tooling-problem/</link>
+    <guid>https://8westit.com/blog/posts/alert-fatigue-is-not-a-staffing-problem-it-is-a-tooling-problem/</guid>
+    <pubDate>Mon, 06 Jul 2026 15:00:00 GMT</pubDate>
+    <description>When every alert sounds urgent, nothing feels urgent. MSP alert fatigue is usually a platform design problem, not a technician problem. Ask About Milepost — https://support.8westit.com</description>
+  </item>
+  <item>
     <title>What an AI-Native RMM Should Do Before a Technician Opens the Ticket</title>
     <link>https://8westit.com/blog/posts/what-an-ai-native-rmm-should-do-before-a-technician-opens-the-ticket/</link>
     <guid>https://8westit.com/blog/posts/what-an-ai-native-rmm-should-do-before-a-technician-opens-the-ticket/</guid>

@@ -1,5 +1,142 @@
 [
   {
+    "title": "The Future of MSP Work Is Self-Healing Infrastructure",
+    "slug": "the-future-of-msp-work-is-self-healing-infrastructure",
+    "url": "/blog/posts/the-future-of-msp-work-is-self-healing-infrastructure/",
+    "excerpt": "Self-healing infrastructure is not about removing people. It is about letting systems fix known issues before they become tickets. CTA: Ask About Milepost — https://support.8westit.com",
+    "category": "self-healing infrastructure",
+    "tags": [
+      "self-healing IT",
+      "MSP automation",
+      "RMM remediation",
+      "autonomous IT operations"
+    ],
+    "author": "8 West IT, LLC",
+    "publishedAt": "2026-07-27T15:00:00.000Z",
+    "updatedAt": "2026-07-02T01:40:53.726Z",
+    "readingTimeMinutes": 4
+  },
+  {
+    "title": "Security and Compliance Belong Inside Daily IT Operations",
+    "slug": "security-and-compliance-belong-inside-daily-it-operations",
+    "url": "/blog/posts/security-and-compliance-belong-inside-daily-it-operations/",
+    "excerpt": "Compliance is easier when evidence is created during normal work instead of reconstructed later in a spreadsheet crime scene. CTA: Ask About Milepost — https://support.8westit.com",
+    "category": "MSP security compliance",
+    "tags": [
+      "IT compliance operations",
+      "RMM security monitoring",
+      "endpoint compliance",
+      "managed IT security"
+    ],
+    "author": "8 West IT, LLC",
+    "publishedAt": "2026-07-23T15:00:00.000Z",
+    "updatedAt": "2026-07-02T01:40:40.525Z",
+    "readingTimeMinutes": 3
+  },
+  {
+    "title": "Tool Sprawl Is Eating MSP Margins",
+    "slug": "tool-sprawl-is-eating-msp-margins",
+    "url": "/blog/posts/tool-sprawl-is-eating-msp-margins/",
+    "excerpt": "Every extra tool adds cost, training, integration work, and context switching. MSP tool sprawl is not just annoying. It is a margin problem. CTA: Ask About Milepost — https://support.8westit.com",
+    "category": "MSP tool sprawl",
+    "tags": [
+      "RMM consolidation",
+      "MSP software stack",
+      "IT tool sprawl",
+      "managed services profitability"
+    ],
+    "author": "8 West IT, LLC",
+    "publishedAt": "2026-07-20T15:00:00.000Z",
+    "updatedAt": "2026-07-02T01:40:27.934Z",
+    "readingTimeMinutes": 4
+  },
+  {
+    "title": "One Technician, Thousands of Endpoints: The Real Promise of Modern RMM",
+    "slug": "one-technician-thousands-of-endpoints-the-real-promise-of-modern-rmm",
+    "url": "/blog/posts/one-technician-thousands-of-endpoints-the-real-promise-of-modern-rmm/",
+    "excerpt": "The goal is not to make technicians work harder. It is to make the platform handle the repetitive first pass so people can manage more endpoints with less chaos. CTA: Ask About Milepost — https://support.8westit.com",
+    "category": "modern RMM platform",
+    "tags": [
+      "endpoint management",
+      "MSP productivity",
+      "RMM automation",
+      "managed endpoints"
+    ],
+    "author": "8 West IT, LLC",
+    "publishedAt": "2026-07-16T15:00:00.000Z",
+    "updatedAt": "2026-07-02T01:40:11.034Z",
+    "readingTimeMinutes": 4
+  },
+  {
+    "title": "Why Your Business Needs an IT Map Before It Needs More Tools",
+    "slug": "why-your-business-needs-an-it-map-before-it-needs-more-tools",
+    "url": "/blog/posts/why-your-business-needs-an-it-map-before-it-needs-more-tools/",
+    "excerpt": "A simple IT map helps small businesses understand systems, vendors, access, and risk before spending money on more software.",
+    "category": "Field Notes",
+    "tags": [
+      "Field Notes",
+      "planning",
+      "documentation",
+      "small business IT"
+    ],
+    "author": "8 West IT, LLC",
+    "publishedAt": "2026-07-15T16:00:00.000Z",
+    "updatedAt": "2026-07-01T17:08:45.244Z",
+    "readingTimeMinutes": 2
+  },
+  {
+    "title": "Patch Management Should Not Turn Every Week Into a Fire Drill",
+    "slug": "patch-management-should-not-turn-every-week-into-a-fire-drill",
+    "url": "/blog/posts/patch-management-should-not-turn-every-week-into-a-fire-drill/",
+    "excerpt": "Patching should reduce risk, not generate a fresh pile of tickets every week. MSPs need visibility, staging, remediation, and reporting that clients can understand. CTA: Ask About Milepost — https://support.8westit.com",
+    "category": "patch management for MSPs",
+    "tags": [
+      "RMM patch management",
+      "Windows patching MSP",
+      "patch compliance",
+      "automated patching"
+    ],
+    "author": "8 West IT, LLC",
+    "publishedAt": "2026-07-13T15:00:00.000Z",
+    "updatedAt": "2026-07-02T01:39:59.691Z",
+    "readingTimeMinutes": 3
+  },
+  {
+    "title": "Remote Access Should Not Fail Right When the Client Is Watching",
+    "slug": "remote-access-should-not-fail-right-when-the-client-is-watching",
+    "url": "/blog/posts/remote-access-should-not-fail-right-when-the-client-is-watching/",
+    "excerpt": "Remote support is not just a feature. It is the moment the client sees whether your platform can actually help. CTA: Ask About Milepost — https://support.8westit.com",
+    "category": "remote access for MSPs",
+    "tags": [
+      "remote support tools",
+      "unattended remote access",
+      "RMM remote control",
+      "MSP remote support"
+    ],
+    "author": "8 West IT, LLC",
+    "publishedAt": "2026-07-09T15:00:00.000Z",
+    "updatedAt": "2026-07-02T01:39:23.334Z",
+    "readingTimeMinutes": 4
+  },
+  {
+    "title": "Alert Fatigue Is Not a Staffing Problem. It Is a Tooling Problem.",
+    "slug": "alert-fatigue-is-not-a-staffing-problem-it-is-a-tooling-problem",
+    "url": "/blog/posts/alert-fatigue-is-not-a-staffing-problem-it-is-a-tooling-problem/",
+    "excerpt": "When every alert sounds urgent, nothing feels urgent. MSP alert fatigue is usually a platform design problem, not a technician problem. Ask About Milepost — https://support.8westit.com",
+    "category": "Small Business IT",
+    "tags": [
+      "RMM alerts",
+      "IT monitoring alerts",
+      "endpoint alert noise",
+      "MSP efficiency",
+      "MSP alert fatigue"
+    ],
+    "author": "8 West IT, LLC",
+    "publishedAt": "2026-07-06T15:00:00.000Z",
+    "updatedAt": "2026-07-02T01:39:17.174Z",
+    "readingTimeMinutes": 4
+  },
+  {
     "title": "What an AI-Native RMM Should Do Before a Technician Opens the Ticket",
     "slug": "what-an-ai-native-rmm-should-do-before-a-technician-opens-the-ticket",
     "url": "/blog/posts/what-an-ai-native-rmm-should-do-before-a-technician-opens-the-ticket/",
