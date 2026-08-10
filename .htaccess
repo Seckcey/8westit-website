@@ -18,6 +18,11 @@ DirectoryIndex index.html
 
   # Defense-in-depth: local tooling and app workspaces should never be public.
   RewriteRule ^(tools|web_app)(/|$) - [R=404,L]
+
+  # /platform.html said what the homepage now says. Two pages competing for the
+  # same query is worse than one, so it is retired rather than left to rot —
+  # permanently, so whatever ranking and inbound links it earned move across.
+  RewriteRule ^platform\.html$ / [R=301,L]
 </IfModule>
 
 # Custom 404 page

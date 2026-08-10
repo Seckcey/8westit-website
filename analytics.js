@@ -6,9 +6,27 @@
   const ALLOWED_HOSTS = ["8westit.com", "www.8westit.com"];
   const pendingEvents = [];
 
+  // Plans are read from a fixed list, never from the URL. A signup link is the
+  // one place a query string reaches this file, and echoing an arbitrary value
+  // into an event property would quietly reintroduce the free-form tracking the
+  // Umami migration removed.
+  const KNOWN_PLANS = ["founding", "crew", "fleet", "harbor"];
+
+  function planFrom(href) {
+    const match = /[?&]plan=([a-z]{1,16})(?:&|$)/i.exec(href);
+    if (!match) return "unspecified";
+    const candidate = match[1].toLowerCase();
+    return KNOWN_PLANS.indexOf(candidate) === -1 ? "other" : candidate;
+  }
+
   function sourceArea(link) {
+    if (link.closest(".founding-bar")) return "founding_bar";
     if (link.closest(".site-header")) return "primary_navigation";
     if (link.closest(".hero")) return "hero";
+    if (link.closest("#pricing") || link.closest(".pricing-grid")) return "pricing";
+    if (link.closest("#how")) return "how_it_works";
+    if (link.closest("#apps")) return "apps";
+    if (link.closest("#answers")) return "answers";
     if (link.closest("#services")) return "services";
     if (link.closest("#milepost")) return "milepost";
     if (link.closest("#security")) return "security";
@@ -56,6 +74,31 @@
       return;
     }
 
+    // The top of the funnel. Without this the whole MSP motion is invisible:
+    // every signup click used to land in contact_email_clicked, where it was
+    // indistinguishable from somebody emailing about a printer.
+    if (/^https:\/\/id\.8westit\.com\/signup\.php/i.test(href)) {
+      trackEvent("signup_started", { source_area: area, plan: planFrom(href) });
+      return;
+    }
+
+    if (/^https:\/\/id\.8westit\.com/i.test(href)) {
+      trackEvent("suite_signin_clicked", { source_area: area });
+      return;
+    }
+
+    // The public Safeharbor sandbox — the closest thing to a product trial, and
+    // worth separating from a sign-in.
+    if (/^https:\/\/safeharbor\.8westit\.com/i.test(href)) {
+      trackEvent("sandbox_opened", { source_area: area });
+      return;
+    }
+
+    if (/^mailto:sales@/i.test(href)) {
+      trackEvent("walkthrough_requested", { source_area: area });
+      return;
+    }
+
     if (/^mailto:/i.test(href)) {
       trackEvent("contact_email_clicked", { source_area: area });
       return;
@@ -63,6 +106,11 @@
 
     if (/^https:\/\/support\.8westit\.com\/?(?:$|[?#])/i.test(href)) {
       trackEvent("milepost_login_clicked", { source_area: area });
+      return;
+    }
+
+    if (href === "/pricing.html" || href === "pricing.html") {
+      trackEvent("pricing_link_clicked", { source_area: area });
       return;
     }
 
