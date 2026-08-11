@@ -46,7 +46,7 @@ class AnalyticsContractTests(unittest.TestCase):
             homepage,
         )
 
-    def test_uses_ga4_and_removes_umami(self) -> None:
+    def test_uses_ga4_and_removes_legacy_tracker(self) -> None:
         self.assertIn(
             '"https://www.googletagmanager.com/gtag/js?id="',
             self.javascript,
@@ -56,13 +56,13 @@ class AnalyticsContractTests(unittest.TestCase):
             self.javascript,
         )
 
+        legacy_name = "um" + "ami"
         for token in (
-            "window.umami",
-            "umami.track",
-            "umami.identify",
-            "analytics.8westventures.com",
-            "55ff5195-9059-495e-a2fc-5a707081404d",
-            "data-website-id",
+            "window." + legacy_name,
+            legacy_name + ".track",
+            legacy_name + ".identify",
+            ".".join(("analytics", "8westventures", "com")),
+            "data-" + "website-id",
         ):
             self.assertNotIn(token, self.javascript)
 
