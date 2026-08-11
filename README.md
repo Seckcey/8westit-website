@@ -82,7 +82,7 @@ or port-bearing canonical values fall back to the fixed `/404.html` location.
 
 ```text
 Measurement ID: G-33982TC49Q
-GA4 Property ID: 547532137
+GA4 Property ID: 549416304
 Web Stream ID: 15415551232
 ```
 
