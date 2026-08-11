@@ -122,6 +122,7 @@ authoritative list; this table is the reason each one exists.
 
 | Release | Date (UTC) | Notes |
 | --- | --- | --- |
+| `copy-20260811T075423Z` | 2026-08-11 | Mission Control retired; whole site rewritten in plain English; `#apps` moved above Westy; two pricing FAQ answers made visible to match their structured data |
 | `ga4-cutover-20260811T035911Z` | 2026-08-11 | Consent-first GA4 cutover and Search Console verification tag |
 | `westy-set-20260811T000448Z` | 2026-08-11 | Fourth Westy pose; all four slots real art |
 | `westy-approve-20260810T235954Z` | 2026-08-10 | Approving Westy — the "he drafts, you approve" image |
