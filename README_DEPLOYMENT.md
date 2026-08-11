@@ -45,15 +45,32 @@ Local-only files and folders that must not be uploaded
 
 1. Make sure the working tree is what you intend to ship and it has been pushed to `origin/main`.
 
-2. Create a new release as a copy of the active one, overlay the public files from the repo,
+2. **If you changed any image, stamp the asset URLs first:**
+
+   ```bash
+   python tools/stamp-assets.py
+   ```
+
+   Skipping this is the single easiest way to waste an afternoon. `.htaccess` caches
+   images for seven days and Cloudflare honours it, so a replaced file deploys
+   perfectly and changes nothing anyone can see — the CDN keeps serving the old bytes
+   from the same unchanged URL. It happened on 2026-08-10 with a Westy avatar: the
+   plain URL returned the previous file while the same URL with `?cb=` returned the
+   new one, `cf-cache-status: HIT`. Stamping appends a content hash so the URL moves
+   when the bytes do. Commit the stamped pages.
+
+   Note this also means **verifying a deploy with a cache-buster hides the bug**.
+   Check the plain URL, the way a browser would.
+
+3. Create a new release as a copy of the active one, overlay the public files from the repo,
    and flip the symlink:
 
    ```bash
    TS=$(date -u +%Y%m%dT%H%M%SZ); REL="deploy-$TS"
    PREV=$(ssh milepost-ec2 "basename \$(sudo -n readlink -f /srv/8west/www/8westit.com/current)")
    ssh milepost-ec2 "sudo -n cp -a /srv/8west/www/8westit.com/releases/$PREV /srv/8west/www/8westit.com/releases/$REL"
-   tar czf - .htaccess 404.html index.html platform.html signin.html privacy.html service-area.html \
-     services.html styles.css script.js analytics.js robots.txt sitemap.xml site.webmanifest \
+   tar czf - .htaccess 404.html index.html pricing.html privacy.html service-area.html \
+     services.html signin.html styles.css script.js analytics.js robots.txt sitemap.xml site.webmanifest \
      assets blog/index.html blog/blog.js blog/posts.json blog/rss.xml blog/posts \
      | ssh milepost-ec2 "sudo -n tar xzf - -C /srv/8west/www/8westit.com/releases/$REL/public"
    ssh milepost-ec2 "sudo -n ln -sfn /srv/8west/www/8westit.com/releases/$REL /srv/8west/www/8westit.com/current"
@@ -64,18 +81,25 @@ Local-only files and folders that must not be uploaded
    `current` to an empty release. Resolve the previous release name in its own step as above, and
    confirm the symlink only after the new release is fully populated.
 
+   A new release is always a **copy of the current one**, never an empty directory: some files
+   exist only on the server (`metrics_history.php`) and starting from scratch loses them.
+
    Adjust the `tar` file list if `DEPLOYMENT_MANIFEST.md` changes. Never include `web_app/`,
    `tools/`, `blog/.generated-posts.json`, or any other manifest "do not upload" entry.
 
-3. Verify:
+4. Verify — plain URLs, no cache-busting:
 
    ```bash
-   for u in https://8westit.com/ https://8westit.com/signin.html https://8westit.com/blog/; do
-     echo -n "$u -> "; curl -s -o /dev/null -w "%{http_code}\n" "$u";
+   for u in / /pricing.html /services.html /service-area.html /blog/ /privacy.html; do
+     printf "%-24s " "$u"; curl -s -o /dev/null -w "%{http_code}
+" "https://8westit.com$u";
    done
    ```
 
-   Also open one published blog post URL.
+   Also open one published blog post, and if you changed an image, confirm the page
+   requests the stamped URL and that URL returns the new file.
+
+5. Add a row to the release history below.
 
 ### Rollback
 
@@ -93,15 +117,27 @@ ssh milepost-ec2 "sudo -n ls /srv/8west/www/8westit.com/releases/"
 
 ### Release history
 
+Newest first. `ssh milepost-ec2 "sudo -n ls /srv/8west/www/8westit.com/releases/"` is the
+authoritative list; this table is the reason each one exists.
+
 | Release | Date (UTC) | Notes |
 | --- | --- | --- |
+| `westy-set-20260811T000448Z` | 2026-08-11 | Fourth Westy pose; all four slots real art |
+| `westy-approve-20260810T235954Z` | 2026-08-10 | Approving Westy — the "he drafts, you approve" image |
+| `stamped-20260810T235615Z` | 2026-08-10 | Content-hash stamping on image URLs (fixes the stale-CDN bug) |
+| `westy-size-20260810T235220Z` | 2026-08-10 | Avatars rendered larger; 62px was too small to read a pose |
+| `westy-point-20260810T234854Z` | 2026-08-10 | Pointing Westy, keyed off magenta |
+| `westy-20260810T225102Z` | 2026-08-10 | Westy section, self-healing section, founding cohort of 36 |
+| `frontpage-20260810T212440Z` | 2026-08-10 | Real OG image, product marks, comparison table, sticky mobile CTA |
+| `blog-20260810T173552Z` | 2026-08-10 | Eight overdue posts published |
+| `msp365-20260810T163151Z` | 2026-08-10 | Homepage becomes 8 West IT 365; local services move to `/services.html`; `platform.html` retired with a 301 |
+| `tenant-login-20260722T173658Z` | 2026-07-22 | Tenant Login points to 8 West ID |
+| `platform-split-20260722T170617Z` | 2026-07-22 | `platform.html` rebuilt as marketing page (later retired) |
+| `mspplatform-20260722T165632Z` | 2026-07-22 | `signin.html` becomes the MSP Platform page |
+| `signin-20260722T164421Z` | 2026-07-22 | Tenant sign-in app launcher with suite app tiles |
+| `suite-20260722T163205Z` | 2026-07-22 | MSP suite platform page + per-technician pricing |
+| `analytics-20260720T091437Z` | 2026-07-20 | Umami analytics replaces the dormant GA4 loader |
 | `hostgator-20260717T121624Z` | 2026-07-17 | Final HostGator-era snapshot |
-| `analytics-20260720T091437Z` | 2026-07-20 | Umami analytics replacement |
-| `suite-20260722T163205Z` | 2026-07-22 | MSP suite platform page + pricing (`platform.html`) |
-| `signin-20260722T164421Z` | 2026-07-22 | Tenant sign-in app launcher (`signin.html`) with suite app tiles |
-| `mspplatform-20260722T165632Z` | 2026-07-22 | `signin.html` becomes the MSP Platform page; `platform.html` removed; "Try 8 West IT 365" mailto CTA |
-| `platform-split-20260722T170617Z` | 2026-07-22 | `platform.html` rebuilt as marketing page; `signin.html` kept as interim launcher |
-| `tenant-login-20260722T173658Z` | 2026-07-22 | Tenant Login points to 8 West ID (`https://id.8westit.com`) |
 
 Keep this table updated on every deploy.
 
@@ -158,10 +194,13 @@ Future scheduled posts must not appear in `blog/posts.json`, RSS, generated post
 ## Final Pre-Deploy Check
 
 1. Review `DEPLOYMENT_MANIFEST.md`.
-2. Confirm `robots.txt` only references public crawl instructions and the public sitemap.
-3. Confirm `sitemap.xml` includes published public URLs only.
-4. Confirm `tools/blog-admin/`, `web_app/`, and draft source JSON are not in the tar list.
-5. Deploy, then verify `https://8westit.com/`, `https://8westit.com/blog/`, and one published post URL.
+2. If any image changed, confirm `python tools/stamp-assets.py` has been run and the
+   stamped pages are committed.
+3. Run `python -m unittest discover -s tests` — the analytics contract must pass.
+4. Confirm `robots.txt` only references public crawl instructions and the public sitemap.
+5. Confirm `sitemap.xml` includes published public URLs only.
+6. Confirm `tools/blog-admin/`, `web_app/`, and draft source JSON are not in the tar list.
+7. Deploy, then verify `https://8westit.com/`, `https://8westit.com/blog/`, and one published post URL.
 
 For admin usage details, see `BLOG_ADMIN.md`.
 

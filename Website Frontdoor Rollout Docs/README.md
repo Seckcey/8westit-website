@@ -1,3 +1,14 @@
+> **Historical — superseded 2026-08-10.**
+>
+> This package planned the June 2026 "front door" build, in which 8westit.com was a
+> local managed-services site that introduced Milepost as a coming product. That is
+> no longer what the site is: the homepage now sells 8 West IT 365 to MSPs and the
+> local business lives at `/services.html`.
+>
+> Kept because the competitor research in `Research/` is still sound and was used
+> for the current page. For what the site is now, see the root `README.md` and
+> `docs/PRODUCT_STRATEGY_STATUS.md`.
+
 # 8 West IT Front Door + Milepost Alignment Rollout
 
 This package contains the Office 365-ready planning docs for the public 8westit.com website and its relationship to Milepost at https://support.8westit.com.

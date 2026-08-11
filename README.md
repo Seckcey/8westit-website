@@ -1,0 +1,104 @@
+# 8westit.com
+
+The public website for **8 West IT, LLC**. Two audiences, one repository:
+
+| Path | Audience | Job |
+|---|---|---|
+| `/` and `/pricing.html` | MSP owners | Sell **8 West IT 365**, the software suite |
+| `/services.html`, `/service-area.html` | San Diego small businesses | The managed service business |
+| `/blog/` | Both | Ten posts, eight aimed at MSPs |
+
+Live at **https://8westit.com**.
+
+## What it is built from
+
+Hand-written static HTML, one stylesheet, one script file. **No framework, no build
+step, no dependencies, no package manager.** That is deliberate: the whole site
+is served as files by Apache, first byte lands in under 200ms, and anybody can
+open `index.html` and read it.
+
+```
+index.html          8 West IT 365 — the product page
+pricing.html        Four plans, published prices
+services.html       The San Diego managed service business
+service-area.html   Local coverage
+signin.html         Static app launcher for existing tenants
+privacy.html        Privacy notice
+404.html
+styles.css          One stylesheet, ~2500 lines, sectioned by page area
+script.js           Nav, scroll reveals, the founding-places counter
+analytics.js        Umami, 10 approved events, gated by tests/
+assets/             Brand marks, Westy avatars, OG image
+blog/               GENERATED — do not hand-edit, see BLOG_ADMIN.md
+tools/              LOCAL ONLY — never deployed
+tests/              Analytics privacy contract, runs in CI
+```
+
+## Working on it
+
+There is nothing to install. Edit the files, then:
+
+```bash
+python -m http.server 8080     # open http://127.0.0.1:8080
+python -m unittest discover -s tests
+python tools/stamp-assets.py   # only if you changed an image
+```
+
+Deploying is documented in **[README_DEPLOYMENT.md](README_DEPLOYMENT.md)** and the
+file list lives in **[DEPLOYMENT_MANIFEST.md](DEPLOYMENT_MANIFEST.md)**. Read both
+before your first deploy; there are two traps in there that have each cost a day.
+
+## Things worth knowing before you change something
+
+**The blog is generated.** `blog/` is written by `tools/blog-admin`. Editing it by
+hand works until the next generation silently overwrites you. See
+[BLOG_ADMIN.md](BLOG_ADMIN.md). The generator also owns `sitemap.xml`, so add new
+static pages to its `staticUrls` list or they vanish on the next publish.
+
+**Images are cache-stamped.** `.htaccess` caches images for seven days and
+Cloudflare honours it, so replacing a file changes nothing a visitor sees — the
+CDN keeps serving the old bytes from the same URL. `tools/stamp-assets.py` appends
+a content hash to image URLs. **Run it after changing any image, before deploying.**
+
+**Analytics events are a contract.** `analytics.js` may only send the ten approved
+event names, with categorical properties, never free-form URLs or page text.
+`tests/test_analytics_contract.py` enforces this in CI and will fail the build if a
+new event appears. That is intentional — it is the guardrail on a deliberately
+privacy-narrow analytics setup.
+
+**Everything the page claims is built.** The homepage names what is *not* finished
+(patch management, EDR, non-Windows agents) rather than leaving buyers to discover
+it later. The pricing is published because two of the seven competitors in the
+comparison table will not publish theirs — that contrast is the argument. Do not
+add a claim you cannot demonstrate; it costs more here than the feature is worth.
+
+**The Founding Crew count is real.** 36 places, and the number on the page matches
+what signup will actually accept. See [docs/PRODUCT_STRATEGY_STATUS.md](docs/PRODUCT_STRATEGY_STATUS.md).
+
+## Where the rest of it lives
+
+This repo is only the website. The product it sells is elsewhere:
+
+| | |
+|---|---|
+| Sign-in, tenants, billing | `Seckcey/8_west_id` — id.8westit.com |
+| Milepost (RMM) | `Seckcey/8westit_webapp` — support.8westit.com |
+| Safeharbor (help desk) | `Seckcey/8_west_helpdesk` — safeharbor.8westit.com |
+| Coastmark (billing) | `Seckcey/coastmark` — coastmark.8westit.com |
+| Mission Control | `Seckcey/mission_control` — mc.8westit.com |
+| Control Panel | `Seckcey/8_west_control_panel` — cp.8westit.com |
+| Westy (the assistant) | `Seckcey/8_west_westy` — westy.8westit.com |
+
+Signup, Checkout and subscription state are all in **8 West ID**, not here. The
+website only links to `id.8westit.com/signup.php`.
+
+## Documentation index
+
+| File | What it covers |
+|---|---|
+| [README_DEPLOYMENT.md](README_DEPLOYMENT.md) | How to deploy, roll back, and the release history |
+| [DEPLOYMENT_MANIFEST.md](DEPLOYMENT_MANIFEST.md) | Exactly what ships and what must never ship |
+| [BLOG_ADMIN.md](BLOG_ADMIN.md) | Running the local blog tool, drafts and scheduling |
+| [docs/PRODUCT_STRATEGY_STATUS.md](docs/PRODUCT_STRATEGY_STATUS.md) | Positioning, pricing, and which older strategy docs are void |
+| [assets/westy/README.md](assets/westy/README.md) | Westy's avatar slots and how to generate new poses |
+| [docs/archive/](docs/archive/) | Completed 2026 rollout checklists, kept for history |

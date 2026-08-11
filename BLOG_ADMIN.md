@@ -126,3 +126,18 @@ tools/blog-admin/content/posts/
 ```
 
 Each post is stored as one JSON file. Use the admin UI for normal editing instead of editing JSON by hand.
+
+## The generator also owns sitemap.xml
+
+`Generate Static Site` rewrites `sitemap.xml` from scratch, using the static page
+list in `tools/blog-admin/lib/blog-core.js` (`renderSitemap`, the `staticUrls`
+array) plus every public post.
+
+**A new static page must be added to that array**, or it will silently disappear
+from the sitemap the next time anybody publishes a blog post. `/pricing.html` is in
+there; `/platform.html` was removed when that page was retired.
+
+The same generator owns the navigation and footer on every blog page
+(`renderSiteHeader` / `renderSiteFooter` in the same file). Changing the site nav
+means changing it there too, or the blog drifts away from the rest of the site on
+the next generation.

@@ -32,6 +32,15 @@ Upload these public asset folders:
 assets/
 ```
 
+`assets/` includes the brand marks, the Westy avatars (`assets/westy/`), the Open
+Graph image (`assets/og/`), and `assets/founding.json`, which `script.js` fetches
+on page load for the Founding Crew count.
+
+**If any image under `assets/` changed, run `python tools/stamp-assets.py` before
+deploying.** Images are cached for seven days by `.htaccess` and by Cloudflare, so
+without a content-stamped URL the CDN keeps serving the previous bytes and the
+deploy appears to do nothing. See README_DEPLOYMENT.md step 2.
+
 Upload these generated public blog files:
 
 ```text
@@ -79,6 +88,9 @@ logs/
 .env
 .env.*
 ```
+
+`tools/` is local tooling and never ships — that includes `tools/stamp-assets.py`,
+which rewrites URLs in the pages before a deploy but is not itself part of the site.
 
 Draft-only and scheduled source JSON files live under `tools/blog-admin/content/posts/`. Keep them local or in private backup storage only. Do not place them in the public docroot.
 
