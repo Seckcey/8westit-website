@@ -106,25 +106,38 @@
           <article class="service-card reveal delay-1">
             <h3>Website Analytics</h3>
             <p>
-              The website may use privacy-conscious analytics to understand basic site usage,
-              such as page visits, contact link clicks, and general performance. Analytics are
-              not intended to collect sensitive personal information.
+              If you choose <strong>Allow analytics</strong>, this website uses Google Analytics 4
+              to understand the validated canonical origin and path of the static page viewed,
+              its fixed page category, a bounded referring-source category, and ten approved
+              interactions such as a pricing click or the start of a signup. Query strings and
+              URL hashes are removed. Event details are categorical; the site does not
+              intentionally send page text, form contents, user IDs, or raw clicked-link URLs to
+              analytics.
             </p>
           </article>
 
-          <article class="service-card reveal delay-2">
+          <article class="service-card reveal delay-2" id="analytics-preferences">
             <h3>Cookies and Tracking</h3>
             <p>
-              Analytics tools may use cookies or similar technologies if enabled. Tracking is
-              intended to support website improvement, not to sell personal information.
+              The Google tag stays off and makes no Google network request until you allow
+              analytics. If allowed, Google Analytics may set first-party analytics cookies.
+              Advertising storage, Google Signals, advertising personalization, and advertising
+              user data remain disabled. Your choice is saved in this browser&rsquo;s local storage.
+            </p>
+            <button class="button button-secondary analytics-preferences-button" type="button"
+              data-analytics-preferences aria-haspopup="dialog">Review analytics preferences</button>
+            <p class="analytics-preference-status" data-analytics-preference-status aria-live="polite">
+              Current choice: not selected. Analytics are off.
             </p>
           </article>
 
           <article class="service-card reveal delay-3">
             <h3>Third-Party Services</h3>
             <p>
-              The website may link to third-party services, such as email clients, search engines,
-              browser tools, or analytics providers. Those services have their own policies.
+              Google provides the optional analytics service. Google has its own
+              <a href="https://policies.google.com/privacy" rel="noopener">privacy policy</a>.
+              Links to email clients, search engines, and other 8 West IT services are governed
+              by the policies of those services.
             </p>
           </article>
         </div>
@@ -144,6 +157,12 @@
           <p>
             8 West IT does not use this public frontdoor website to collect payment information,
             client portal credentials, or sensitive operational data.
+          </p>
+          <p>
+            Analytics reporting uses the validated canonical page origin and path without query
+            strings or hashes, plus fixed page and referring-source categories. Automatic enhanced
+            measurement is disabled so Google does not create a second set of outbound-click,
+            scroll, search, download, or form-interaction events.
           </p>
         </div>
 
@@ -203,7 +222,7 @@
           <a class="button button-secondary full" href="mailto:info@8westit.com">Email 8 West IT</a>
 
           <p class="tiny">
-            Last updated: June 30, 2026
+            Last updated: August 10, 2026
           </p>
         </div>
       </div>

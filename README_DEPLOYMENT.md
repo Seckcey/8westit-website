@@ -122,6 +122,7 @@ authoritative list; this table is the reason each one exists.
 
 | Release | Date (UTC) | Notes |
 | --- | --- | --- |
+| `ga4-cutover-20260811T035911Z` | 2026-08-11 | Consent-first GA4 cutover and Search Console verification tag |
 | `westy-set-20260811T000448Z` | 2026-08-11 | Fourth Westy pose; all four slots real art |
 | `westy-approve-20260810T235954Z` | 2026-08-10 | Approving Westy — the "he drafts, you approve" image |
 | `stamped-20260810T235615Z` | 2026-08-10 | Content-hash stamping on image URLs (fixes the stale-CDN bug) |
