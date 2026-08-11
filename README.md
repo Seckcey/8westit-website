@@ -123,7 +123,6 @@ This repo is only the website. The product it sells is elsewhere:
 | Milepost (RMM) | `Seckcey/8westit_webapp` — support.8westit.com |
 | Safeharbor (help desk) | `Seckcey/8_west_helpdesk` — safeharbor.8westit.com |
 | Coastmark (billing) | `Seckcey/coastmark` — coastmark.8westit.com |
-| Mission Control | `Seckcey/mission_control` — mc.8westit.com |
 | Control Panel | `Seckcey/8_west_control_panel` — cp.8westit.com |
 | Westy (the assistant) | `Seckcey/8_west_westy` — westy.8westit.com |
 

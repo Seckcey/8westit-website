@@ -18,8 +18,8 @@ That is no longer the plan. The products shipped closed-source and commercial:
 
 - `Seckcey/8westit_webapp` (Milepost) — *"proprietary, commercial RMM … Closed source, all
   rights reserved."*
-- Safeharbor, Coastmark, Mission Control, 8 West ID, and the 365 Control Panel are all
-  private, first-party, commercial applications behind suite SSO.
+- Safeharbor, Coastmark, 8 West ID, and the 365 Control Panel are all private,
+  first-party, commercial applications behind suite SSO.
 
 **Sections 1–7 and 9–10 of that roadmap remain useful** — the market analysis, the MSP pain
 points, the architectural foundations, and the phase sequencing are all still the plan. Only
