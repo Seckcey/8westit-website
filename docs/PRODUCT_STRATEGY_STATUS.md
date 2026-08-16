@@ -1,6 +1,6 @@
 # Product strategy status — 8 West IT 365
 
-**Last reviewed: 2026-08-10**
+**Last reviewed: 2026-08-15**
 
 This note records which strategy documents in this repository are current and which are
 historical. It exists because the roadmap in `Milepost-Product-Roadmap.docx` describes a
@@ -77,9 +77,11 @@ links to `id.8westit.com/signup.php`. See `Seckcey/8_west_id` →
 
 ## What the page claims, and why that is a constraint
 
-The homepage names what is **not** finished — automated patch management, native EDR, and
-macOS/Linux agents — in the FAQ, rather than leaving a buyer to discover it in month two.
-The self-healing section says the playbook library is still small.
+The homepage names what is **not** finished — automatic patch rollout and rollback, native
+EDR, full macOS feature parity, and a Linux agent — in the FAQ, rather than leaving a buyer
+to discover it in month two. It also says what has shipped: Windows update scanning,
+operator-approved patch and software installs, and a limited macOS inventory agent. The
+self-healing section says the playbook library is still small.
 
 That is not modesty, it is the same argument as the published pricing. The page attacks
 competitors for hidden prices and overpromised AI; every unsupported claim added here costs
