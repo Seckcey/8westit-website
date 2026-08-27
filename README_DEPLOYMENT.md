@@ -62,6 +62,10 @@ Local-only files and folders that must not be uploaded
    Note this also means **verifying a deploy with a cache-buster hides the bug**.
    Check the plain URL, the way a browser would.
 
+   Files under `assets/trail/` use a content hash in the filename instead of a
+   query-string stamp. If one changes, copy it under a new hashed filename and
+   update every reference. Do not overwrite an existing hashed Trail asset.
+
 3. Create a new release as a copy of the active one, overlay the public files from the repo,
    and flip the symlink:
 
@@ -71,7 +75,7 @@ Local-only files and folders that must not be uploaded
    ssh milepost-ec2 "sudo -n cp -a /srv/8west/www/8westit.com/releases/$PREV /srv/8west/www/8westit.com/releases/$REL"
    tar czf - .htaccess 404.html index.html pricing.html privacy.html service-area.html \
      services.html signin.html styles.css script.js analytics.js robots.txt sitemap.xml site.webmanifest \
-     assets blog/index.html blog/blog.js blog/posts.json blog/rss.xml blog/posts \
+     trail/index.html assets blog/index.html blog/blog.js blog/posts.json blog/rss.xml blog/posts \
      | ssh milepost-ec2 "sudo -n tar xzf - -C /srv/8west/www/8westit.com/releases/$REL/public"
    ssh milepost-ec2 "sudo -n ln -sfn /srv/8west/www/8westit.com/releases/$REL /srv/8west/www/8westit.com/current"
    ```
@@ -90,10 +94,17 @@ Local-only files and folders that must not be uploaded
 4. Verify — plain URLs, no cache-busting:
 
    ```bash
-   for u in / /pricing.html /services.html /service-area.html /blog/ /privacy.html; do
+   for u in / /trail/ /pricing.html /services.html /service-area.html /blog/ /privacy.html; do
      printf "%-24s " "$u"; curl -s -o /dev/null -w "%{http_code}
 " "https://8westit.com$u";
    done
+   ```
+
+   Confirm the retired campaign shortcut redirects to the canonical homepage
+   and preserves attribution parameters:
+
+   ```bash
+   curl -sI "https://8westit.com/365?utm_source=legacy" | grep -Ei "^(HTTP/|location:)"
    ```
 
    Also open one published blog post, and if you changed an image, confirm the page
@@ -122,6 +133,7 @@ authoritative list; this table is the reason each one exists.
 
 | Release | Date (UTC) | Notes |
 | --- | --- | --- |
+| `trail-launch-20260827T001924Z` | 2026-08-27 | 8 West Trail homepage module and landing page, consent-gated Trail analytics, campaign-safe game links, and legacy `/365` redirect |
 | `copy-20260811T075423Z` | 2026-08-11 | Mission Control retired; whole site rewritten in plain English; `#apps` moved above Westy; two pricing FAQ answers made visible to match their structured data |
 | `ga4-cutover-20260811T035911Z` | 2026-08-11 | Consent-first GA4 cutover and Search Console verification tag |
 | `westy-set-20260811T000448Z` | 2026-08-11 | Fourth Westy pose; all four slots real art |
@@ -202,7 +214,8 @@ Future scheduled posts must not appear in `blog/posts.json`, RSS, generated post
 4. Confirm `robots.txt` only references public crawl instructions and the public sitemap.
 5. Confirm `sitemap.xml` includes published public URLs only.
 6. Confirm `tools/blog-admin/`, `web_app/`, and draft source JSON are not in the tar list.
-7. Deploy, then verify `https://8westit.com/`, `https://8westit.com/blog/`, and one published post URL.
+7. Deploy, then verify `https://8westit.com/`, `https://8westit.com/trail/`,
+   `https://8westit.com/blog/`, and one published post URL.
 
 For admin usage details, see `BLOG_ADMIN.md`.
 

@@ -25,6 +25,9 @@
     home: {
       category: "product_home"
     },
+    trail: {
+      category: "trail"
+    },
     pricing: {
       category: "pricing"
     },
@@ -86,6 +89,10 @@
   function sourceArea(link) {
     if (link.closest(".founding-bar")) return "founding_bar";
     if (link.closest(".site-header")) return "primary_navigation";
+    if (link.closest(".trail-home-section")) return "homepage_trail";
+    if (link.closest(".trail-landing-hero")) return "trail_hero";
+    if (link.closest(".trail-story")) return "trail_story";
+    if (link.closest(".trail-workflow-section")) return "trail_workflow";
     if (link.closest(".hero")) return "hero";
     if (link.closest("#pricing") || link.closest(".pricing-grid")) return "pricing";
     if (link.closest("#how")) return "how_it_works";
@@ -103,6 +110,9 @@
     const path = (canonicalPath || "/").toLowerCase();
 
     if (path === "/" || path === "/index.html") return PAGE_CONTEXTS.home;
+    if (path === "/trail" || path === "/trail/" || path === "/trail/index.html") {
+      return PAGE_CONTEXTS.trail;
+    }
     if (path === "/pricing.html") return PAGE_CONTEXTS.pricing;
     if (path === "/services.html") return PAGE_CONTEXTS.services;
     if (path === "/service-area.html") return PAGE_CONTEXTS.serviceArea;
@@ -274,6 +284,11 @@
 
     if (/^https:\/\/safeharbor\.8westit\.com/i.test(href)) {
       trackEvent("sandbox_opened", { source_area: area });
+      return;
+    }
+
+    if (/^https:\/\/8wt\.8westit\.com\/?(?:$|[?#])/i.test(href)) {
+      trackEvent("trail_game_opened", { source_area: area });
       return;
     }
 

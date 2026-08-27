@@ -2906,3 +2906,943 @@ h3 {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   The 8 West Trail campaign
+
+   All campaign components are prefixed with trail- so the comic-book product
+   tour can sit inside the existing 8 West IT design system without changing
+   unrelated product, service, or blog surfaces.
+   ========================================================================== */
+
+.site-nav .nav-trail-link[aria-current="page"] {
+  color: var(--white);
+  box-shadow: inset 0 -2px 0 var(--cyan-300);
+}
+
+.trail-mobile-play {
+  display: none;
+  color: var(--cyan-300);
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.trail-home-section {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(125, 220, 255, 0.12);
+  border-bottom: 1px solid rgba(125, 220, 255, 0.12);
+  background:
+    radial-gradient(circle at 78% 45%, rgba(45, 140, 255, 0.17), transparent 32rem),
+    linear-gradient(180deg, rgba(2, 14, 31, 0.4), rgba(5, 25, 52, 0.64));
+}
+
+.trail-home-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("assets/trail/halftone-9c7ae636.png");
+  background-size: 420px;
+  mix-blend-mode: screen;
+}
+
+.trail-home-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(560px, 1.14fr);
+  gap: 52px;
+  align-items: center;
+}
+
+.trail-home-copy {
+  max-width: 570px;
+}
+
+.trail-home-copy h2 {
+  max-width: 560px;
+  font-size: clamp(2.25rem, 4.2vw, 3.7rem);
+  line-height: 1.04;
+}
+
+.trail-home-lede {
+  margin-bottom: 0;
+  color: var(--muted-strong);
+  font-size: 1.08rem;
+  line-height: 1.72;
+}
+
+.trail-home-actions,
+.trail-landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+  margin-top: 30px;
+}
+
+.trail-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--cyan-300);
+  font-weight: 900;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.trail-inline-link svg {
+  flex: 0 0 auto;
+  transition: transform 0.2s ease;
+}
+
+.trail-inline-link:hover svg,
+.trail-inline-link:focus svg {
+  transform: translateX(4px);
+}
+
+.trail-reassurance {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 22px 0 0;
+  color: var(--muted-strong);
+  font-size: 0.94rem;
+}
+
+.trail-reassurance span {
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  color: var(--navy-950);
+  background: var(--cyan-300);
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 1000;
+}
+
+.trail-game-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(250px, 0.75fr);
+  min-height: 430px;
+  overflow: hidden;
+  border: 10px solid #313b48;
+  border-radius: 26px;
+  outline: 2px solid rgba(255, 246, 217, 0.8);
+  outline-offset: -7px;
+  background: #fff6d9;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.42), 0 0 52px rgba(45, 140, 255, 0.14);
+}
+
+.trail-game-art {
+  min-height: 430px;
+  overflow: hidden;
+  border-right: 4px solid #111;
+}
+
+.trail-game-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% center;
+}
+
+.trail-game-panel {
+  padding: 18px;
+  color: #111;
+  background-color: #fff3ce;
+  background-image:
+    linear-gradient(rgba(255, 246, 217, 0.84), rgba(255, 246, 217, 0.84)),
+    url("assets/trail/paper-8a09095e.webp");
+  background-size: auto, 420px;
+  font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
+}
+
+.trail-game-panel p {
+  color: #111;
+}
+
+.trail-game-masthead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 3px solid #111;
+}
+
+.trail-game-masthead p {
+  margin: 0;
+  color: #d51f26;
+  font-size: clamp(1.7rem, 3vw, 2.55rem);
+  font-weight: 1000;
+  letter-spacing: -0.055em;
+  line-height: 0.8;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #111;
+}
+
+.trail-game-masthead > span {
+  flex: 0 0 auto;
+  padding: 7px 8px 5px;
+  border: 3px solid #111;
+  background: rgba(255, 255, 255, 0.54);
+  font-size: 0.78rem;
+  font-weight: 1000;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.trail-game-masthead small {
+  font-size: 0.54rem;
+}
+
+.trail-game-route {
+  margin: 13px 0 10px;
+  padding: 10px;
+  border: 2px solid #222;
+  background: rgba(255, 255, 255, 0.34);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.trail-game-stat {
+  margin-top: 8px;
+  padding: 8px 9px;
+  border: 2px solid #222;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.trail-game-stat p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 6px;
+  font-size: 0.73rem;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.trail-game-progress {
+  display: block;
+  height: 9px;
+  padding: 1px;
+  border: 2px solid #222;
+  border-radius: 999px;
+  background: #e3dcc9;
+}
+
+.trail-game-progress i {
+  display: block;
+  width: 7%;
+  height: 100%;
+  border-radius: inherit;
+  background: #efb51e;
+}
+
+.trail-game-dots {
+  display: flex;
+  justify-content: space-between;
+  gap: 3px;
+}
+
+.trail-game-dots i {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid #111;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.trail-game-start,
+.trail-road-button {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #111;
+  border: 3px solid #111;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #ffd84f, #f6b91d);
+  box-shadow: 4px 5px 0 #111;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: 1.08rem;
+  font-style: italic;
+  letter-spacing: 0.025em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.trail-game-start {
+  width: 100%;
+  margin-top: 12px;
+  padding: 0 10px;
+}
+
+.trail-game-start span {
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border: 2px solid #111;
+  border-radius: 50%;
+  font-family: Arial, sans-serif;
+  font-size: 0.67rem;
+  font-style: normal;
+}
+
+.trail-game-start:hover,
+.trail-game-start:focus,
+.trail-road-button:hover,
+.trail-road-button:focus {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 3px 0 #111;
+}
+
+.trail-game-mini-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.trail-game-mini-links span {
+  padding: 7px 6px;
+  color: #fff;
+  border: 2px solid #111;
+  border-radius: 4px;
+  background: #1d7732;
+  box-shadow: 2px 2px 0 #111;
+  font-size: 0.62rem;
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.trail-game-mini-links span:last-child {
+  grid-column: 1 / -1;
+}
+
+/* Trail landing page ------------------------------------------------------ */
+
+.trail-page {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(45, 140, 255, 0.18), transparent 32rem),
+    linear-gradient(180deg, var(--navy-950), #061d3b 58%, #031022);
+}
+
+.trail-landing-main {
+  overflow: hidden;
+}
+
+.trail-landing-hero {
+  padding: 42px 0 34px;
+}
+
+.trail-landing-hero > .container {
+  width: min(100% - 72px, 1400px);
+}
+
+.trail-landing-panel {
+  display: grid;
+  grid-template-columns: minmax(420px, 0.84fr) minmax(0, 1.16fr);
+  min-height: 520px;
+  overflow: hidden;
+  border: 10px solid #ead8b5;
+  border-radius: 24px;
+  outline: 3px solid #111;
+  outline-offset: -7px;
+  background: #fff3ce;
+  box-shadow: 0 34px 94px rgba(0, 0, 0, 0.38), 0 0 50px rgba(45, 140, 255, 0.12);
+}
+
+.trail-landing-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 42px;
+  color: #111;
+  background-color: #fff3ce;
+  background-image:
+    linear-gradient(rgba(255, 246, 217, 0.84), rgba(255, 246, 217, 0.84)),
+    url("assets/trail/paper-8a09095e.webp");
+  background-size: auto, 460px;
+}
+
+.trail-comic-kicker {
+  margin: 0 0 14px;
+  color: #bc242b;
+  font-family: "Arial Narrow", Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 1000;
+  letter-spacing: 0.075em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.trail-landing-copy h1 {
+  margin-bottom: 22px;
+  color: #090909;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: clamp(3rem, 3.25vw, 4rem);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 0.99;
+}
+
+.trail-landing-copy h1 span {
+  display: block;
+}
+
+.trail-landing-lede {
+  max-width: 550px;
+  margin: 0;
+  color: #202020;
+  font-size: 1.04rem;
+  line-height: 1.5;
+}
+
+.trail-road-button {
+  min-width: 190px;
+  min-height: 58px;
+  padding: 0 28px;
+  font-size: 1.4rem;
+}
+
+.trail-landing-copy .trail-inline-link {
+  color: #082a59;
+}
+
+.trail-landing-copy .trail-reassurance {
+  color: #222;
+}
+
+.trail-landing-copy .trail-reassurance span {
+  color: #fff;
+  background: #0f5b9f;
+}
+
+.trail-landing-art {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  border-left: 4px solid #111;
+  background: #ef7117;
+}
+
+.trail-landing-art > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.trail-route-badge {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  display: grid;
+  grid-template-columns: auto minmax(100px, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  width: min(360px, calc(100% - 48px));
+  padding: 12px 14px;
+  color: #111;
+  border: 4px solid #111;
+  border-radius: 12px;
+  background-color: #f2d69b;
+  background-image:
+    linear-gradient(rgba(255, 246, 217, 0.55), rgba(255, 246, 217, 0.55)),
+    url("assets/trail/paper-8a09095e.webp");
+  background-size: auto, 320px;
+  box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.75);
+  font-family: "Arial Narrow", Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 1000;
+  line-height: 1.02;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.trail-route-badge svg {
+  width: 100%;
+  height: 42px;
+}
+
+.trail-story {
+  padding: 28px 0 22px;
+}
+
+.trail-story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 42px;
+}
+
+.trail-story-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  min-width: 0;
+}
+
+.trail-story-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -30px;
+  width: 20px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue-500), var(--cyan-300));
+  box-shadow: 0 0 12px rgba(84, 168, 255, 0.7);
+}
+
+.trail-story-step img {
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  object-position: center;
+  border: 2px solid #f2dfba;
+  border-radius: 13px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.trail-story-step:first-child img {
+  object-position: center 67%;
+}
+
+.trail-story-number {
+  position: absolute;
+  top: -8px;
+  left: -14px;
+  z-index: 2;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  color: var(--navy-950);
+  border: 2px solid var(--navy-950);
+  border-radius: 50%;
+  background: var(--cyan-300);
+  font-family: var(--mono);
+  font-weight: 900;
+}
+
+.trail-story-step h2 {
+  margin-bottom: 6px;
+  font-size: 1.35rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.trail-story-step p {
+  margin: 0;
+  color: var(--muted-strong);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.trail-workflow-section {
+  padding-top: 42px;
+}
+
+.trail-workflow-panel {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.72fr) minmax(0, 1.28fr);
+  gap: 48px;
+  align-items: center;
+  padding: 42px 44px;
+  border: 1px solid rgba(125, 220, 255, 0.32);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 75% 50%, rgba(45, 140, 255, 0.15), transparent 30rem),
+    rgba(5, 25, 54, 0.82);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.22);
+}
+
+.trail-workflow-copy h2 {
+  font-size: clamp(2rem, 3.3vw, 3.1rem);
+}
+
+.trail-workflow-copy p {
+  margin: 0;
+  color: var(--muted-strong);
+  font-size: 1rem;
+}
+
+.trail-workflow-flow {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.trail-workflow-flow::before {
+  content: "";
+  position: absolute;
+  top: 64px;
+  right: 8%;
+  left: 8%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(84, 168, 255, 0.34), var(--cyan-300), rgba(84, 168, 255, 0.34));
+}
+
+.trail-workflow-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 170px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 10px;
+  color: var(--white);
+  border: 1px solid rgba(125, 220, 255, 0.42);
+  border-radius: 16px;
+  background: #071d3a;
+  text-align: center;
+}
+
+.trail-workflow-item svg {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 13px;
+}
+
+.trail-workflow-item strong {
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.trail-workflow-item small {
+  margin-top: 4px;
+  color: var(--muted-strong);
+  font-size: 0.72rem;
+}
+
+@media (max-width: 1180px) {
+  .trail-nav-enabled .site-nav {
+    gap: 12px;
+    font-size: 0.88rem;
+  }
+
+  .trail-nav-enabled .brand img {
+    width: 185px;
+  }
+
+  .trail-home-grid {
+    grid-template-columns: minmax(0, 0.78fr) minmax(520px, 1.22fr);
+    gap: 36px;
+  }
+
+  .trail-story-grid {
+    gap: 30px;
+  }
+
+  .trail-story-step {
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .trail-story-step img {
+    width: 90px;
+    height: 90px;
+  }
+}
+
+@media (max-width: 980px) {
+  .trail-nav-enabled {
+    --header-height: 76px;
+  }
+
+  .trail-nav-enabled .nav-toggle {
+    display: block;
+  }
+
+  .trail-nav-enabled .trail-mobile-play {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .trail-nav-enabled .site-nav {
+    position: fixed;
+    top: var(--header-height);
+    right: 16px;
+    left: 16px;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: rgba(3, 16, 34, 0.98);
+    box-shadow: var(--shadow);
+  }
+
+  .trail-nav-enabled .site-nav.is-open {
+    display: flex;
+  }
+
+  .trail-nav-enabled .site-nav a {
+    padding: 13px 16px;
+    border-radius: 14px;
+  }
+
+  .trail-nav-enabled .site-nav a:hover,
+  .trail-nav-enabled .site-nav a:focus {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .trail-nav-enabled .site-nav .nav-login,
+  .trail-nav-enabled .site-nav .nav-cta {
+    margin-top: 8px;
+    text-align: center;
+  }
+
+  .trail-nav-enabled .site-nav .nav-trail-link[aria-current="page"] {
+    box-shadow: inset 3px 0 0 var(--cyan-300);
+  }
+
+  .trail-home-grid,
+  .trail-landing-panel,
+  .trail-workflow-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .trail-home-copy {
+    max-width: 730px;
+  }
+
+  .trail-home-copy h2 {
+    max-width: 720px;
+  }
+
+  .trail-game-preview {
+    min-height: 390px;
+  }
+
+  .trail-game-art {
+    min-height: 390px;
+  }
+
+  .trail-landing-copy {
+    padding: 46px;
+  }
+
+  .trail-landing-hero > .container {
+    width: min(100% - 40px, 1400px);
+  }
+
+  .trail-landing-art {
+    min-height: 430px;
+    border-top: 4px solid #111;
+    border-left: 0;
+  }
+
+  .trail-story-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .trail-story-step {
+    grid-template-columns: 118px minmax(0, 1fr);
+    padding: 10px 0;
+  }
+
+  .trail-story-step img {
+    width: 118px;
+    height: 100px;
+  }
+
+  .trail-story-step:not(:last-child)::after {
+    top: auto;
+    right: auto;
+    bottom: -12px;
+    left: 58px;
+    width: 2px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 680px) {
+  .trail-landing-hero > .container {
+    width: min(100% - 26px, 1400px);
+  }
+
+  .trail-home-actions,
+  .trail-landing-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .trail-home-actions .button,
+  .trail-road-button {
+    width: 100%;
+  }
+
+  .trail-inline-link {
+    align-self: flex-start;
+  }
+
+  .trail-game-preview {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .trail-game-art {
+    min-height: 0;
+    aspect-ratio: 1200 / 630;
+    border-right: 0;
+    border-bottom: 4px solid #111;
+  }
+
+  .trail-game-panel {
+    padding: 20px;
+  }
+
+  .trail-game-masthead p {
+    font-size: 2.25rem;
+  }
+
+  .trail-game-dots i {
+    width: 12px;
+    height: 12px;
+  }
+
+  .trail-landing-hero {
+    padding-top: 24px;
+  }
+
+  .trail-landing-panel {
+    border-width: 7px;
+    border-radius: 18px;
+  }
+
+  .trail-landing-copy {
+    padding: 38px 28px 34px;
+  }
+
+  .trail-landing-copy h1 {
+    font-size: clamp(2.75rem, 12vw, 4rem);
+  }
+
+  .trail-landing-art {
+    min-height: 330px;
+  }
+
+  .trail-route-badge {
+    right: 14px;
+    bottom: 14px;
+    width: calc(100% - 28px);
+  }
+
+  .trail-workflow-panel {
+    gap: 30px;
+    padding: 30px 24px;
+  }
+
+  .trail-workflow-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trail-workflow-flow::before {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .trail-nav-enabled .brand img {
+    width: 150px;
+  }
+
+  .trail-home-section.section-pad {
+    padding-top: 66px;
+  }
+
+  .trail-home-copy h2 {
+    font-size: 2.6rem;
+  }
+
+  .trail-home-lede {
+    font-size: 1rem;
+  }
+
+  .trail-game-preview {
+    border-width: 7px;
+    border-radius: 19px;
+  }
+
+  .trail-landing-copy {
+    padding: 32px 22px 30px;
+  }
+
+  .trail-landing-copy h1 {
+    font-size: 2.85rem;
+  }
+
+  .trail-landing-lede {
+    font-size: 0.98rem;
+  }
+
+  .trail-landing-art {
+    min-height: 260px;
+  }
+
+  .trail-route-badge {
+    grid-template-columns: auto minmax(64px, 1fr) auto;
+    padding: 9px;
+    font-size: 0.62rem;
+  }
+
+  .trail-story-step {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .trail-story-step img {
+    width: 92px;
+    height: 92px;
+  }
+
+  .trail-story-step:not(:last-child)::after {
+    left: 45px;
+  }
+
+  .trail-story-step h2 {
+    font-size: 1.18rem;
+  }
+
+  .trail-story-step p {
+    font-size: 0.86rem;
+  }
+
+  .trail-workflow-flow {
+    gap: 12px;
+  }
+
+  .trail-workflow-item {
+    min-height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trail-inline-link svg,
+  .trail-game-start,
+  .trail-road-button {
+    transition: none;
+  }
+}

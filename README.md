@@ -5,6 +5,7 @@ The public website for **8 West IT, LLC**. Two audiences, one repository:
 | Path | Audience | Job |
 |---|---|---|
 | `/` and `/pricing.html` | MSP owners | Sell **8 West IT 365**, the software suite |
+| `/trail/` | MSP owners and technicians | Playable product tour that connects the 8 West Trail to the real workflow |
 | `/services.html`, `/service-area.html` | San Diego small businesses | The managed service business |
 | `/blog/` | Both | Ten posts, eight aimed at MSPs |
 
@@ -19,6 +20,7 @@ open `index.html` and read it.
 
 ```
 index.html          8 West IT 365 — the product page
+trail/index.html    The 8 West Trail campaign landing page
 pricing.html        Four plans, published prices
 services.html       The San Diego managed service business
 service-area.html   Local coverage
@@ -27,8 +29,8 @@ privacy.html        Privacy notice
 404.html
 styles.css          One stylesheet, ~2500 lines, sectioned by page area
 script.js           Nav, scroll reveals, the founding-places counter
-analytics.js        Consent-gated GA4, 10 approved events, gated by tests/
-assets/             Brand marks, Westy avatars, OG image
+analytics.js        Consent-gated GA4, 11 approved events, gated by tests/
+assets/             Brand marks, Westy avatars, OG image, Trail campaign art
 blog/               GENERATED — do not hand-edit, see BLOG_ADMIN.md
 tools/              LOCAL ONLY — never deployed
 tests/              Analytics privacy contract, runs in CI
@@ -60,7 +62,7 @@ Cloudflare honours it, so replacing a file changes nothing a visitor sees — th
 CDN keeps serving the old bytes from the same URL. `tools/stamp-assets.py` appends
 a content hash to image URLs. **Run it after changing any image, before deploying.**
 
-**Analytics events are a contract.** `analytics.js` may only send the ten approved
+**Analytics events are a contract.** `analytics.js` may only send the eleven approved
 event names, with categorical properties, never free-form URLs or page text.
 `tests/test_analytics_contract.py` enforces this in CI and will fail the build if a
 new event appears. That is intentional — it is the guardrail on a deliberately
@@ -94,7 +96,7 @@ The GA4 web stream must match the code's narrow collection boundary:
 
 1. Use `https://8westit.com` as the web stream URL.
 2. Turn **Enhanced Measurement off**. The site sends one manual `page_view` and its
-   ten approved categorical events; leaving Enhanced Measurement on would add a
+   eleven approved categorical events; leaving Enhanced Measurement on would add a
    second, broader set of page, outbound-click, scroll, search, download, and form
    events.
 3. Keep Google Signals, ads personalization, and user-provided data collection off

@@ -24,6 +24,7 @@ analytics.js
 robots.txt
 sitemap.xml
 site.webmanifest
+trail/index.html
 ```
 
 Upload these public asset folders:
@@ -33,13 +34,18 @@ assets/
 ```
 
 `assets/` includes the brand marks, the Westy avatars (`assets/westy/`), the Open
-Graph image (`assets/og/`), and `assets/founding.json`, which `script.js` fetches
-on page load for the Founding Crew count.
+Graph image (`assets/og/`), the content-hashed Trail campaign art
+(`assets/trail/`), and `assets/founding.json`, which `script.js` fetches on page
+load for the Founding Crew count.
 
 **If any image under `assets/` changed, run `python tools/stamp-assets.py` before
 deploying.** Images are cached for seven days by `.htaccess` and by Cloudflare, so
 without a content-stamped URL the CDN keeps serving the previous bytes and the
 deploy appears to do nothing. See README_DEPLOYMENT.md step 2.
+
+Trail campaign files already carry the first eight characters of their SHA-256
+in the filename. Replace one by adding a newly hashed filename and updating its
+HTML/CSS references; never overwrite an existing `assets/trail/*-<hash>.*` file.
 
 Upload these generated public blog files:
 

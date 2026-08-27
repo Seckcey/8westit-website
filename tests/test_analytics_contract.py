@@ -206,6 +206,7 @@ class AnalyticsContractTests(unittest.TestCase):
             "sandbox_opened",
             "walkthrough_requested",
             "pricing_link_clicked",
+            "trail_game_opened",
         }
         tracked = set(re.findall(r'trackEvent\("([a-z_]+)"', self.javascript))
 

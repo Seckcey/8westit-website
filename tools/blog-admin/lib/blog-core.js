@@ -723,6 +723,7 @@ ${items}
 function renderSitemap(publicPosts) {
   const staticUrls = [
     { loc: '/', priority: '1.0', changefreq: 'weekly' },
+    { loc: '/trail/', priority: '0.8', changefreq: 'monthly' },
     { loc: '/pricing.html', priority: '0.9', changefreq: 'monthly' },
     { loc: '/services.html', priority: '0.8', changefreq: 'monthly' },
     { loc: '/service-area.html', priority: '0.8', changefreq: 'monthly' },

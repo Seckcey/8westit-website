@@ -16,6 +16,11 @@ DirectoryIndex index.html
   RewriteCond %{HTTP_HOST} ^www\.8westit\.com$ [NC]
   RewriteRule ^ https://8westit.com%{REQUEST_URI} [L,R=301]
 
+  # Retire the old campaign shortcut. Apache keeps the original query string,
+  # so existing tagged links still reach the canonical product homepage with
+  # their attribution intact.
+  RewriteRule ^365/?$ / [R=301,L]
+
   # Defense-in-depth: local tooling and app workspaces should never be public.
   RewriteRule ^(tools|web_app)(/|$) - [R=404,L]
 
