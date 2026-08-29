@@ -736,6 +736,110 @@ h3 {
   flex: 0 0 auto;
 }
 
+/* 8 West IT 365 homepage bridge ----------------------------------------- */
+
+.home-365 {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(125, 220, 255, 0.2);
+  border-bottom: 1px solid rgba(125, 220, 255, 0.2);
+  background:
+    radial-gradient(circle at 82% 38%, rgba(45, 140, 255, 0.2), transparent 28rem),
+    linear-gradient(135deg, rgba(2, 14, 31, 0.92), rgba(5, 31, 63, 0.78));
+}
+
+.home-365::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 54%, rgba(125, 220, 255, 0.05));
+}
+
+.home-365-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(380px, 0.95fr);
+  gap: clamp(42px, 7vw, 92px);
+  align-items: center;
+}
+
+.home-365-copy {
+  max-width: 670px;
+}
+
+.home-365 .product-name {
+  margin-bottom: 10px;
+  font-size: clamp(2.8rem, 6vw, 5.15rem);
+}
+
+.home-365-tagline {
+  margin: 0 0 28px;
+  color: var(--cyan-300);
+  font-family: "Barlow Condensed", Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.15rem, 2.1vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.home-365 h2 {
+  max-width: 650px;
+  margin-bottom: 18px;
+  font-size: clamp(2rem, 4.2vw, 3.45rem);
+}
+
+.home-365-lede {
+  max-width: 650px;
+  margin-bottom: 30px;
+  color: var(--muted-strong);
+  font-size: 1.04rem;
+  line-height: 1.72;
+}
+
+.home-365-art {
+  display: flex;
+  min-height: 320px;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(26px, 4vw, 52px);
+  border: 1px solid rgba(125, 220, 255, 0.22);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 72% 34%, rgba(246, 201, 91, 0.12), transparent 12rem),
+    rgba(2, 13, 29, 0.5);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.25);
+}
+
+.home-365-art img {
+  display: block;
+  width: min(100%, 620px);
+  height: auto;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.3));
+}
+
+@media (max-width: 920px) {
+  .home-365-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-365-copy {
+    max-width: 760px;
+  }
+
+  .home-365-art {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 560px) {
+  .home-365-art {
+    min-height: 0;
+    padding: 26px 18px;
+    border-radius: 22px;
+  }
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(20px);
