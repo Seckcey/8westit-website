@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPORATE_LOGO = "assets/logo-light.svg"
+VERSIONED_CORPORATE_LOGO = "/assets/logo-light.svg?v=0351e4b2"
 REJECTED_HEADER_LOCKUP = "8w365-horizontal-dark-no-tagline.svg"
 PRODUCT_ROUTE = "/8-west-it-365/"
 
@@ -69,6 +70,12 @@ class ProductBrandingTests(unittest.TestCase):
         self.assertIn("We&rsquo;re the IT department your business doesn&rsquo;t have.", self.home)
         self.assertIn(">Get IT support</a>", self.home)
         self.assertIn(f'href="{PRODUCT_ROUTE}"', self.home)
+
+    def test_primary_funnels_force_the_current_corporate_header_logo(self) -> None:
+        for name, html in (("homepage", self.home), ("product", self.product)):
+            header = element(html, "header")
+            self.assertIn(VERSIONED_CORPORATE_LOGO, header, name)
+            self.assertIn('alt="8 West IT, LLC"', header, name)
 
     def test_product_page_has_a_distinct_badge_free_hero_identity(self) -> None:
         self.assertIn('class="trail-nav-enabled product-landing"', self.product)
