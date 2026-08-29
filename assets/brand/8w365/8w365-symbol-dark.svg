@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 700 240" role="img" aria-labelledby="title description">
+  <title id="title">8 West IT 365 woody symbol for dark backgrounds</title>
+  <desc id="description">Woody station wagon, surfboard, sunset, and coastal water lines.</desc>
+  <defs>
+  <linearGradient id="west365-badge" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#20C6BD"/>
+    <stop offset="1" stop-color="#2D8CFF"/>
+  </linearGradient>
+  <linearGradient id="west365-water" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#17B8B1"/>
+    <stop offset="1" stop-color="#2D8CFF"/>
+  </linearGradient>
+  <radialGradient id="west365-night" cx="50%" cy="25%" r="85%">
+    <stop offset="0" stop-color="#12345F"/>
+    <stop offset="0.55" stop-color="#061936"/>
+    <stop offset="1" stop-color="#031022"/>
+  </radialGradient>
+  <filter id="west365-soft-shadow" x="-30%" y="-30%" width="160%" height="170%">
+    <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000000" flood-opacity="0.28"/>
+  </filter>
+</defs>
+  <g transform="" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="621" cy="78" r="50" fill="#F6B63E"/>
+  <path d="M560 134 C603 126 645 128 688 135 C648 140 607 141 566 138" fill="none" stroke="#18B8B2" stroke-width="6"/>
+  <path d="M588 151 C621 145 653 146 679 151 C648 156 618 157 594 154" fill="none" stroke="#2D8CFF" stroke-width="5"/>
+
+  <path d="M11 91 C41 72 77 69 121 84 L146 98 C99 99 54 97 18 95 Z" fill="#21B9B2" stroke="#FFF8EE" stroke-width="6"/>
+  <path d="M30 88 C55 81 77 80 101 86" fill="none" stroke="#74E4DC" stroke-width="4" opacity="0.78"/>
+
+  <path d="M132 144 L146 79 C152 54 169 42 200 38 L380 38 C417 39 435 57 446 89 L456 112 H542 C571 112 587 126 595 146 L603 161 L600 176 H552 C548 148 531 132 506 132 C477 132 461 149 458 176 H282 C278 148 261 132 236 132 C207 132 190 149 186 176 H133 C116 176 108 167 112 153 Z"
+        fill="#071B3D" stroke="#FFF8EE" stroke-width="6"/>
+
+  <path d="M160 105 L171 72 C176 58 187 52 205 50 H265 V105 Z" fill="#FFF8EE" stroke="#FFF8EE" stroke-width="4"/>
+  <path d="M278 50 H374 C395 52 407 62 414 82 L422 105 H278 Z" fill="#FFF8EE" stroke="#FFF8EE" stroke-width="4"/>
+  <path d="M265 50 V105 M350 50 V105" fill="none" stroke="#D99A4B" stroke-width="7"/>
+
+  <path d="M153 109 H424 L445 151 H145 Z" fill="#8B482C" stroke="#D99A4B" stroke-width="7"/>
+  <path d="M236 111 V151 M347 111 V151 M425 112 L425 151" fill="none" stroke="#D99A4B" stroke-width="6"/>
+  <path d="M166 122 H226 M250 122 H336 M360 122 H414" fill="none" stroke="#5E2F24" stroke-width="4" opacity="0.75"/>
+
+  <path d="M447 120 H542 C558 120 568 128 575 140 L584 154 H540" fill="none" stroke="#D9E8FA" stroke-width="5"/>
+  <path d="M535 136 H579" fill="none" stroke="#FFF8EE" stroke-width="4" opacity="0.9"/>
+  <path d="M482 121 H515" fill="none" stroke="#D99A4B" stroke-width="3"/>
+
+  <circle cx="235" cy="176" r="38" fill="#071B3D" stroke="#FFF8EE" stroke-width="6"/>
+  <circle cx="235" cy="176" r="20" fill="#FFF8EE"/>
+  <circle cx="235" cy="176" r="8" fill="#6D8199"/>
+  <circle cx="506" cy="176" r="38" fill="#071B3D" stroke="#FFF8EE" stroke-width="6"/>
+  <circle cx="506" cy="176" r="20" fill="#FFF8EE"/>
+  <circle cx="506" cy="176" r="8" fill="#6D8199"/>
+
+  <path d="M181 31 H400 M198 23 H379 M212 23 L201 31 M367 23 L378 31" fill="none" stroke="#FFF8EE" stroke-width="6"/>
+  <path d="M111 176 H188 M282 176 H458 M551 176 H615" fill="none" stroke="#FFF8EE" stroke-width="6"/>
+
+  <path d="M25 206 C112 192 181 198 260 207 C343 217 417 214 503 202" fill="none" stroke="url(#west365-water)" stroke-width="8"/>
+  <path d="M67 222 C144 214 211 218 289 225 C356 231 423 227 486 220" fill="none" stroke="#19B9B2" stroke-width="5" opacity="0.9"/>
+</g>
+</svg>

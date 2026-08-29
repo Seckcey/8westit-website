@@ -25,6 +25,7 @@ robots.txt
 sitemap.xml
 site.webmanifest
 site-365.webmanifest
+8-west-it-365/index.html
 trail/index.html
 ```
 
@@ -38,6 +39,29 @@ assets/
 Graph image (`assets/og/`), the content-hashed Trail campaign art
 (`assets/trail/`), and `assets/founding.json`, which `script.js` fetches on page
 load for the Founding Crew count.
+
+The 8 West IT 365 product release depends on these product-specific public files
+inside that upload set:
+
+```text
+site-365.webmanifest
+8-west-it-365/index.html
+assets/brand/8w365/8w365-symbol-dark.svg
+assets/brand/8w365/fonts/BarlowCondensed-ExtraBold.ttf
+assets/brand/8w365/fonts/BarlowCondensed-SemiBold.ttf
+assets/brand/8w365/fonts/Righteous-Regular.ttf
+assets/brand/8w365/licenses/BarlowCondensed-OFL.txt
+assets/brand/8w365/licenses/Righteous-OFL.txt
+assets/brand/8w365/android-chrome-192x192.png
+assets/brand/8w365/android-chrome-512x512.png
+assets/brand/8w365/apple-touch-icon.png
+assets/brand/8w365/favicon-32x32.png
+assets/og/8w365-open-graph-v2.png
+```
+
+The product page deliberately uses the standalone coastal woody symbol. The
+corporate header continues to use `assets/logo-light.svg`; do not substitute the
+retired small `IT 365` badge treatment beside the corporate logo.
 
 **If any image under `assets/` changed, run `python tools/stamp-assets.py` before
 deploying.** Images are cached for seven days by `.htaccess` and by Cloudflare, so

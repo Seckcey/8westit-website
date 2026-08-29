@@ -1,12 +1,15 @@
 # 8westit.com
 
-The public website for **8 West IT, LLC**. Two audiences, one repository:
+The public website for **8 West IT, LLC**. Two offers, two distinct audiences,
+one repository:
 
 | Path | Audience | Job |
 |---|---|---|
-| `/` and `/pricing.html` | MSP owners | Sell **8 West IT 365**, the software suite |
+| `/` | Small and medium-sized businesses | Convert visitors into **8 West IT managed-support** customers |
+| `/services.html`, `/service-area.html` | San Diego small and medium-sized businesses | Managed IT support details and local coverage |
+| `/8-west-it-365/` | MSP owners and IT support businesses | Sell **8 West IT 365**, the suite built and used inside the 8 West IT MSP |
+| `/pricing.html` | MSP owners and IT support businesses | Published 8 West IT 365 product pricing |
 | `/trail/` | MSP owners and technicians | Playable product tour that connects the 8 West Trail to the real workflow |
-| `/services.html`, `/service-area.html` | San Diego small businesses | The managed service business |
 | `/blog/` | Both | Ten posts, eight aimed at MSPs |
 
 Live at **https://8westit.com**.
@@ -19,7 +22,8 @@ is served as files by Apache, first byte lands in under 200ms, and anybody can
 open `index.html` and read it.
 
 ```
-index.html          8 West IT 365 — the product page
+index.html          8 West IT managed support — the SMB conversion page
+8-west-it-365/      8 West IT 365 — the MSP/IT support business product page
 trail/index.html    The 8 West Trail campaign landing page
 pricing.html        Four plans, published prices
 services.html       The San Diego managed service business
@@ -106,18 +110,20 @@ The GA4 web stream must match the code's narrow collection boundary:
    `id.8westit.com` as part of this website cutover.
 6. Run `python -m unittest discover -s tests -v` and require a completely green run.
 
-**Everything the page claims is built.** The homepage names what is *not* finished
+**Everything the product page claims is built.** `/8-west-it-365/` names what is *not* finished
 (patch management, EDR, non-Windows agents) rather than leaving buyers to discover
 it later. The pricing is published because two of the seven competitors in the
 comparison table will not publish theirs — that contrast is the argument. Do not
 add a claim you cannot demonstrate; it costs more here than the feature is worth.
 
-**The Founding Crew count is real.** 36 places, and the number on the page matches
+**The Founding Crew count is real.** 36 places, and the number on the product and
+pricing pages matches
 what signup will actually accept. See [docs/PRODUCT_STRATEGY_STATUS.md](docs/PRODUCT_STRATEGY_STATUS.md).
 
 ## Where the rest of it lives
 
-This repo is only the website. The product it sells is elsewhere:
+This repo is only the website. The managed-support service is presented here, while
+the 8 West IT 365 product sold at `/8-west-it-365/` runs in separate repositories:
 
 | | |
 |---|---|

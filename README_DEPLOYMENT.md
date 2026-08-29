@@ -76,7 +76,7 @@ Local-only files and folders that must not be uploaded
    tar czf - .htaccess 404.html index.html pricing.html privacy.html service-area.html \
      services.html signin.html styles.css script.js analytics.js robots.txt sitemap.xml site.webmanifest \
      site-365.webmanifest \
-     trail/index.html assets blog/index.html blog/blog.js blog/posts.json blog/rss.xml blog/posts \
+     8-west-it-365/index.html trail/index.html assets blog/index.html blog/blog.js blog/posts.json blog/rss.xml blog/posts \
      | ssh milepost-ec2 "sudo -n tar xzf - -C /srv/8west/www/8westit.com/releases/$REL/public"
    ssh milepost-ec2 "sudo -n ln -sfn /srv/8west/www/8westit.com/releases/$REL /srv/8west/www/8westit.com/current"
    ```
@@ -95,13 +95,33 @@ Local-only files and folders that must not be uploaded
 4. Verify — plain URLs, no cache-busting:
 
    ```bash
-   for u in / /trail/ /pricing.html /services.html /service-area.html /blog/ /privacy.html; do
+   for u in / /8-west-it-365/ /pricing.html /trail/ /services.html /service-area.html /blog/ /privacy.html; do
      printf "%-24s " "$u"; curl -s -o /dev/null -w "%{http_code}
 " "https://8westit.com$u";
    done
    ```
 
-   Confirm the retired campaign shortcut redirects to the canonical homepage
+   Confirm the product route's badge-free identity, fonts, manifest, and social
+   card all resolve from their plain public URLs:
+
+   ```bash
+   for u in \
+     /site-365.webmanifest \
+     /assets/brand/8w365/8w365-symbol-dark.svg \
+     /assets/brand/8w365/fonts/Righteous-Regular.ttf \
+     /assets/brand/8w365/fonts/BarlowCondensed-ExtraBold.ttf \
+     /assets/og/8w365-open-graph-v2.png; do
+     printf "%-72s " "$u"; curl -s -o /dev/null -w "%{http_code}\n" "https://8westit.com$u";
+   done
+   ```
+
+   Open both conversion routes as separate audience checks: `/` must lead a
+   small or medium-sized business toward 8 West IT managed support, while
+   `/8-west-it-365/` must lead an MSP or IT support business toward the product.
+   The corporate header on both routes must remain the normal 8 West IT logo;
+   the product page presents the coastal woody artwork separately at hero scale.
+
+   Confirm the retired campaign shortcut redirects to the canonical 8 West IT 365 product page
    and preserves attribution parameters:
 
    ```bash
@@ -215,9 +235,11 @@ Future scheduled posts must not appear in `blog/posts.json`, RSS, generated post
    stamped pages are committed.
 3. Run `python -m unittest discover -s tests` — the analytics contract must pass.
 4. Confirm `robots.txt` only references public crawl instructions and the public sitemap.
-5. Confirm `sitemap.xml` includes published public URLs only.
+5. Confirm `sitemap.xml` includes published public URLs only, including
+   `https://8westit.com/8-west-it-365/`.
 6. Confirm `tools/blog-admin/`, `web_app/`, and draft source JSON are not in the tar list.
-7. Deploy, then verify `https://8westit.com/`, `https://8westit.com/trail/`,
+7. Deploy, then verify `https://8westit.com/`, `https://8westit.com/8-west-it-365/`,
+   `https://8westit.com/pricing.html`, `https://8westit.com/trail/`,
    `https://8westit.com/blog/`, and one published post URL.
 
 For admin usage details, see `BLOG_ADMIN.md`.

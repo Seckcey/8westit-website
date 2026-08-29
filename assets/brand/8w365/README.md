@@ -4,16 +4,16 @@ These files implement the approved **Option 4 — Coast Highway Display** produc
 
 ## Brand boundary
 
-- Use the product identity on `/`, `/pricing.html`, `/trail/`, and other software-product surfaces.
-- Keep the 8 West IT, LLC corporate identity on `/services.html`, `/service-area.html`, legal/corporate surfaces, and shared footers.
+- Use the product identity inside `/8-west-it-365/` and its product-marketing surfaces.
+- Keep the 8 West IT, LLC corporate logo in the global header and on the managed-support homepage, service, legal, and shared footer surfaces.
 - Use the approved tagline as HTML text: **Work where life takes you.**
-- Do not retype or rearrange the product wordmark, imply Microsoft affiliation, or apply the display lettering to interface and body copy.
+- Do not place a boxed `IT 365` badge beside the corporate logo, imply Microsoft affiliation, or apply the display lettering to interface and body copy.
 
-## Header asset
+## Product hero asset
 
-`8w365-horizontal-dark-no-tagline.svg` is the dark-header master. Its intrinsic viewBox is `1450 × 260`; HTML should preserve those dimensions and scale it with CSS.
+`8w365-symbol-dark.svg` is the badge-free coastal woody, surfboard, sunset, and water artwork used at large scale in the product hero. The product name is set as accessible HTML text beside it; it is not added to the corporate header.
 
-The SVG embeds Righteous and Barlow Condensed under the SIL Open Font License so the wordmark stays stable across browsers. License copies are in `licenses/`.
+The product display treatment uses Righteous and Barlow Condensed under the SIL Open Font License. Webfont files are in `fonts/`, and license copies are in `licenses/`.
 
 ## Product icons
 
@@ -21,4 +21,4 @@ The favicon, Apple touch icon, and Android icons use the simplified woody-wagon 
 
 ## Social sharing
 
-The product Open Graph image is `/assets/og/8w365-open-graph.png` at `1200 × 630`. The Trail page intentionally keeps its campaign-specific Open Graph card.
+The badge-free product Open Graph image is `/assets/og/8w365-open-graph-v2.png` at `1200 × 630`. The Trail page intentionally keeps its campaign-specific Open Graph card.

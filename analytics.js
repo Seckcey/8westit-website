@@ -23,7 +23,10 @@
 
   const PAGE_CONTEXTS = {
     home: {
-      category: "product_home"
+      category: "business_home"
+    },
+    productLanding: {
+      category: "product_landing"
     },
     trail: {
       category: "trail"
@@ -110,6 +113,13 @@
     const path = (canonicalPath || "/").toLowerCase();
 
     if (path === "/" || path === "/index.html") return PAGE_CONTEXTS.home;
+    if (
+      path === "/8-west-it-365" ||
+      path === "/8-west-it-365/" ||
+      path === "/8-west-it-365/index.html"
+    ) {
+      return PAGE_CONTEXTS.productLanding;
+    }
     if (path === "/trail" || path === "/trail/" || path === "/trail/index.html") {
       return PAGE_CONTEXTS.trail;
     }

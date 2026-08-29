@@ -12,15 +12,17 @@ ROOT = Path(__file__).resolve().parents[1]
 class TrailIntegrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.home = (ROOT / "index.html").read_text(encoding="utf-8")
+        cls.product = (ROOT / "8-west-it-365" / "index.html").read_text(
+            encoding="utf-8"
+        )
         cls.trail = (ROOT / "trail" / "index.html").read_text(encoding="utf-8")
         cls.styles = (ROOT / "styles.css").read_text(encoding="utf-8")
         cls.analytics = (ROOT / "analytics.js").read_text(encoding="utf-8")
 
-    def test_homepage_module_sits_between_tool_comparison_and_westy(self) -> None:
-        services = self.home.index('<section class="services section-pad">')
-        trail = self.home.index('<section id="trail"')
-        westy = self.home.index('<section id="westy"')
+    def test_product_page_module_sits_between_tool_comparison_and_westy(self) -> None:
+        services = self.product.index('<section class="services section-pad">')
+        trail = self.product.index('<section id="trail"')
+        westy = self.product.index('<section id="westy"')
         self.assertLess(services, trail)
         self.assertLess(trail, westy)
 
@@ -32,7 +34,7 @@ class TrailIntegrationTests(unittest.TestCase):
     def test_game_links_announce_new_tab_behavior(self) -> None:
         game_links = re.findall(
             r'<a\b[^>]*href="https://8wt\.8westit\.com/[^\"]*"[^>]*>',
-            self.home + self.trail,
+            self.product + self.trail,
             re.IGNORECASE,
         )
         self.assertGreaterEqual(len(game_links), 4)
@@ -45,8 +47,8 @@ class TrailIntegrationTests(unittest.TestCase):
             self.assertIn('utm_source_platform=8westit', link)
 
     def test_trail_copy_uses_plain_language(self) -> None:
-        module = self.home[
-            self.home.index('<section id="trail"') : self.home.index('<section id="westy"')
+        module = self.product[
+            self.product.index('<section id="trail"') : self.product.index('<section id="westy"')
         ]
         self.assertNotIn("tool-sprawl", module.lower())
         self.assertNotIn("tool sprawl", module.lower())
@@ -57,7 +59,7 @@ class TrailIntegrationTests(unittest.TestCase):
         references = set(
             re.findall(
                 r'(?:/)?assets/trail/([a-z0-9-]+\.(?:png|webp))',
-                self.home + self.trail + self.styles,
+                self.product + self.trail + self.styles,
             )
         )
         self.assertGreaterEqual(len(references), 6)
@@ -75,8 +77,14 @@ class TrailIntegrationTests(unittest.TestCase):
 
     def test_legacy_365_redirect_preserves_query_parameters(self) -> None:
         htaccess = (ROOT / ".htaccess").read_text(encoding="utf-8")
-        self.assertIn("RewriteRule ^365/?$ / [R=301,L]", htaccess)
-        self.assertNotIn("RewriteRule ^365/?$ / [R=301,L,QSD]", htaccess)
+        self.assertIn(
+            "RewriteRule ^365/?$ /8-west-it-365/ [R=301,L]",
+            htaccess,
+        )
+        self.assertNotIn(
+            "RewriteRule ^365/?$ /8-west-it-365/ [R=301,L,QSD]",
+            htaccess,
+        )
 
     def test_trail_page_is_kept_in_static_surface_manifests(self) -> None:
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")

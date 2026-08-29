@@ -31,8 +31,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-PAGES = ["index.html", "pricing.html", "services.html", "service-area.html",
-         "privacy.html", "signin.html", "404.html", "trail/index.html"]
+PAGES = ["index.html", "8-west-it-365/index.html", "pricing.html", "services.html",
+         "service-area.html", "privacy.html", "signin.html", "404.html",
+         "trail/index.html"]
 
 # Stamp only brand and campaign assets whose bytes may evolve without a path
 # change. The stable corporate logo and favicon intentionally stay out.

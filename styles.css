@@ -1,3 +1,19 @@
+@font-face {
+  font-family: "Righteous";
+  src: url("/assets/brand/8w365/fonts/Righteous-Regular.ttf") format("truetype");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/assets/brand/8w365/fonts/BarlowCondensed-ExtraBold.ttf") format("truetype");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 800;
+}
+
 :root {
   --navy-950: #031022;
   --navy-900: #061936;
@@ -130,12 +146,6 @@ p {
   height: auto;
 }
 
-.product-page .brand--product img {
-  display: block;
-  width: clamp(184px, 18vw, 260px);
-  height: auto;
-}
-
 .site-nav {
   display: flex;
   align-items: center;
@@ -227,15 +237,14 @@ p {
   text-transform: uppercase;
 }
 
-.product-page .product-tagline {
+.product-landing .product-tagline {
   color: var(--gold-400);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: clamp(0.95rem, 1.5vw, 1.12rem);
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-family: "Barlow Condensed", Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+  font-weight: 800;
+  letter-spacing: 0.11em;
   line-height: 1.35;
-  text-transform: none;
+  text-transform: uppercase;
 }
 
 h1 {
@@ -621,6 +630,112 @@ h3 {
   text-decoration: underline;
 }
 
+/* Corporate homepage ---------------------------------------------------- */
+
+.business-hero h1 {
+  max-width: 760px;
+  font-size: clamp(2.8rem, 6.3vw, 5rem);
+}
+
+.business-support-card {
+  width: 100%;
+  max-width: 580px;
+  margin-left: auto;
+}
+
+.business-support-card > .eyebrow {
+  margin-bottom: 18px;
+}
+
+.business-support-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.business-support-list li {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 15px;
+  align-items: start;
+}
+
+.business-support-list li + li {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.business-support-list li > span {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy-950);
+  font-size: 0.72rem;
+  font-weight: 950;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--cyan-300), var(--blue-400));
+}
+
+.business-support-list strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--white);
+}
+
+.business-support-list p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.service-number {
+  margin-bottom: 28px;
+  color: var(--cyan-300);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.business-area-panel > div {
+  max-width: 780px;
+}
+
+.product-bridge {
+  padding: 54px 0;
+  border-top: 1px solid rgba(125, 220, 255, 0.18);
+  border-bottom: 1px solid rgba(125, 220, 255, 0.18);
+  background: rgba(3, 16, 34, 0.58);
+}
+
+.product-bridge-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.product-bridge-inner > div {
+  max-width: 720px;
+}
+
+.product-bridge h2 {
+  margin-bottom: 10px;
+  font-size: clamp(1.8rem, 3.4vw, 2.65rem);
+}
+
+.product-bridge p:not(.eyebrow) {
+  margin-bottom: 0;
+  color: var(--muted-strong);
+}
+
+.product-bridge .button {
+  flex: 0 0 auto;
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(20px);
@@ -687,6 +802,16 @@ h3 {
 
   .hero-card {
     max-width: 560px;
+  }
+
+  .business-support-card {
+    margin-left: 0;
+  }
+
+  .product-hero-visual {
+    min-height: 0;
+    max-width: 780px;
+    padding-top: 0;
   }
 
   .service-grid {
@@ -780,7 +905,16 @@ h3 {
     flex-direction: column;
   }
 
+  .product-bridge-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
   .button {
+    width: 100%;
+  }
+
+  .product-bridge .button {
     width: 100%;
   }
 
@@ -817,6 +951,10 @@ h3 {
     width: min(100% - 26px, var(--container));
   }
 
+  .product-landing .hero > .container {
+    width: min(100% - 26px, 1320px);
+  }
+
   .section-pad {
     padding: 60px 0;
   }
@@ -837,6 +975,18 @@ h3 {
 
   .contact-details {
     padding: 15px;
+  }
+
+  .product-name {
+    font-size: clamp(2.15rem, 13vw, 3.2rem);
+  }
+
+  .product-hero-visual {
+    padding-inline: 0;
+  }
+
+  .product-use-proof {
+    width: 100%;
   }
 }
 /* Phase 7 support portal nav styling */
@@ -1745,6 +1895,10 @@ h3 {
   min-height: calc(100vh - var(--header-height) - 46px);
 }
 
+.product-landing .hero > .container {
+  width: min(100% - 40px, 1320px);
+}
+
 .hero-365 h1 {
   font-size: clamp(2.4rem, 5.4vw, 4rem);
   line-height: 1.04;
@@ -1754,6 +1908,77 @@ h3 {
 .hero-365 .hero-lede {
   max-width: 34rem;
   font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+}
+
+.product-name {
+  margin: 0 0 8px;
+  color: var(--white);
+  font-family: "Righteous", Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(2.3rem, 5vw, 4.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.product-name span {
+  color: var(--cyan-300);
+}
+
+.product-hero-visual {
+  position: relative;
+  display: flex;
+  min-height: 500px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 12px;
+}
+
+.product-hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: 8% 4%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(45, 140, 255, 0.18), transparent 68%);
+  filter: blur(18px);
+}
+
+.product-hero-symbol {
+  width: min(100%, 700px);
+  height: auto;
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.34));
+}
+
+.product-use-proof {
+  width: min(100% - 34px, 500px);
+  margin-top: 20px;
+  padding: 20px 22px;
+  border: 1px solid rgba(125, 220, 255, 0.34);
+  border-radius: 18px;
+  background: rgba(3, 16, 34, 0.82);
+  box-shadow: 0 18px 52px rgba(0, 0, 0, 0.28);
+}
+
+.product-use-proof p {
+  margin-bottom: 6px;
+  color: var(--cyan-300);
+}
+
+.product-use-proof strong,
+.product-use-proof span {
+  display: block;
+}
+
+.product-use-proof strong {
+  margin-bottom: 4px;
+  color: var(--white);
+  font-size: 1.12rem;
+}
+
+.product-use-proof span {
+  color: var(--muted-strong);
+  font-size: 0.94rem;
+  line-height: 1.55;
 }
 
 .hero-price {
@@ -3784,14 +4009,6 @@ h3 {
 @media (max-width: 420px) {
   .trail-nav-enabled .brand img {
     width: 150px;
-  }
-
-  .trail-nav-enabled.product-page .nav-shell {
-    gap: 12px;
-  }
-
-  .trail-nav-enabled.product-page .brand--product img {
-    width: 174px;
   }
 
   .trail-home-section.section-pad {
