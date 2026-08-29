@@ -67,9 +67,36 @@ class ProductBrandingTests(unittest.TestCase):
         self.assertIn('<link rel="manifest" href="/site.webmanifest">', head)
         self.assertNotIn("site-365.webmanifest", head)
 
-        self.assertIn("We&rsquo;re the IT department your business doesn&rsquo;t have.", self.home)
-        self.assertIn(">Get IT support</a>", self.home)
+        self.assertIn(
+            "Practical IT Support. Stronger Security. Built for Small Business.",
+            self.home,
+        )
+        self.assertIn(">Schedule a Consultation</a>", self.home)
         self.assertIn(f'href="{PRODUCT_ROUTE}"', self.home)
+
+    def test_homepage_has_one_restrained_365_product_bridge(self) -> None:
+        self.assertEqual(self.home.count('id="platform"'), 1)
+        self.assertIn('class="home-365 section-pad"', self.home)
+        self.assertIn(
+            '<p class="product-name home-365-name" aria-label="8 West IT 365">8 West IT <span>365</span></p>',
+            self.home,
+        )
+        self.assertIn("Work where life takes you.", self.home)
+        self.assertIn("Built inside our MSP. Now opening to yours.", self.home)
+        self.assertIn("/assets/brand/8w365/8w365-symbol-dark.svg", self.home)
+        self.assertIn(
+            f'<a class="button button-primary" href="{PRODUCT_ROUTE}">Explore 8 West IT 365</a>',
+            self.home,
+        )
+
+        for product_funnel_only_content in (
+            'class="founding-bar"',
+            'class="hero hero-365',
+            '"@type": "SoftwareApplication"',
+            "Founding Crew",
+            ">Start with 8 West IT 365</a>",
+        ):
+            self.assertNotIn(product_funnel_only_content, self.home)
 
     def test_primary_funnels_force_the_current_corporate_header_logo(self) -> None:
         for name, html in (("homepage", self.home), ("product", self.product)):
