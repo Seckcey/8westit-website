@@ -75,6 +75,7 @@ Local-only files and folders that must not be uploaded
    ssh milepost-ec2 "sudo -n cp -a /srv/8west/www/8westit.com/releases/$PREV /srv/8west/www/8westit.com/releases/$REL"
    tar czf - .htaccess 404.html index.html pricing.html privacy.html service-area.html \
      services.html signin.html styles.css script.js analytics.js robots.txt sitemap.xml site.webmanifest \
+     site-365.webmanifest \
      trail/index.html assets blog/index.html blog/blog.js blog/posts.json blog/rss.xml blog/posts \
      | ssh milepost-ec2 "sudo -n tar xzf - -C /srv/8west/www/8westit.com/releases/$REL/public"
    ssh milepost-ec2 "sudo -n ln -sfn /srv/8west/www/8westit.com/releases/$REL /srv/8west/www/8westit.com/current"

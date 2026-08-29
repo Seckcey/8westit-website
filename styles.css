@@ -130,6 +130,12 @@ p {
   height: auto;
 }
 
+.product-page .brand--product img {
+  display: block;
+  width: clamp(184px, 18vw, 260px);
+  height: auto;
+}
+
 .site-nav {
   display: flex;
   align-items: center;
@@ -219,6 +225,17 @@ p {
   font-weight: 900;
   letter-spacing: 0.15em;
   text-transform: uppercase;
+}
+
+.product-page .product-tagline {
+  color: var(--gold-400);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(0.95rem, 1.5vw, 1.12rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  text-transform: none;
 }
 
 h1 {
@@ -3767,6 +3784,14 @@ h3 {
 @media (max-width: 420px) {
   .trail-nav-enabled .brand img {
     width: 150px;
+  }
+
+  .trail-nav-enabled.product-page .nav-shell {
+    gap: 12px;
+  }
+
+  .trail-nav-enabled.product-page .brand--product img {
+    width: 174px;
   }
 
   .trail-home-section.section-pad {

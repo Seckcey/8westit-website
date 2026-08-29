@@ -24,6 +24,7 @@ analytics.js
 robots.txt
 sitemap.xml
 site.webmanifest
+site-365.webmanifest
 trail/index.html
 ```
 

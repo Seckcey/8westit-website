@@ -32,11 +32,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 PAGES = ["index.html", "pricing.html", "services.html", "service-area.html",
-         "privacy.html", "signin.html", "404.html"]
+         "privacy.html", "signin.html", "404.html", "trail/index.html"]
 
-# Only assets that actually get replaced. The logo and favicon have been stable
-# for months; stamping everything would add churn for no benefit.
-STAMPABLE = re.compile(r'(?:src|href|content)="((?:https://8westit\.com/)?/?assets/(?:westy|og|brand/suite)/[^"?]+\.(?:png|svg|jpg))"')
+# Stamp only brand and campaign assets whose bytes may evolve without a path
+# change. The stable corporate logo and favicon intentionally stay out.
+STAMPABLE = re.compile(r'(?:src|href|content)="((?:https://8westit\.com/)?/?assets/(?:westy|og|brand/(?:suite|8w365))/[^"?]+\.(?:png|svg|jpg))"')
 
 
 def digest(path: Path) -> str:
@@ -75,7 +75,7 @@ def main() -> int:
         original = page.read_text(encoding="utf-8")
         # Drop any existing stamp first so re-running replaces rather than stacks.
         cleaned = re.sub(r'((?:src|href|content)="(?:https://8westit\.com/)?/?assets/'
-                         r'(?:westy|og|brand/suite)/[^"?]+\.(?:png|svg|jpg))\?v=[0-9a-f]+"',
+                         r'(?:westy|og|brand/(?:suite|8w365))/[^"?]+\.(?:png|svg|jpg))\?v=[0-9a-f]+"',
                          r'\1"', original)
         updated = stamp(cleaned, changes)
 
