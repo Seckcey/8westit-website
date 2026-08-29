@@ -133,6 +133,7 @@ authoritative list; this table is the reason each one exists.
 
 | Release | Date (UTC) | Notes |
 | --- | --- | --- |
+| `customer-service-status-20260829T004743Z` | 2026-08-29 | Updates the public status of live versioned service goals and human-approved technician time; exact merge `3c44c89026ba40550070838f7d5c36991e4f4d3d` |
 | `dogfood-20260827T061259Z` | 2026-08-27 | Names 8 West IT as the MSP behind and using 8 West IT 365; clarifies app boundaries, unfinished handoffs, and human-only ticket closure |
 | `trail-launch-20260827T001924Z` | 2026-08-27 | 8 West Trail homepage module and landing page, consent-gated Trail analytics, campaign-safe game links, and legacy `/365` redirect |
 | `copy-20260811T075423Z` | 2026-08-11 | Mission Control retired; whole site rewritten in plain English; `#apps` moved above Westy; two pricing FAQ answers made visible to match their structured data |
