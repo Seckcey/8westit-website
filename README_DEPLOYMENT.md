@@ -154,6 +154,7 @@ authoritative list; this table is the reason each one exists.
 
 | Release | Date (UTC) | Notes |
 | --- | --- | --- |
+| `restore-corporate-home-20260829T075041Z` | 2026-08-29 | Restores the original small-business IT support homepage, keeps 8 West IT 365 on its dedicated product page, and adds one restrained branded 365 section to the corporate homepage; exact merge `ca2f31c3202abdbf0eca47aee540edb1e1a7b133` |
 | `support-365-split-20260829T070707Z` | 2026-08-29 | Splits the SMB managed-support homepage from the MSP-facing 8 West IT 365 product funnel, restores the corporate header logo, and adds the badge-free Coast Highway product identity; exact merge `c320c7148e468709f2db6abe3cfde8526f97e4be` |
 | `customer-service-status-20260829T004743Z` | 2026-08-29 | Updates the public status of live versioned service goals and human-approved technician time; exact merge `3c44c89026ba40550070838f7d5c36991e4f4d3d` |
 | `dogfood-20260827T061259Z` | 2026-08-27 | Names 8 West IT as the MSP behind and using 8 West IT 365; clarifies app boundaries, unfinished handoffs, and human-only ticket closure |
