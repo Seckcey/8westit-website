@@ -17,17 +17,17 @@ DirectoryIndex index.html
   RewriteRule ^ https://8westit.com%{REQUEST_URI} [L,R=301]
 
   # Retire the old campaign shortcut. Apache keeps the original query string,
-  # so existing tagged links still reach the canonical product homepage with
+  # so existing tagged links still reach the canonical product page with
   # their attribution intact.
-  RewriteRule ^365/?$ / [R=301,L]
+  RewriteRule ^365/?$ /8-west-it-365/ [R=301,L]
 
   # Defense-in-depth: local tooling and app workspaces should never be public.
   RewriteRule ^(tools|web_app)(/|$) - [R=404,L]
 
-  # /platform.html said what the homepage now says. Two pages competing for the
+  # /platform.html said what the dedicated product page now says. Two pages competing for the
   # same query is worse than one, so it is retired rather than left to rot —
   # permanently, so whatever ranking and inbound links it earned move across.
-  RewriteRule ^platform\.html$ / [R=301,L]
+  RewriteRule ^platform\.html$ /8-west-it-365/ [R=301,L]
 </IfModule>
 
 # Custom 404 page
