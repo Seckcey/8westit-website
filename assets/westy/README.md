@@ -1,74 +1,26 @@
-# Westy avatar slots on 8westit.com
+# Westy website artwork
 
-Four slots on the homepage. All four currently point at the same shipped avatar
-from `Seckcey/8_west_westy` (`westy/assets/westy-avatar.png`), which is already a
-wave — so the live page looks finished today, and each pose can be dropped in as
-the art arrives with no code change.
+The September 2026 redesign uses the following optimized, content-hashed WebP files. The current HTML and westy.css are authoritative for placement; older avatar-slot notes have been superseded.
 
-**To swap one in:** replace the file, keep the filename, redeploy. Nothing else
-to edit.
+| File under `2026/` | Use |
+| --- | --- |
+| `coast-night-0ac701b7.webp` | Illustrated coastal hero background |
+| `coast-day-d16e0595.webp` | Warm consultation scene |
+| `westy-wave-36ed85f0.webp` | Large welcome pose and app-guide character |
+| `westy-approve-79b2e78d.webp` | Review pose, consultation and pricing artwork |
+| `services-1d1ba8dc.webp` | Three service illustrations, framed separately with CSS |
+| `westy-point-6d558d36.webp` | Optimized established point pose for demonstrations and process guidance |
 
-| File | Where it appears | What Westy should be doing | Why |
-|---|---|---|---|
-| `westy-wave.png` | Hero, beside his speech bubble — and again large in the Westy section | **Waving hello**, friendly, facing the viewer | First time anyone meets him. The shipped avatar already does this, so this slot is genuinely done. |
-| `westy-point.png` | Westy section, first bullet | **Pointing at something off to one side**, as if gesturing at a screen | The point is that he knows which screen you are on. A pointing pose says "this thing here", which is the whole claim. |
-| `westy-approve.png` | Westy section, second bullet | **Holding out a card, clipboard or tray** toward the viewer, offering it | This is his hard boundary: he drafts, you approve. A pose that *offers* rather than *does* is the visual version of the sentence. If only one new pose gets drawn, make it this one. |
-| `westy-heal.png` | Westy section, third bullet | **Tour-guide pose** — beckoning, or showing the way | Onboarding a new hire. Currently named for an earlier idea; the filename is kept so the markup does not need changing, but the pose wanted is "come with me". |
+The four legacy PNG pose files remain available for reuse. They are distinct pose assets, not four aliases of one avatar. The new pages use the WebP files above. Do not apply the former 62px sizing or magenta-key instructions to this redesign.
 
-## Generating a new pose
+## Replacing artwork
 
-Ask for a **solid magenta `#FF00FF` background**, never a transparent one. An
-image model cannot output alpha, so "transparent background" makes it paint a
-picture *of* a checkerboard — fully opaque, and within two levels of Westy's
-white sticker outline, which makes it impossible to key out without eating the
-outline. Magenta appears nowhere on him, so it lifts perfectly.
+Preserve Westy's red-and-blue Interstate shield, white border and gloves, large expressive eyes, short blue legs and friendly character. Use the approved concepts and section references in `docs/design/westy-redesign-2026-09-06/`; prompts are recorded there. Keep the original generated files when making web-ready exports.
 
-Also ask for **no drop shadow on the background**; the page adds one in CSS.
+Name each new WebP with the first eight SHA-256 characters of its final bytes and update every HTML/CSS reference. Do not overwrite an existing content-hashed asset. These files are cached for seven days. `tools/stamp-assets.py` handles the older supported PNG/SVG/JPG URL patterns; it does not automatically rename these WebP files or update CSS references.
 
-Send the magenta original and it gets keyed and normalised with
-`key_westy.py` (in the session scratchpad). Two things that script has to get
-right, both learned the hard way:
+Use separate artwork and real HTML controls. Text, prices, fields and buttons must not be baked into a screenshot. The homepage wave uses two CSS-clipped copies of the same cutout to animate the arm, with a pause control and reduced-motion support. Decorative effects must preserve readable copy and usable controls.
 
-- **Magenta needs red and blue to be roughly equal**, not just "red high, green
-  low". Westy's red band is `RGB(249, 3, 33)` and a looser test destroys it.
-- **Normalise on standing height, not the longer side.** Scale by the longer
-  side and the waving pose — arm fully out, wider than tall — shrinks to fit,
-  so Westy visibly changes size between poses.
+## Character and product boundary
 
-## Specs
-
-- **Square**, transparent PNG. The shipped avatar is 274×274 and that is fine.
-- Rendered at **240px** in the hero stage and **62px** in the bullets, so it has
-  to stay legible small — keep him large in frame, avoid thin details.
-- A soft drop-shadow is applied in CSS; the file itself should have none baked in.
-- Keep the interstate-shield silhouette recognisable at 62px. That shape is what
-  ties him to the 8 West mark.
-
-## Ideas worth drawing later
-
-Not wired up, but each has an obvious home if the art exists:
-
-- **Westy with a wrench, beside a healed ticket** — the self-healing section
-  currently has no character in it at all, deliberately, because that section is
-  about unattended machinery. A small Westy at the end of the log, approving,
-  would soften it without undermining it.
-- **Westy asleep / off-duty** — for the 2am framing in the self-healing copy.
-- **Westy holding a price tag** — for the pricing section.
-- **A worried Westy** — for the 404 page.
-
-## The one rule for his copy
-
-Westy **advises and never acts**. Every line he speaks on the site has to stay
-inside that, because it is the product's actual boundary
-(`westy/westy.php`, founder directive 2026-07-29) and it is the strongest thing
-we can say to a buyer who has been sold AI before. Do not write him saying he
-fixed, changed, deployed, or decided anything.
-# September 2026 frontdoor artwork
-
-The redesigned homepage and 365/pricing pages use the six content-hashed WebP
-assets under `2026/`. The two coastal scenes, large waving/approval poses and
-three-service illustration follow the approved Westy concepts; the point pose
-is an optimized version of the established asset. See
-`docs/design/westy-redesign-2026-09-06/` for references and prompts. Update the
-filename hash and every HTML/CSS reference when replacing an asset. These new
-files do not use the historical magenta-key workflow described below.
+Westy explains, advises and prepares drafts. People review and decide. Do not portray him independently fixing a computer, posting an invoice, sending client messages, moving money or performing an unsupported production action. This preserves the founder's product boundary from July 29, 2026. Examples must be labeled as illustrations unless they show a verified real workflow with appropriate demo data.
