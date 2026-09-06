@@ -158,6 +158,8 @@ authoritative list; this table is the reason each one exists.
 
 | Release | Date (UTC) | Notes |
 | --- | --- | --- |
+| `westy-redesign-20260906-2` | 2026-09-06 | Active Westy redesign with the mail-worker configuration isolation fix; merge `301ee98569a3996b8e3fdc0ceb26798a81718bbb`. Public pages, asset hashes, inquiry token endpoint and empty delivery-worker run verified. See the [release record](docs/design/westy-redesign-2026-09-06/RELEASE.md). |
+| `westy-redesign-20260906` | 2026-09-06 | Initial Westy visual release from merge `f535ee92fa800295a5d305730f029363ff27cae4`; superseded by `-2` after a mailer bootstrap variable collision was caught. Do not use this version as the delivery-worker rollback target. |
 | `restore-corporate-home-20260829T075041Z` | 2026-08-29 | Restores the original small-business IT support homepage, keeps 8 West IT 365 on its dedicated product page, and adds one restrained branded 365 section to the corporate homepage; exact merge `ca2f31c3202abdbf0eca47aee540edb1e1a7b133` |
 | `support-365-split-20260829T070707Z` | 2026-08-29 | Splits the SMB managed-support homepage from the MSP-facing 8 West IT 365 product funnel, restores the corporate header logo, and adds the badge-free Coast Highway product identity; exact merge `c320c7148e468709f2db6abe3cfde8526f97e4be` |
 | `customer-service-status-20260829T004743Z` | 2026-08-29 | Updates the public status of live versioned service goals and human-approved technician time; exact merge `3c44c89026ba40550070838f7d5c36991e4f4d3d` |
