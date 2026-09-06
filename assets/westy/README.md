@@ -63,3 +63,12 @@ inside that, because it is the product's actual boundary
 (`westy/westy.php`, founder directive 2026-07-29) and it is the strongest thing
 we can say to a buyer who has been sold AI before. Do not write him saying he
 fixed, changed, deployed, or decided anything.
+# September 2026 frontdoor artwork
+
+The redesigned homepage and 365/pricing pages use the six content-hashed WebP
+assets under `2026/`. The two coastal scenes, large waving/approval poses and
+three-service illustration follow the approved Westy concepts; the point pose
+is an optimized version of the established asset. See
+`docs/design/westy-redesign-2026-09-06/` for references and prompts. Update the
+filename hash and every HTML/CSS reference when replacing an asset. These new
+files do not use the historical magenta-key workflow described below.
