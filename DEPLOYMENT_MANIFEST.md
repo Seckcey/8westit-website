@@ -1,6 +1,6 @@
 # 8 West IT Deployment Manifest
 
-Use this manifest before every EC2 deploy. The goal is to publish only the public static website and keep the blog admin/source system local. See `README_DEPLOYMENT.md` for the full EC2 release/symlink process.
+Use this manifest before every EC2 deploy. Publish the static website plus its narrow inquiry entry point; keep the blog admin, private inquiry implementation and delivery queue outside the public document root. See `README_DEPLOYMENT.md` for the release/symlink process and `ops/README.md` for inquiry delivery.
 
 > The site moved from HostGator to the Milepost EC2 server in July 2026. The live docroot is
 > `/srv/8west/www/8westit.com/current/public` on `milepost-ec2`.
@@ -21,6 +21,9 @@ signin.html
 styles.css
 script.js
 analytics.js
+westy.css
+westy.js
+api/inquiries.php
 robots.txt
 sitemap.xml
 site.webmanifest
@@ -37,8 +40,9 @@ assets/
 
 `assets/` includes the brand marks, the Westy avatars (`assets/westy/`), the Open
 Graph image (`assets/og/`), the content-hashed Trail campaign art
-(`assets/trail/`), and `assets/founding.json`, which `script.js` fetches on page
-load for the Founding Crew count.
+(`assets/trail/`), and the content-hashed September 2026 illustrations in
+`assets/westy/2026/`. The redesigned pages do not display the stale static
+Founding Crew count. `assets/founding.json` remains a legacy asset.
 
 The 8 West IT 365 product release depends on these product-specific public files
 inside that upload set:
@@ -59,8 +63,9 @@ assets/brand/8w365/favicon-32x32.png
 assets/og/8w365-open-graph-v2.png
 ```
 
-The product page deliberately uses the standalone coastal woody symbol. The
-corporate header continues to use `assets/logo-light.svg`; do not substitute the
+Westy leads the redesigned homepage and product hero. The corporate homepage's
+small product bridge retains the coastal woody symbol. The corporate header
+continues to use `assets/logo-light.svg`; do not substitute the
 retired small `IT 365` badge treatment beside the corporate logo.
 
 **If any image under `assets/` changed, run `python tools/stamp-assets.py` before
@@ -71,6 +76,7 @@ deploy appears to do nothing. See README_DEPLOYMENT.md step 2.
 Trail campaign files already carry the first eight characters of their SHA-256
 in the filename. Replace one by adding a newly hashed filename and updating its
 HTML/CSS references; never overwrite an existing `assets/trail/*-<hash>.*` file.
+The same filename-hash rule applies to `assets/westy/2026/` (including WebP references in `westy.css`).
 
 Upload these generated public blog files:
 
@@ -97,6 +103,9 @@ Never upload these folders or files to public hosting:
 
 ```text
 web_app/
+ops/
+tests/
+private/
 tools/
 tools/blog-admin/
 tools/blog-admin/content/
@@ -125,7 +134,7 @@ which rewrites URLs in the pages before a deploy but is not itself part of the s
 
 Draft-only and scheduled source JSON files live under `tools/blog-admin/content/posts/`. Keep them local or in private backup storage only. Do not place them in the public docroot.
 
-The public `.htaccess` file returns 404 for `/tools` and `/web_app` if those folders are accidentally uploaded. That guardrail is only defense-in-depth; those folders still must not be uploaded.
+The public `.htaccess` file returns 404 for `/tools`, `/web_app`, `/ops`, `/docs`, `/tests` and `/private` if those folders are accidentally uploaded. Those folders must still stay outside the public document root. The three reviewed PHP files under `ops/` are deployed to the release's sibling `private/` directory; the systemd unit/timer goes to `/etc/systemd/system/`, never public hosting.
 
 ## Blog Publishing Checklist
 

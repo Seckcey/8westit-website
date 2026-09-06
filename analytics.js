@@ -283,7 +283,7 @@
     }
 
     if (/^https:\/\/id\.8westit\.com\/signup\.php/i.test(href)) {
-      trackEvent("signup_started", { source_area: area, plan: planFrom(href) });
+      trackEvent("signup_link_clicked", { source_area: area, plan: planFrom(href) });
       return;
     }
 
@@ -303,7 +303,7 @@
     }
 
     if (/^mailto:sales@/i.test(href)) {
-      trackEvent("walkthrough_requested", { source_area: area });
+      trackEvent("sales_email_clicked", { source_area: area });
       return;
     }
 
@@ -317,7 +317,7 @@
       return;
     }
 
-    if (href === "/pricing.html" || href === "pricing.html") {
+    if (href === "/pricing.html" || href === "pricing.html" || href === "#pricing") {
       trackEvent("pricing_link_clicked", { source_area: area });
       return;
     }
@@ -358,6 +358,18 @@
       const target = event.target;
       const link = target && target.closest ? target.closest("a[href]") : null;
       if (link) trackApprovedLink(link);
+    });
+    const completedExamples = new Set();
+    document.addEventListener("westy:example-completed", function (event) {
+      const example = event.detail && event.detail.example;
+      if (["reply", "device", "onboarding"].indexOf(example) === -1 || completedExamples.has(example)) return;
+      completedExamples.add(example);
+      trackEvent("westy_example_completed", { example: example });
+    });
+    document.addEventListener("westy:inquiry-accepted", function (event) {
+      const kind = event.detail && event.detail.kind;
+      if (["consultation", "walkthrough"].indexOf(kind) === -1) return;
+      trackEvent("inquiry_submitted", { inquiry_kind: kind });
     });
     eventsAttached = true;
   }

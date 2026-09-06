@@ -1,6 +1,6 @@
 # 8 West IT Deployment Guide
 
-This repository contains the static public website for **8 West IT, LLC**. The blog admin tool is local-only and generates static files for upload. The site must remain simple and static.
+This repository contains the public website for **8 West IT, LLC**. Pages remain static HTML/CSS/JS. The September 2026 Westy redesign adds a narrow PHP inquiry endpoint and a private delivery worker, described in `ops/README.md`. The blog admin tool is local-only and generates static files for upload.
 
 > **Hosting note (2026-07):** The site was migrated off HostGator and is now served from the
 > Milepost EC2 server (`milepost-ec2` SSH alias, Apache). The HostGator workflow below the
@@ -68,6 +68,10 @@ Local-only files and folders that must not be uploaded
 
 3. Create a new release as a copy of the active one, overlay the public files from the repo,
    and flip the symlink:
+
+   **Westy releases also require `westy.css`, `westy.js`, `api/inquiries.php` and
+   the private inquiry files.** Follow `ops/README.md` before activating a release
+   with forms. The older static-only command below is incomplete for those releases.
 
    ```bash
    TS=$(date -u +%Y%m%dT%H%M%SZ); REL="deploy-$TS"
