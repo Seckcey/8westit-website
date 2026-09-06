@@ -1,0 +1,19 @@
+[Unit]
+Description=Deliver 8 West IT website inquiries
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=www-data
+Group=www-data
+UMask=0077
+ExecStart=/usr/bin/php /srv/8west/www/8westit.com/current/private/deliver-inquiries.php
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/8west/www/8westit.com/shared/inquiries
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target

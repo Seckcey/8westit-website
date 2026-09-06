@@ -35,7 +35,7 @@ class CustomerServiceStatusTests(unittest.TestCase):
             self.product,
         )
         self.assertIn(
-            "it stays pending until an owner or admin approves it",
+            "recorded time stays pending until an owner or admin approves it",
             self.product,
         )
 

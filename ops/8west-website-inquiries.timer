@@ -1,0 +1,11 @@
+[Unit]
+Description=Check the website inquiry queue every minute
+
+[Timer]
+OnBootSec=60
+OnUnitActiveSec=60
+Persistent=true
+Unit=8west-website-inquiries.service
+
+[Install]
+WantedBy=timers.target

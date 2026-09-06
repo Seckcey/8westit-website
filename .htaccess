@@ -22,7 +22,7 @@ DirectoryIndex index.html
   RewriteRule ^365/?$ /8-west-it-365/ [R=301,L]
 
   # Defense-in-depth: local tooling and app workspaces should never be public.
-  RewriteRule ^(tools|web_app)(/|$) - [R=404,L]
+  RewriteRule ^(tools|web_app|ops|docs|tests|private)(/|$) - [R=404,L]
 
   # /platform.html said what the dedicated product page now says. Two pages competing for the
   # same query is worse than one, so it is retired rather than left to rot —

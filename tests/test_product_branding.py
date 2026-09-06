@@ -68,24 +68,24 @@ class ProductBrandingTests(unittest.TestCase):
         self.assertNotIn("site-365.webmanifest", head)
 
         self.assertIn(
-            "Practical IT Support. Stronger Security. Built for Small Business.",
+            "Your business<br>runs better<br>with 8 West.",
             self.home,
         )
-        self.assertIn(">Schedule a Consultation</a>", self.home)
+        self.assertIn(">Request an IT consultation</a>", self.home)
+        self.assertIn('data-inquiry-kind="consultation"', self.home)
         self.assertIn(f'href="{PRODUCT_ROUTE}"', self.home)
 
     def test_homepage_has_one_restrained_365_product_bridge(self) -> None:
         self.assertEqual(self.home.count('id="platform"'), 1)
-        self.assertIn('class="home-365 section-pad"', self.home)
+        self.assertIn('class="wy-bridge"', self.home)
         self.assertIn(
             '<p class="product-name home-365-name" aria-label="8 West IT 365">8 West IT <span>365</span></p>',
             self.home,
         )
-        self.assertIn("Work where life takes you.", self.home)
-        self.assertIn("Built inside our MSP. Now opening to yours.", self.home)
+        self.assertIn("Running an MSP? Meet the suite built inside ours.", self.home)
         self.assertIn("/assets/brand/8w365/8w365-symbol-dark.svg", self.home)
         self.assertIn(
-            f'<a class="button button-primary" href="{PRODUCT_ROUTE}">Explore 8 West IT 365</a>',
+            f'<a class="wy-text-link" href="{PRODUCT_ROUTE}">Explore 8 West IT 365',
             self.home,
         )
 
@@ -105,16 +105,17 @@ class ProductBrandingTests(unittest.TestCase):
             self.assertIn('alt="8 West IT, LLC"', header, name)
 
     def test_product_page_has_a_distinct_badge_free_hero_identity(self) -> None:
-        self.assertIn('class="trail-nav-enabled product-landing"', self.product)
+        self.assertIn('class="product-landing westy-site"', self.product)
         self.assertIn(
             '<p class="product-name" aria-label="8 West IT 365">8 West IT <span>365</span></p>',
             self.product,
         )
         self.assertIn(
-            '<p class="eyebrow product-tagline">Work where life takes you.</p>',
+            '<p class="wy-tagline">Work where life takes you.</p>',
             self.product,
         )
-        self.assertIn("/assets/brand/8w365/8w365-symbol-dark.svg", self.product)
+        self.assertIn("Meet Westy.<br>Your MSP’s new<br>right-hand man.", self.product)
+        self.assertIn("Westy drafts. You decide.", self.product)
         self.assertNotIn(REJECTED_HEADER_LOCKUP, self.product)
 
         styles = read_page("styles.css")
@@ -127,9 +128,9 @@ class ProductBrandingTests(unittest.TestCase):
         self.assertIn("font-size: clamp(", product_name_rule.group("body"))
 
     def test_product_page_targets_msps_with_own_msp_proof(self) -> None:
-        self.assertIn("The MSP operating suite we built for ourselves", self.product)
-        self.assertIn("our own managed service business", self.product)
-        self.assertIn("We use the live tools in our operation", self.product)
+        self.assertIn("Built by the MSP that uses it.", self.product)
+        self.assertIn("Our own managed service business", self.product)
+        self.assertIn("We use the live tools in our own operation", self.product)
         self.assertIn("MSPs and IT support businesses", self.product)
         self.assertIn(
             "8 West IT is the managed service provider behind 8 West IT 365",
@@ -187,7 +188,7 @@ class ProductBrandingTests(unittest.TestCase):
     def test_pricing_and_trail_route_back_to_the_product_landing_page(self) -> None:
         for name, html in {"pricing": self.pricing, "trail": self.trail}.items():
             header = element(html, "header")
-            self.assertIn(f'href="{PRODUCT_ROUTE}#how"', header, name)
+            self.assertRegex(header, rf'href="{PRODUCT_ROUTE}#(?:how|westy)"', name)
             self.assertIn(f'href="{PRODUCT_ROUTE}#apps"', header, name)
             self.assertIn(f'href="{PRODUCT_ROUTE}"', html, name)
 

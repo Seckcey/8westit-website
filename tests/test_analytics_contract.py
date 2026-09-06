@@ -201,12 +201,14 @@ class AnalyticsContractTests(unittest.TestCase):
             "milepost_login_clicked",
             "service_link_clicked",
             "blog_link_clicked",
-            "signup_started",
+            "signup_link_clicked",
             "suite_signin_clicked",
             "sandbox_opened",
-            "walkthrough_requested",
+            "sales_email_clicked",
             "pricing_link_clicked",
             "trail_game_opened",
+            "westy_example_completed",
+            "inquiry_submitted",
         }
         tracked = set(re.findall(r'trackEvent\("([a-z_]+)"', self.javascript))
 

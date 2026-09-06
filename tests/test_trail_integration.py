@@ -19,12 +19,12 @@ class TrailIntegrationTests(unittest.TestCase):
         cls.styles = (ROOT / "styles.css").read_text(encoding="utf-8")
         cls.analytics = (ROOT / "analytics.js").read_text(encoding="utf-8")
 
-    def test_product_page_module_sits_between_tool_comparison_and_westy(self) -> None:
-        services = self.product.index('<section class="services section-pad">')
+    def test_product_page_puts_westy_before_optional_game_and_pricing_after(self) -> None:
+        pricing = self.product.index('<section id="pricing"')
         trail = self.product.index('<section id="trail"')
         westy = self.product.index('<section id="westy"')
-        self.assertLess(services, trail)
-        self.assertLess(trail, westy)
+        self.assertLess(westy, trail)
+        self.assertLess(trail, pricing)
 
     def test_trail_page_has_one_h1_and_canonical_url(self) -> None:
         self.assertEqual(len(re.findall(r"<h1[\s>]", self.trail, re.IGNORECASE)), 1)
@@ -48,7 +48,7 @@ class TrailIntegrationTests(unittest.TestCase):
 
     def test_trail_copy_uses_plain_language(self) -> None:
         module = self.product[
-            self.product.index('<section id="trail"') : self.product.index('<section id="westy"')
+            self.product.index('<section id="trail"') : self.product.index('<section id="pricing"')
         ]
         self.assertNotIn("tool-sprawl", module.lower())
         self.assertNotIn("tool sprawl", module.lower())
