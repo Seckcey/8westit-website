@@ -16,7 +16,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verify PHP runtime for inquiry tests
-        run: php -r "exit(extension_loaded('mbstring') ? 0 : 1);"
+        run: |
+          php -r "exit(extension_loaded('mbstring') ? 0 : 1);"
       - name: Run website contract and inquiry tests
         run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Validate public pages and JavaScript
