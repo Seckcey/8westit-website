@@ -3,10 +3,10 @@ declare(strict_types=1);
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 require_once __DIR__ . '/inquiries.php';
 try {
-    $config = inquiry_config();
+    $websiteInquiryConfig = inquiry_config();
     // Existing protected operator transport. No secret is copied into this release.
     require_once '/srv/8west/apps/ewid/current/lib/mailer.php';
-    $stats = inquiry_deliver($config, static function(string $to, string $subject, string $body): bool {
+    $stats = inquiry_deliver($websiteInquiryConfig, static function(string $to, string $subject, string $body): bool {
         $error = null;
         return mail_send($to,$subject,$body,$error);
     }, time());

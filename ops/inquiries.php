@@ -114,7 +114,8 @@ function inquiry_deliver(array $config, callable $send, int $now): array {
     $stats = ['sent'=>0,'failed'=>0,'pending'=>0,'expired'=>0];
     $started = microtime(true);
     $lock = fopen($config['queue'] . '/worker.lock','c');
-    if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) return $stats;
+    if (!$lock) throw new RuntimeException('Queue unavailable');
+    if (!flock($lock, LOCK_EX | LOCK_NB)) { fclose($lock); return $stats; }
     try {
         foreach (glob($config['queue'] . '/*.json') as $path) {
             // Leave headroom for one bounded transport call before systemd's timeout.
