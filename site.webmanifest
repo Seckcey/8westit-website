@@ -10,15 +10,9 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/assets/avatar-primary.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "/assets/avatar-light.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/assets/brand/corporate/8westit-square-20260907.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
       "purpose": "any"
     }
   ]

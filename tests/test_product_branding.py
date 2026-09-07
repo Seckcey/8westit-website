@@ -7,8 +7,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CORPORATE_LOGO = "assets/logo-light.svg"
-VERSIONED_CORPORATE_LOGO = "/assets/logo-light.svg?v=0351e4b2"
+CORPORATE_LOGO = "assets/brand/corporate/8westit-horizontal-20260907.png"
+VERSIONED_CORPORATE_LOGO = "/assets/brand/corporate/8westit-horizontal-20260907.png"
 REJECTED_HEADER_LOCKUP = "8w365-horizontal-dark-no-tagline.svg"
 PRODUCT_ROUTE = "/8-west-it-365/"
 
@@ -64,7 +64,7 @@ class ProductBrandingTests(unittest.TestCase):
         self.assertIn("Managed IT Support", element(self.home, "title"))
         self.assertIn("small and midsize businesses", head)
         self.assertIn('<link rel="canonical" href="https://8westit.com/">', head)
-        self.assertIn('<link rel="manifest" href="/site.webmanifest">', head)
+        self.assertIn('<link rel="manifest" href="/site.webmanifest?v=20260907-branding">', head)
         self.assertNotIn("site-365.webmanifest", head)
 
         self.assertIn(

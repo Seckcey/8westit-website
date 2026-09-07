@@ -348,7 +348,7 @@ function renderSiteHeader() {
   <header class="site-header" data-header>
     <div class="container nav-shell">
       <a class="brand" href="/" aria-label="8 West IT home">
-        <img src="/assets/logo-light.svg" alt="8 West IT, LLC" width="240" height="64">
+        <img src="/assets/brand/corporate/8westit-horizontal-20260907.png" alt="8 West IT, LLC" width="240" height="100">
       </a>
 
       <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-nav-toggle>
@@ -372,7 +372,7 @@ function renderSiteFooter() {
   return `
   <footer class="site-footer">
     <div class="container footer-grid">
-      <img src="/assets/logo-light.svg" alt="8 West IT, LLC" width="220" height="58">
+      <img src="/assets/brand/corporate/8westit-horizontal-20260907.png" alt="8 West IT, LLC" width="240" height="100">
 
       <div>
         <p>&copy; <span data-year></span> 8 West IT, LLC. All rights reserved.</p>
@@ -410,8 +410,9 @@ function renderLayout({ title, description, canonicalPath, ogType = 'website', b
   <meta name="description" content="${safeDescription}">
   <meta name="theme-color" content="#061936">
   <link rel="canonical" href="${escapeAttr(canonicalUrl)}">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" href="/assets/brand/corporate/8westit-square-20260907.png" type="image/png" sizes="1254x1254">
+  <link rel="apple-touch-icon" href="/assets/brand/corporate/8westit-square-20260907.png">
+  <link rel="manifest" href="/site.webmanifest?v=20260907-branding">
 
   <meta property="og:title" content="${safeTitle}">
   <meta property="og:description" content="${safeDescription}">
@@ -420,9 +421,10 @@ function renderLayout({ title, description, canonicalPath, ogType = 'website', b
   <meta property="og:image" content="${SITE_URL}/assets/avatar-primary.svg">
 
   <link rel="alternate" type="application/rss+xml" title="${escapeAttr(BLOG_TITLE)}" href="${SITE_URL}/blog/rss.xml">
-  <link rel="preload" href="/assets/logo-light.svg" as="image" type="image/svg+xml">
+  <link rel="preload" href="/assets/brand/corporate/8westit-horizontal-20260907.png" as="image" type="image/png">
   <link rel="stylesheet" href="/styles.css">
   ${schema ? `<script type="application/ld+json">\n${safeJsonForHtml(schema)}\n  </script>` : ''}
+  <link rel="stylesheet" href="/assets/brand/corporate/branding-20260907.css">
 </head>
 
 <body>
@@ -502,7 +504,7 @@ function renderBlogIndex(publicPosts) {
         </div>
 
         <aside class="blog-feature-panel reveal delay-1" aria-label="Blog focus areas">
-          <img src="/assets/logo-light.svg" alt="8 West IT, LLC" width="260" height="70">
+          <img src="/assets/brand/corporate/8westit-horizontal-20260907.png" alt="8 West IT, LLC" width="240" height="100">
           <div class="blog-focus-list">
             <span>Managed IT</span>
             <span>Microsoft 365</span>
