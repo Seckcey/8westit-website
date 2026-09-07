@@ -68,6 +68,12 @@ small product bridge retains the coastal woody symbol. The corporate header
 continues to use `assets/logo-light.svg`; do not substitute the
 retired small `IT 365` badge treatment beside the corporate logo.
 
+The worldwide audience update uses `assets/westy/2026/world-connected-a34742c0.webp`
+for both hero backgrounds and the consultation backdrop. Home and 365 use separate
+1200 x 630 social cards: `assets/og/8westit-worldwide-87062a3e.jpg` and
+`assets/og/8westit-365-worldwide-88e1f5e5.jpg`. Keep their content-stamped URLs.
+The older coastal assets remain available to existing pages and rollback releases.
+
 **If any image under `assets/` changed, run `python tools/stamp-assets.py` before
 deploying.** Images are cached for seven days by `.htaccess` and by Cloudflare, so
 without a content-stamped URL the CDN keeps serving the previous bytes and the

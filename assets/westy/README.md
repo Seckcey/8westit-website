@@ -4,8 +4,9 @@ The September 2026 redesign uses the following optimized, content-hashed WebP fi
 
 | File under `2026/` | Use |
 | --- | --- |
-| `coast-night-0ac701b7.webp` | Illustrated coastal hero background |
-| `coast-day-d16e0595.webp` | Warm consultation scene |
+| `world-connected-a34742c0.webp` | Worldwide network hero background on home and 365; softly tinted consultation backdrop |
+| `coast-night-0ac701b7.webp` | Retained former coastal hero background |
+| `coast-day-d16e0595.webp` | Retained former consultation scene |
 | `westy-wave-36ed85f0.webp` | Large welcome pose and app-guide character |
 | `westy-approve-79b2e78d.webp` | Review pose, consultation and pricing artwork |
 | `services-1d1ba8dc.webp` | Three service illustrations, framed separately with CSS |
