@@ -65,7 +65,7 @@ assets/og/8w365-open-graph-v2.png
 
 Westy leads the redesigned homepage and product hero. The corporate homepage's
 small product bridge retains the coastal woody symbol. The corporate header
-continues to use `assets/logo-light.svg`; do not substitute the
+uses `assets/brand/corporate/8westit-horizontal-20260907.png`; do not substitute the
 retired small `IT 365` badge treatment beside the corporate logo.
 
 The worldwide audience update uses `assets/westy/2026/world-connected-a34742c0.webp`
@@ -179,4 +179,16 @@ The scheduled future post source file below must remain local until its publish 
 
 ```text
 tools/blog-admin/content/posts/why-your-business-needs-an-it-map-before-it-needs-more-tools.json
+```
+
+## September 2026 corporate identity
+
+The dated corporate assets replace the older company logo in page headers and
+logo placements. The square master is also the site icon and installed-app icon.
+Keep the older assets available for rollback and existing links.
+
+```text
+assets/brand/corporate/8westit-horizontal-20260907.png
+assets/brand/corporate/8westit-square-20260907.png
+assets/brand/corporate/branding-20260907.css
 ```
