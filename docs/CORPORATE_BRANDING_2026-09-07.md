@@ -34,3 +34,20 @@ Production is verified on milepost-ec2 (ip-172-31-31-195), under
 and three dated assets to a copy of the existing release, verify SHA-256, and
 atomically change only this site's current symlink. Do not restart services.
 The previous release remains the rollback target.
+
+## Completed production release
+
+- Source merge: `2df3b92a491d09ae4d131a5c5803e315be182012`.
+- Active release: `/srv/8west/www/8westit.com/releases/corporate-branding-20260907T071746Z`.
+- Rollback: `/srv/8west/www/8westit.com/releases/worldwide-20260907T0443Z`.
+- Deployed homepage SHA-256: `b9bd494b63ad012a57f5535cbf36e3beb4bd0622d57815d3dc4ebf306ad44e66`.
+- 24 public files applied and hash-verified. Existing private/server-only
+  files were compared against the previous release and remained unchanged.
+- Apache configuration test passed and Apache remained active. Every running
+  container retained its identity, restart count and health state. No service restart.
+- Public apex and www homepages serve the new branding. Across both sites, all
+  29 changed public responses were checked; PNG, CSS and manifest hashes match.
+- Live Playwright checks passed at 1440 x 950 and 390 x 844: nonblank intended
+  pages, loaded logos, no overflow or page errors, mobile menu open/close,
+  Ventures Live/All filter transitions, IT 365 and blog corporate headers.
+  No contact message was submitted.
