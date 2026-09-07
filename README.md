@@ -6,7 +6,7 @@ one repository:
 | Path | Audience | Job |
 |---|---|---|
 | `/` | Small and medium-sized businesses | Convert visitors into **8 West IT managed-support** customers |
-| `/services.html`, `/service-area.html` | San Diego small and medium-sized businesses | Managed IT support details and local coverage |
+| `/services.html`, `/service-area.html` | Small and medium-sized businesses worldwide | Managed IT support details and worldwide remote coverage |
 | `/8-west-it-365/` | MSP owners and IT support businesses | Sell **8 West IT 365**, the suite built and used inside the 8 West IT MSP |
 | `/pricing.html` | MSP owners and IT support businesses | Published 8 West IT 365 product pricing |
 | `/trail/` | MSP owners and technicians | Playable product tour that connects the 8 West Trail to the real workflow |
@@ -26,8 +26,8 @@ index.html          8 West IT managed support — the SMB conversion page
 8-west-it-365/      8 West IT 365 — the MSP/IT support business product page
 trail/index.html    The 8 West Trail campaign landing page
 pricing.html        Four plans, published prices
-services.html       The San Diego managed service business
-service-area.html   Local coverage
+services.html       Worldwide managed IT services
+service-area.html   Worldwide remote support and service planning
 signin.html         Static app launcher for existing tenants
 privacy.html        Privacy notice
 404.html

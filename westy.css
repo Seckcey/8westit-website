@@ -168,7 +168,7 @@
   isolation:isolate;
   background:#031127
 }
-.wy-coast {
+.wy-world {
   position:absolute;
   inset:0;
   width:100%;
@@ -176,6 +176,14 @@
   object-fit:cover;
   object-position:center;
   z-index:-2
+}
+.wy-hero:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(90deg,#031127aa,transparent 85%)
 }
 .wy-hero-layout {
   display:grid;
@@ -189,6 +197,21 @@
 .wy-hero-copy {
   position:relative;
   z-index:2
+}
+.wy-worldwide {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#91e5ff!important;
+  font-size:14px;
+  font-weight:650;
+  line-height:1.5;
+  margin:0 0 18px
+}
+.wy-worldwide .wy-icon {
+  width:21px;
+  height:21px;
+  flex-basis:21px
 }
 .wy-hero-copy h1 {
   margin:0 0 24px;
@@ -486,7 +509,7 @@
 .wy-contact {
   position:relative;
   padding:85px 0;
-  background:#fff4e2 url('/assets/westy/2026/coast-day-d16e0595.webp') center/cover no-repeat
+  background:linear-gradient(90deg,#fff4e2eb,#fff4e2f5),url('/assets/westy/2026/world-connected-a34742c0.webp') center bottom/cover no-repeat
 }
 .wy-contact-layout {
   display:grid;
@@ -1433,7 +1456,7 @@
   .wy-hero-promise {
     font-size:12px
   }
-  .wy-coast {
+  .wy-world {
     object-position:63% bottom
   }
   .wy-light-routes {
