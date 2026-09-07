@@ -123,7 +123,8 @@ Local-only files and folders that must not be uploaded
    small or medium-sized business toward 8 West IT managed support, while
    `/8-west-it-365/` must lead an MSP or IT support business toward the product.
    The corporate header on both routes must remain the normal 8 West IT logo;
-   the product page presents the coastal woody artwork separately at hero scale.
+   both hero sections present Westy over the connected-world artwork. The small
+   corporate-to-product bridge retains the established woody brand symbol.
 
    Confirm the retired campaign shortcut redirects to the canonical 8 West IT 365 product page
    and preserves attribution parameters:
@@ -158,7 +159,8 @@ authoritative list; this table is the reason each one exists.
 
 | Release | Date (UTC) | Notes |
 | --- | --- | --- |
-| `westy-redesign-20260906-2` | 2026-09-06 | Active Westy redesign with the mail-worker configuration isolation fix; merge `301ee98569a3996b8e3fdc0ceb26798a81718bbb`. Public pages, asset hashes, inquiry token endpoint and empty delivery-worker run verified. See the [release record](docs/design/westy-redesign-2026-09-06/RELEASE.md). |
+| `worldwide-20260907T0443Z` | 2026-09-07 | Worldwide copy, service coverage metadata, connected-world hero artwork and separate social cards for home and 365; merge `46eb44a26205e6b2d67948f91d027816bd0ccf8d`. Eight public files overlaid onto the prior release; public assets, routes and browser rendering verified. See the [release record](docs/WORLDWIDE_RELEASE_2026-09-07.md). |
+| `westy-redesign-20260906-2` | 2026-09-06 | Previous Westy redesign and current rollback target, with the mail-worker configuration isolation fix; merge `301ee98569a3996b8e3fdc0ceb26798a81718bbb`. Public pages, asset hashes, inquiry token endpoint and empty delivery-worker run verified. See the [release record](docs/design/westy-redesign-2026-09-06/RELEASE.md). |
 | `westy-redesign-20260906` | 2026-09-06 | Initial Westy visual release from merge `f535ee92fa800295a5d305730f029363ff27cae4`; superseded by `-2` after a mailer bootstrap variable collision was caught. Do not use this version as the delivery-worker rollback target. |
 | `restore-corporate-home-20260829T075041Z` | 2026-08-29 | Restores the original small-business IT support homepage, keeps 8 West IT 365 on its dedicated product page, and adds one restrained branded 365 section to the corporate homepage; exact merge `ca2f31c3202abdbf0eca47aee540edb1e1a7b133` |
 | `support-365-split-20260829T070707Z` | 2026-08-29 | Splits the SMB managed-support homepage from the MSP-facing 8 West IT 365 product funnel, restores the corporate header logo, and adds the badge-free Coast Highway product identity; exact merge `c320c7148e468709f2db6abe3cfde8526f97e4be` |
