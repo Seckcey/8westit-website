@@ -159,6 +159,7 @@ authoritative list; this table is the reason each one exists.
 
 | Release | Date (UTC) | Notes |
 | --- | --- | --- |
+| `corporate-branding-20260907T071746Z` | 2026-09-07 | Cursive corporate horizontal/square branding across headers, blog templates and site icons; merge `2df3b92a491d09ae4d131a5c5803e315be182012`. 24-file overlay, public hash and desktop/mobile checks passed. See [release record](docs/CORPORATE_BRANDING_2026-09-07.md). |
 | `worldwide-20260907T0443Z` | 2026-09-07 | Worldwide copy, service coverage metadata, connected-world hero artwork and separate social cards for home and 365; merge `46eb44a26205e6b2d67948f91d027816bd0ccf8d`. Eight public files overlaid onto the prior release; public assets, routes and browser rendering verified. See the [release record](docs/WORLDWIDE_RELEASE_2026-09-07.md). |
 | `westy-redesign-20260906-2` | 2026-09-06 | Previous Westy redesign and current rollback target, with the mail-worker configuration isolation fix; merge `301ee98569a3996b8e3fdc0ceb26798a81718bbb`. Public pages, asset hashes, inquiry token endpoint and empty delivery-worker run verified. See the [release record](docs/design/westy-redesign-2026-09-06/RELEASE.md). |
 | `westy-redesign-20260906` | 2026-09-06 | Initial Westy visual release from merge `f535ee92fa800295a5d305730f029363ff27cae4`; superseded by `-2` after a mailer bootstrap variable collision was caught. Do not use this version as the delivery-worker rollback target. |
