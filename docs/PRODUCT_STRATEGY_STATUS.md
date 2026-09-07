@@ -76,12 +76,12 @@ links to `id.8westit.com/signup.php`. See `Seckcey/8_west_id` →
 
 ## Audience split for this website
 
-- `/` — 8 West IT managed support, written to convert small and medium-sized businesses
+- `/` — 8 West IT managed support, written to convert small and medium-sized businesses worldwide
   that need an outsourced IT department.
-- `/services.html`, `/service-area.html` — supporting detail for 8 West IT, the San Diego
-  managed service provider. The `ProfessionalService` and `areaServed` schema lives on these
+- `/services.html`, `/service-area.html` — supporting detail for 8 West IT's worldwide
+  managed services and remote support. The `ProfessionalService` and `areaServed` schema lives on these
   pages.
-- `/8-west-it-365/` — 8 West IT 365, written for MSPs and independent IT support businesses.
+- `/8-west-it-365/` — 8 West IT 365, written for MSPs and independent IT support businesses worldwide.
   The central proof is that 8 West IT built and uses the suite in its own MSP environment
   before releasing it to peers.
 - `/pricing.html` — 8 West IT 365 product plans and published per-technician pricing.

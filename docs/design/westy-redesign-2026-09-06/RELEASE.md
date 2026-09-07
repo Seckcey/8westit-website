@@ -1,5 +1,9 @@
 # Westy website release — September 6, 2026
 
+Historical record: the worldwide copy/graphics update superseded this public
+visual release on September 7. See [the current release record](../../WORLDWIDE_RELEASE_2026-09-07.md).
+The corrected inquiry worker from this release remains unchanged.
+
 The homepage, canonical 365 landing page and pricing page are deployed on
 `8westit.com`. `/365` still redirects to `/8-west-it-365/` and preserves query
 parameters. Westy leads the two main heroes and appears across service stories,
