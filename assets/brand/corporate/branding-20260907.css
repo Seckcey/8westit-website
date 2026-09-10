@@ -1,10 +1,10 @@
 /* Corporate artwork uses its natural ratio at every breakpoint. */
-img[src*="8westit-horizontal-20260907.png"] { object-fit: contain; border-radius: 8px; }
-.brand img[src*="8westit-horizontal-20260907.png"],
-.wy-header .brand img[src*="8westit-horizontal-20260907.png"] { width: 210px; height: 78px; object-fit: cover; }
-.wy-footer img[src*="8westit-horizontal-20260907.png"],
-footer img[src*="8westit-horizontal-20260907.png"] { width: 230px; height: auto; }
+img[src*="8westit-horizontal-transparent-20260909.png"] { object-fit: contain; border-radius: 8px; }
+.brand img[src*="8westit-horizontal-transparent-20260909.png"],
+.wy-header .brand img[src*="8westit-horizontal-transparent-20260909.png"] { width: 210px; height: 78px; object-fit: contain; }
+.wy-footer img[src*="8westit-horizontal-transparent-20260909.png"],
+footer img[src*="8westit-horizontal-transparent-20260909.png"] { width: 230px; height: auto; }
 @media (max-width:700px) {
- .brand img[src*="8westit-horizontal-20260907.png"],
- .wy-header .brand img[src*="8westit-horizontal-20260907.png"] { width: 176px; height: 66px; }
+ .brand img[src*="8westit-horizontal-transparent-20260909.png"],
+ .wy-header .brand img[src*="8westit-horizontal-transparent-20260909.png"] { width: 176px; height: 66px; }
 }
