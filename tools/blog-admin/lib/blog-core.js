@@ -348,7 +348,7 @@ function renderSiteHeader() {
   <header class="site-header" data-header>
     <div class="container nav-shell">
       <a class="brand" href="/" aria-label="8 West IT home">
-        <img src="/assets/brand/corporate/8westit-horizontal-20260907.png" alt="8 West IT, LLC" width="240" height="100">
+        <img src="/assets/brand/corporate/8westit-horizontal-transparent-20260909.png" alt="8 West IT, LLC" width="1726" height="594">
       </a>
 
       <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-nav-toggle>
@@ -372,7 +372,7 @@ function renderSiteFooter() {
   return `
   <footer class="site-footer">
     <div class="container footer-grid">
-      <img src="/assets/brand/corporate/8westit-horizontal-20260907.png" alt="8 West IT, LLC" width="240" height="100">
+      <img src="/assets/brand/corporate/8westit-horizontal-transparent-20260909.png" alt="8 West IT, LLC" width="1726" height="594">
 
       <div>
         <p>&copy; <span data-year></span> 8 West IT, LLC. All rights reserved.</p>
@@ -421,10 +421,10 @@ function renderLayout({ title, description, canonicalPath, ogType = 'website', b
   <meta property="og:image" content="${SITE_URL}/assets/avatar-primary.svg">
 
   <link rel="alternate" type="application/rss+xml" title="${escapeAttr(BLOG_TITLE)}" href="${SITE_URL}/blog/rss.xml">
-  <link rel="preload" href="/assets/brand/corporate/8westit-horizontal-20260907.png" as="image" type="image/png">
+  <link rel="preload" href="/assets/brand/corporate/8westit-horizontal-transparent-20260909.png" as="image" type="image/png">
   <link rel="stylesheet" href="/styles.css">
   ${schema ? `<script type="application/ld+json">\n${safeJsonForHtml(schema)}\n  </script>` : ''}
-  <link rel="stylesheet" href="/assets/brand/corporate/branding-20260907.css">
+  <link rel="stylesheet" href="/assets/brand/corporate/branding-20260907.css?v=20260909">
 </head>
 
 <body>
@@ -504,7 +504,7 @@ function renderBlogIndex(publicPosts) {
         </div>
 
         <aside class="blog-feature-panel reveal delay-1" aria-label="Blog focus areas">
-          <img src="/assets/brand/corporate/8westit-horizontal-20260907.png" alt="8 West IT, LLC" width="240" height="100">
+          <img src="/assets/brand/corporate/8westit-horizontal-transparent-20260909.png" alt="8 West IT, LLC" width="1726" height="594">
           <div class="blog-focus-list">
             <span>Managed IT</span>
             <span>Microsoft 365</span>

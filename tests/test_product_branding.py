@@ -7,8 +7,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CORPORATE_LOGO = "assets/brand/corporate/8westit-horizontal-20260907.png"
-VERSIONED_CORPORATE_LOGO = "/assets/brand/corporate/8westit-horizontal-20260907.png"
+CORPORATE_LOGO = "assets/brand/corporate/8westit-horizontal-transparent-20260909.png"
+VERSIONED_CORPORATE_LOGO = "/assets/brand/corporate/8westit-horizontal-transparent-20260909.png"
 REJECTED_HEADER_LOCKUP = "8w365-horizontal-dark-no-tagline.svg"
 PRODUCT_ROUTE = "/8-west-it-365/"
 
