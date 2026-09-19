@@ -1,0 +1,507 @@
+{
+  "reviewedAt": "2026-09-18",
+  "heroDescription": "Bring monitoring, support, billing, and documentation into a connected workflow. Westy helps gather context and prepare the next step, with approvals and evidence built in.",
+  "status": [
+    {
+      "label": "Available",
+      "title": "The operating foundation is live",
+      "text": "Device alerts, guided diagnostics, support cases, approved-time billing, covered-service records, identity, and reviewed documentation already work across the suite."
+    },
+    {
+      "label": "Internal pilot",
+      "title": "One approved repair path is active",
+      "text": "Westy can coordinate one exact Windows service recipe on one internal pilot computer, with current approval, schedule, duplicate-prevention, and human-takeover checks."
+    },
+    {
+      "label": "Next proof point",
+      "title": "A genuine repair with sustained recovery",
+      "text": "The remaining milestone is a naturally occurring eligible incident that runs the approved repair once and proves fresh, lasting recovery before closure."
+    }
+  ],
+  "apps": [
+    {
+      "key": "devices",
+      "name": "Milepost",
+      "label": "Devices",
+      "description": "Monitor enrolled computers, open alerts, collect diagnostics, and keep every job tied to the right device and operator authority.",
+      "capability": "Live monitoring and diagnostics, with guarded scripts and verified recovery rules.",
+      "status": "Available",
+      "note": "Automatic repair remains limited to the internal Spooler pilot; a healthy device is never changed just to demonstrate it.",
+      "url": "https://support.8westit.com/login.php"
+    },
+    {
+      "key": "support",
+      "name": "Safeharbor",
+      "label": "Support",
+      "description": "Keep the alert, conversation, owner, response promise, approved time, and handoff in one durable support record.",
+      "capability": "Live ticket ownership, human takeover, closure evidence, reports, and reviewable advice drafts.",
+      "status": "Available",
+      "note": "A draft is not a sent message. Customer-facing advice still waits for an authorized person to review and submit it.",
+      "url": "https://safeharbor.8westit.com/"
+    },
+    {
+      "key": "billing",
+      "name": "Coastmark",
+      "label": "Billing",
+      "description": "Separate work covered by a service plan from additional work that needs approved time and financial review.",
+      "capability": "Live approved-time drafts and zero-additional-charge covered-service receipts under configured agreements.",
+      "status": "Available",
+      "note": "A service receipt does not post or send an invoice. Financial posting and delivery remain separately authorized actions.",
+      "url": "https://coastmark.8westit.com/auth/suite"
+    },
+    {
+      "key": "knowledge",
+      "name": "Logbook",
+      "label": "Knowledge",
+      "description": "Turn useful support history into customer documentation with source facts, review, versioning, and clear ownership.",
+      "capability": "Live customer records, relationships, diagrams, search, and reviewable drafts from eligible solved tickets.",
+      "status": "Available",
+      "note": "Imported support knowledge remains a draft until a person reviews and publishes it.",
+      "url": "https://logbook.8westit.com/auth/login"
+    },
+    {
+      "key": "identity",
+      "name": "8 West ID",
+      "label": "Identity",
+      "description": "Give each person the right applications for the right tenant, with shared sign-in, roles, entitlements, and revocation.",
+      "capability": "Live suite identity, app access, tenant context, MFA policy, and authorization handoff.",
+      "status": "Available",
+      "note": "Each destination app still checks its own permissions and tenant boundaries before showing data or accepting an action.",
+      "url": "https://id.8westit.com/"
+    },
+    {
+      "key": "servers",
+      "name": "Control Panel",
+      "label": "Servers",
+      "description": "See tenant-scoped Linux server and container telemetry, then ask Westy to explain health and suggest next steps.",
+      "capability": "Live server monitoring, enrollment, read-only context, and advisory Westy conversations.",
+      "status": "Available",
+      "note": "Westy does not execute server actions from the Control Panel.",
+      "url": "https://cp.8westit.com/"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What can Westy do today?",
+      "answer": "Westy can connect supported context across the suite, guide diagnostics, prepare drafts, coordinate approved work inside guarded workflows, and wait for fresh evidence before recording an outcome. Availability still depends on the app, permissions, customer setup, and current policy."
+    },
+    {
+      "question": "What does internal pilot mean?",
+      "answer": "The approved repair path is deliberately narrow: one internal computer, one exact Windows service symptom, and one reviewed recipe. Every run still checks current scope, approval, maintenance hours, limits, duplicate protection, and human takeover. Broader customer automation is not implied."
+    },
+    {
+      "question": "What happens between support and billing?",
+      "answer": "Safeharbor keeps the ticket and technician time together. Every new ticket keeps the exact version of its response promise, and recorded time stays pending until an owner or admin approves it. Covered routine work can receive a zero-additional-charge record, while approved additional work can move to a Coastmark draft for financial review."
+    },
+    {
+      "question": "Does the workflow automatically post or send invoices?",
+      "answer": "No. Covered-service completion records no added charge and creates no invoice. Additional work can prepare a reviewable draft from approved time, but posting and sending remain separate financial decisions with their own authority and checks."
+    },
+    {
+      "question": "What happens when recovery is uncertain?",
+      "answer": "The workflow stops claiming success. Missing evidence, a repeated symptom, changed authority, an unsupported action, or uncertain delivery sends the work to a named human path without inventing a result or blindly repeating the action."
+    },
+    {
+      "question": "Are these live customer sessions?",
+      "answer": "No. The interactive examples use generic, illustrative data. They mirror reviewed product rules and verified releases without exposing a customer, device, ticket, tenant, or private operational record."
+    },
+    {
+      "question": "What remains on the roadmap?",
+      "answer": "The next proof point is a genuine eligible repair with sustained recovery, followed by repeatable customer onboarding and exception handling. Cloudline remains an incomplete product shell and is not presented here as a live MSP capability. Broader repair coverage, patch rollback, backup drills, and automatic customer delivery need separate proof before they are advertised as complete."
+    }
+  ],
+  "scenarios": {
+    "device": {
+      "label": "Device investigation",
+      "intro": "Follow a common case where Westy investigates an alert, changes nothing, and waits for fresh monitoring before recording recovery.",
+      "steps": [
+        {
+          "title": "A signal needs attention.",
+          "text": "Milepost opens one alert when an enrolled computer crosses a monitored threshold.",
+          "app": "Milepost",
+          "status": "Available",
+          "evidence": [
+            {
+              "label": "Signal",
+              "value": "Monitored threshold"
+            },
+            {
+              "label": "Record",
+              "value": "One device alert"
+            }
+          ]
+        },
+        {
+          "title": "The context comes with the case.",
+          "text": "Westy gathers bounded diagnostic samples and attaches the findings to one Safeharbor case.",
+          "app": "Milepost + Safeharbor",
+          "status": "Available",
+          "evidence": [
+            {
+              "label": "Action",
+              "value": "Read-only diagnostics"
+            },
+            {
+              "label": "Context",
+              "value": "Alert and device linked"
+            },
+            {
+              "label": "Owner",
+              "value": "Westy with human takeover"
+            }
+          ]
+        },
+        {
+          "title": "Observation can be the right next step.",
+          "text": "No supported repair is justified, so Westy recommends observation and sends no command.",
+          "app": "Westy",
+          "status": "No repair",
+          "evidence": [
+            {
+              "label": "Decision",
+              "value": "Observe"
+            },
+            {
+              "label": "Device change",
+              "value": "None"
+            }
+          ]
+        },
+        {
+          "title": "Fresh evidence decides the outcome.",
+          "text": "Fresh monitoring decides the outcome. Recovery can continue to closure; a still-affected device moves to a person.",
+          "app": "Milepost",
+          "status": "Choose an outcome",
+          "evidence": [
+            {
+              "label": "Recovery",
+              "value": "Fresh samples required"
+            },
+            {
+              "label": "Recurrence",
+              "value": "Checked before closure"
+            }
+          ]
+        },
+        {
+          "title": "Recovery becomes part of the service record.",
+          "text": "Safeharbor records verified recovery or human ownership. Covered work may receive a zero-additional-charge service record without creating an invoice.",
+          "app": "Safeharbor + Coastmark",
+          "status": "Available",
+          "evidence": [
+            {
+              "label": "Ticket",
+              "value": "Resolved or human-owned"
+            },
+            {
+              "label": "Additional charge",
+              "value": "$0 when covered"
+            },
+            {
+              "label": "Invoice",
+              "value": "Not created"
+            }
+          ]
+        }
+      ]
+    },
+    "repair": {
+      "label": "Approved repair pilot",
+      "intro": "Explore the active internal pilot as a synthetic walkthrough. The safeguards are deployed; the first genuine repair and sustained recovery proof are still pending.",
+      "steps": [
+        {
+          "title": "One eligible symptom starts the review.",
+          "text": "A synthetic stopped-service signal represents the one exact symptom admitted by the pilot.",
+          "app": "Milepost",
+          "status": "Internal pilot",
+          "evidence": [
+            {
+              "label": "Symptom",
+              "value": "Spooler not running"
+            },
+            {
+              "label": "Scope",
+              "value": "One approved internal computer"
+            }
+          ]
+        },
+        {
+          "title": "Check the exact action and authority.",
+          "text": "Westy confirms the current alert, device, support case, sponsor authority, and exact reviewed recipe before offering a repair.",
+          "app": "Milepost + Safeharbor",
+          "status": "Guarded",
+          "evidence": [
+            {
+              "label": "Recipe",
+              "value": "Exact server-selected script"
+            },
+            {
+              "label": "Takeover",
+              "value": "Checked before dispatch"
+            },
+            {
+              "label": "History",
+              "value": "Advisory only"
+            }
+          ]
+        },
+        {
+          "title": "A decision stays with you.",
+          "text": "The pilot rechecks the script fingerprint, current approval, restart window, cooldown, attempt limits, and durable device lock. A failed check stops the action.",
+          "app": "Milepost",
+          "status": "Approval required",
+          "evidence": [
+            {
+              "label": "Command",
+              "value": "Restart and recheck Spooler"
+            },
+            {
+              "label": "Duplicate runs",
+              "value": "Blocked"
+            },
+            {
+              "label": "Daytime restarts",
+              "value": "Blocked"
+            }
+          ]
+        },
+        {
+          "title": "A completed command is not recovery.",
+          "text": "A successful command is only the start. The service must remain healthy through the full fresh monitoring window with the original alert resolved and no recurrence.",
+          "app": "Milepost",
+          "status": "Real proof pending",
+          "evidence": [
+            {
+              "label": "Monitoring window",
+              "value": "15 minutes"
+            },
+            {
+              "label": "Fresh samples",
+              "value": "Required"
+            },
+            {
+              "label": "Real repair",
+              "value": "Not yet observed"
+            }
+          ]
+        },
+        {
+          "title": "Close only with verified recovery.",
+          "text": "Verified recovery can close the case and record covered service. Failure, recurrence, or uncertainty keeps the case with a person and never invents a successful repair.",
+          "app": "Safeharbor + Coastmark",
+          "status": "Pilot outcome",
+          "evidence": [
+            {
+              "label": "Success",
+              "value": "Fresh recovery required"
+            },
+            {
+              "label": "Failure",
+              "value": "Human handoff"
+            },
+            {
+              "label": "Billing",
+              "value": "Separate from repair"
+            }
+          ]
+        }
+      ]
+    },
+    "support": {
+      "label": "Support reply",
+      "intro": "See how a useful support message can be prepared and reviewed while the demo deliberately stops before sending anything.",
+      "steps": [
+        {
+          "title": "A customer needs a clear next step.",
+          "text": "A support case reaches a point where clear customer guidance would help, without requiring a device change.",
+          "app": "Safeharbor",
+          "status": "Available",
+          "evidence": [
+            {
+              "label": "Need",
+              "value": "Customer guidance"
+            },
+            {
+              "label": "Device action",
+              "value": "None"
+            }
+          ]
+        },
+        {
+          "title": "Prepare a useful reply.",
+          "text": "Westy uses the bounded case summary and approved support context to prepare practical advice.",
+          "app": "Safeharbor",
+          "status": "Available",
+          "evidence": [
+            {
+              "label": "Source",
+              "value": "Current support record"
+            },
+            {
+              "label": "Output",
+              "value": "Editable draft"
+            }
+          ]
+        },
+        {
+          "title": "Make the draft yours.",
+          "text": "An owner or admin edits the subject and message, selects the intended contact, and approves the exact wording.",
+          "app": "Safeharbor",
+          "status": "Human review",
+          "evidence": [
+            {
+              "label": "Wording",
+              "value": "Editable"
+            },
+            {
+              "label": "Recipient",
+              "value": "Selected by a person"
+            },
+            {
+              "label": "Approval",
+              "value": "Exact draft"
+            }
+          ]
+        },
+        {
+          "title": "Check the details before sending.",
+          "text": "The preview rechecks the case, contact, evidence, and current authority. This illustration does not submit the message.",
+          "app": "Safeharbor",
+          "status": "No sending",
+          "evidence": [
+            {
+              "label": "Preview",
+              "value": "Ready for review"
+            },
+            {
+              "label": "Provider acceptance",
+              "value": "Not claimed"
+            },
+            {
+              "label": "Inbox delivery",
+              "value": "Not claimed"
+            }
+          ]
+        },
+        {
+          "title": "Keep the reviewed draft with the case.",
+          "text": "Safeharbor keeps the draft and its review state with the case. A future authorized submission would be one attempt, with provider acceptance and inbox confirmation reported separately.",
+          "app": "Safeharbor",
+          "status": "Draft saved",
+          "evidence": [
+            {
+              "label": "Message",
+              "value": "Draft only"
+            },
+            {
+              "label": "Attempts",
+              "value": "Zero"
+            },
+            {
+              "label": "Case",
+              "value": "Remains owned"
+            }
+          ]
+        }
+      ]
+    },
+    "billing": {
+      "label": "Service & billing",
+      "intro": "Compare routine work covered by a service plan with additional work that needs approved time, while leaving invoice posting outside the demo.",
+      "steps": [
+        {
+          "title": "The work has a verified outcome.",
+          "text": "A support case reaches a verified outcome with its customer, service scope, and evidence still attached.",
+          "app": "Safeharbor",
+          "status": "Available",
+          "evidence": [
+            {
+              "label": "Source",
+              "value": "Verified support outcome"
+            },
+            {
+              "label": "Customer mapping",
+              "value": "Required"
+            }
+          ]
+        },
+        {
+          "title": "Check how the work is covered.",
+          "text": "The workflow checks whether the work is covered by a current agreement or includes additional technician time.",
+          "app": "Safeharbor + Coastmark",
+          "status": "Available",
+          "evidence": [
+            {
+              "label": "Covered path",
+              "value": "No added labor"
+            },
+            {
+              "label": "Additional path",
+              "value": "Approved time required"
+            }
+          ]
+        },
+        {
+          "title": "Review the service classification.",
+          "text": "Covered routine work can be recorded at zero additional charge. Additional work waits for an owner or admin to approve the recorded time before a draft is prepared.",
+          "app": "Safeharbor",
+          "status": "Policy checked",
+          "evidence": [
+            {
+              "label": "Covered service",
+              "value": "$0 additional"
+            },
+            {
+              "label": "Extra work",
+              "value": "Approval before billing"
+            },
+            {
+              "label": "Invented labor",
+              "value": "Never"
+            }
+          ]
+        },
+        {
+          "title": "Confirm the agreement and evidence.",
+          "text": "Coastmark rechecks the current customer, agreement, source evidence, permissions, and exact financial mapping before accepting either outcome.",
+          "app": "Coastmark",
+          "status": "Available",
+          "evidence": [
+            {
+              "label": "Agreement",
+              "value": "Current match required"
+            },
+            {
+              "label": "Evidence",
+              "value": "Immutable source receipt"
+            },
+            {
+              "label": "Mismatch",
+              "value": "Held for review"
+            }
+          ]
+        },
+        {
+          "title": "Keep a clear record of the outcome.",
+          "text": "The covered path stores a service completion with no invoice. The additional-work path may create a draft for review. This demo never posts or sends an invoice.",
+          "app": "Coastmark",
+          "status": "No posting",
+          "evidence": [
+            {
+              "label": "Covered path",
+              "value": "Service receipt only"
+            },
+            {
+              "label": "Additional path",
+              "value": "Draft only"
+            },
+            {
+              "label": "Post or send",
+              "value": "Not performed"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
