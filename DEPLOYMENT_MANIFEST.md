@@ -69,11 +69,12 @@ assets/og/8w365-open-graph-v2.png
 
 Westy leads the redesigned homepage and product hero. The corporate homepage's
 small product bridge retains the coastal woody symbol. The corporate header
-uses `assets/brand/corporate/8westit-horizontal-20260907.png`; do not substitute the
+uses the supplied transparent mark through `assets/automation/8westit-horizontal-f22937cb.webp`
+with `assets/brand/corporate/8westit-horizontal-transparent-20260909.png` as its fallback; do not substitute the
 retired small `IT 365` badge treatment beside the corporate logo.
 
-The worldwide audience update uses `assets/westy/2026/world-connected-a34742c0.webp`
-for both hero backgrounds and the consultation backdrop. Home and 365 use separate
+The previous worldwide audience update used `assets/westy/2026/world-connected-a34742c0.webp`.
+That asset remains available for rollback continuity. Home and 365 retain separate
 1200 x 630 social cards: `assets/og/8westit-worldwide-87062a3e.jpg` and
 `assets/og/8westit-365-worldwide-88e1f5e5.jpg`. Keep their content-stamped URLs.
 The older coastal assets remain available to existing pages and rollback releases.
