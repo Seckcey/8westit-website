@@ -22,7 +22,11 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Validate public pages and JavaScript
         run: |
+          python tools/build-automation.py --check
           node scripts/validate-westalytics-surface.mjs
+          node --check script.js
+          node --check automation.js
+          node --check automation-data.js
           node --check westy.js
           node --check analytics.js
           php -l api/inquiries.php

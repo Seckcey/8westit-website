@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Build the two reviewed conversion pages and local demonstration data."""
+from pathlib import Path
+from html import escape
+import argparse, hashlib, json, re
+
+ROOT=Path(__file__).resolve().parents[1]
+SOURCE=ROOT/'tools/automation'
+BASE='https://8westit.com'
+PRODUCT='/8-west-it-365/'
+BRAND='assets/automation/8westit-horizontal-f22937cb.webp'
+FALLBACK='assets/brand/corporate/8westit-horizontal-transparent-20260909.png'
+WAVE='assets/westy/2026/westy-wave-36ed85f0.webp'
+POINT='assets/westy/2026/westy-point-6d558d36.webp'
+APPROVE='assets/westy/2026/westy-approve-79b2e78d.webp'
+LOGOS={
+ 'devices':'milepost-horizontal-55d7fef2.webp','support':'safeharbor-horizontal-8ecf2249.webp',
+ 'billing':'coastmark-horizontal-198faeaf.webp','knowledge':'logbook-horizontal-0c912322.webp',
+ 'identity':'8westid-tile-0699f3a2.webp','servers':'controlpanel-horizontal-a800e107.webp'}
+GENERATED_BYTES={}
+
+def esc(value):return escape(str(value),quote=True)
+def js(value):return json.dumps(value,ensure_ascii=False).replace('<',r'\u003c')
+def url(path):
+    content=GENERATED_BYTES[path] if path in GENERATED_BYTES else (ROOT/path).read_bytes()
+    # Git checkouts may use CRLF on Windows; versions describe text content.
+    if Path(path).suffix in ('.js','.css'):content=content.replace(b'\r\n',b'\n')
+    digest=hashlib.sha256(content).hexdigest()[:8]
+    return '/'+path+'?v='+digest
+def arrow():return '<svg class="au-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>'
+def mark():return f'<picture><source srcset="/{BRAND}" type="image/webp"><img src="/{FALLBACK}" alt="8 West IT, LLC" width="1726" height="594"></picture>'
+def image(path,alt='',cls='',width=1254,height=1254,eager=False):return f'<img class="{cls}" src="/{path}" alt="{esc(alt)}" width="{width}" height="{height}" loading="{"eager" if eager else "lazy"}" decoding="async">'
+def link(label,href,style='au-button',attrs=''):return f'<a class="{style}" href="{href}" {attrs}>{label}{arrow()}</a>'
+def header(product=False):
+    links=([(PRODUCT+'#westy','See it work'),(PRODUCT+'#apps','The suite'),('/pricing.html','Pricing'),('https://id.8westit.com/','Sign in')] if product else [('/#services','Services'),('/#how','How it works'),(PRODUCT,'For MSPs')])
+    return f'''<a class="skip-link" href="#main">Skip to content</a><header class="site-header au-header" data-header><div class="au-shell au-nav">
+<a class="brand" href="/" aria-label="8 West IT home">{mark()}</a>{'<a class="au-product-name" href="/8-west-it-365/">8 West IT 365</a>' if product else ''}
+<button class="nav-toggle" type="button" data-nav-toggle aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+<nav class="site-nav" id="primary-nav" data-nav aria-label="Primary navigation">{''.join(f'<a href="{href}">{label}</a>' for href,label in links)}{link('Book a walkthrough' if product else 'Talk to our team','#contact')}</nav></div></header>'''
+def footer():return f'''<footer class="au-footer"><div class="au-shell"><a class="brand" href="/" aria-label="8 West IT home">{mark()}</a><nav aria-label="Footer navigation"><a href="/services.html">Services</a><a href="/service-area.html">Service area</a><a href="/8-west-it-365/">8 West IT 365</a><a href="/pricing.html">Pricing</a><a href="/blog/">Blog</a><a href="/privacy.html">Privacy</a><a href="https://id.8westit.com/">Sign in</a></nav><small>© <span data-year>2026</span> 8 West IT, LLC</small></div></footer>'''
+def faq_schema(faqs):return {'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':f['question'],'acceptedAnswer':{'@type':'Answer','text':f['answer']}} for f in faqs]}
+def faqs_html(faqs):return ''.join(f'<details><summary>{esc(f["question"])}<span aria-hidden="true"></span></summary><p>{esc(f["answer"])}</p></details>' for f in faqs)
+def software():return {'@context':'https://schema.org','@type':'SoftwareApplication','name':'8 West IT 365','slogan':'Work where life takes you.','applicationCategory':'BusinessApplication','operatingSystem':'Web','url':BASE+PRODUCT,'description':'Connected monitoring, support, billing, knowledge and identity for MSPs, with approval-based automation in a controlled internal pilot.','publisher':{'@type':'Organization','name':'8 West IT, LLC','url':BASE+'/'},'offers':{'@type':'AggregateOffer','priceCurrency':'USD','lowPrice':'39','highPrice':'119','offerCount':'4','unitText':'per technician per month'}}
+def shell(body,product,data):
+    title='8 West IT 365 | Connected MSP Tools & Controlled Automation' if product else 'Worldwide Managed IT Support | 8 West IT, LLC'
+    description=('Explore connected MSP tools, Westy AI and approval-based automation. Try interactive examples, understand the internal pilot, and plan your next step.' if product else 'Managed IT support for small and midsize businesses worldwide. Connected monitoring, Microsoft 365, security and a team that follows through.')
+    route=PRODUCT if product else '/'
+    og='assets/og/8westit-365-worldwide-88e1f5e5.jpg' if product else 'assets/og/8westit-worldwide-87062a3e.jpg'
+    schema=software() if product else {'@context':'https://schema.org','@type':'ProfessionalService','name':'8 West IT, LLC','url':BASE+'/','email':'info@8westit.com','description':description,'areaServed':'Worldwide','serviceType':['Managed IT Support','Microsoft 365 Administration','Network Services','Cybersecurity Basics','Compliance Readiness']}
+    manifest='/site-365.webmanifest' if product else '/site.webmanifest?v=20260907-branding'
+    icon='/assets/brand/8w365/favicon-32x32.png?v=73d0cb4d' if product else '/assets/brand/corporate/8westit-square-20260907.png'
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="theme-color" content="#07172b"><meta name="google-site-verification" content="W77Vf4sLzboqGHIn2HCyINqq4IM2fahChsLFxmsAo6I">
+<link rel="canonical" href="{BASE}{route}"><link rel="icon" href="{icon}" type="image/png"><link rel="apple-touch-icon" href="{icon}"><link rel="manifest" href="{manifest}">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:site_name" content="{'8 West IT 365' if product else '8 West IT, LLC'}"><meta property="og:url" content="{BASE}{route}"><meta property="og:image" content="{BASE}{url(og)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}{url(og)}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="{url('automation.css')}">
+<script type="application/ld+json">{js(schema)}</script>{f'<script type="application/ld+json">{js(faq_schema(data["faqs"]))}</script>' if product else ''}
+</head><body class="{'product-landing' if product else 'business-home'} westy-site automation-site">{header(product)}<main id="main" tabindex="-1">{body}</main>{footer()}
+<script src="{url('script.js')}" defer></script><script src="{url('westy.js')}" defer></script><script src="/analytics.js" defer></script>{f'<script src="{url("automation-data.js")}" defer></script>' if product else ''}<script src="{url('automation.js')}" defer></script></body></html>\n'''
+def contact(product=False):
+    form=(SOURCE/('walkthrough-form.html' if product else 'consultation-form.html')).read_text(encoding='utf-8')
+    return f'''<section class="au-contact au-section" id="contact"><div class="au-shell au-contact-layout"><div><h2>{"Let's walk through<br>your working day." if product else "Let's make IT easier."}</h2><p>{"Tell us a bit about your team. We'll tailor a walkthrough to the way you work." if product else "Tell us what slows your team down. We'll start there."}</p>{image(APPROVE,'Westy ready to help','au-contact-mascot')}</div>{form}</div></section>'''
+def home(data,road):
+    services=[('support','Everyday IT support','A calmer working day.','A clear place to ask for help, visibility into your systems, and a team that follows through.','Explore managed IT','/services.html'),('microsoft','Microsoft 365','Keep your people connected.','Email, Teams, SharePoint and OneDrive, configured around the way your people work. Our team reviews access and changes with you.','Explore Microsoft 365 support','/services.html#microsoft-365'),('security','Security & recovery','Prepare for the unexpected.','Practical account and device protection, backup planning, and recovery conversations grounded in your business needs.','Explore security support','/services.html#security')]
+    tabs=''.join(f'<button role="tab" type="button" id="fit-{key}" data-fit="{key}" aria-controls="fit-panel-{key}" aria-selected="{str(i==0).lower()}">{name}</button>' for i,(key,name,*_) in enumerate(services))
+    panels=''.join(f'<div role="tabpanel" data-fit-panel id="fit-panel-{key}" aria-labelledby="fit-{key}"><h3>{headline}</h3><p>{copy}</p>{link(label,dest,"au-text-link")}</div>' for key,name,headline,copy,label,dest in services)
+    return f'''<section class="au-hero au-home-hero"><img class="au-scene" src="/{road}" alt="" width="1915" height="821" fetchpriority="high"><div class="au-shell au-home-hero-layout"><div><h1>Your business moves.<br>Your IT should keep up.</h1><p class="au-lead">Managed IT, Microsoft 365, and security, powered by connected tools and Westy AI. Expert support for businesses worldwide.</p><div class="au-actions">{link('Find your IT fit','#services')}{link('See how we help','#how','au-button au-outline-light')}</div></div><div class="au-home-art">{image(WAVE,'Westy welcoming your team','au-hero-mascot',eager=True)}<div class="au-service-orbit" aria-label="Illustrative service journey"><span>Monitor</span><span>Review</span><span>Resolve</span><small>Illustrative service journey</small></div></div></div></section>
+<section class="au-section" id="services"><div class="au-shell" data-service-fit><h2>What would you like to simplify?</h2><div class="au-tabs au-fit-tabs" role="tablist" aria-label="Choose a service">{tabs}</div><div class="au-fit-layout"><div>{panels}</div><div class="au-fit-choice"><span>Your selection</span><strong data-fit-selection>Everyday IT support</strong><p>We’ll help you shape a support plan around your team.</p></div></div><noscript><p>All three service areas are shown above.</p></noscript></div></section>
+<section class="au-accountability" id="how"><div class="au-shell"><div><h2>Automation with people accountable.</h2><p>Connected monitoring brings the issue into view. Our team reviews the next step and follows the result.</p><ol class="au-three-steps"><li><span>1</span><div><h3>See the issue</h3><p>Gather alerts and useful context.</p></div></li><li><span>2</span><div><h3>Review the next step</h3><p>Make changes with the right authority.</p></div></li><li><span>3</span><div><h3>Track the outcome</h3><p>Confirm what improved and what needs a person.</p></div></li></ol></div>{image(POINT,'Westy introducing the support process','au-process-mascot')}</div></section>
+<section id="platform" class="wy-bridge au-bridge"><div class="au-shell"><div><h2>Run an MSP? Meet 8 West IT 365.</h2><p>Running an MSP? Meet the suite built inside ours.</p><p class="product-name home-365-name au-sr-only" aria-label="8 West IT 365">8 West IT <span>365</span></p></div>{link('Explore 8 West IT 365',PRODUCT,'wy-text-link au-text-link')}<img src="/assets/brand/8w365/8w365-symbol-dark.svg?v=ff837dc0" alt="A coastal woody wagon with a surfboard" width="300" height="103" loading="lazy"></div></section>
+{contact()}'''
+def workflow(data):
+    tabs=''.join(f'<button type="button" role="tab" id="workflow-tab-{key}" data-workflow-scenario="{key}" aria-selected="{str(i==0).lower()}" aria-controls="workflow-panel">{esc(value["label"])}</button>' for i,(key,value) in enumerate(data['scenarios'].items()))
+    first=data['scenarios']['device']['steps'][0]
+    evidence=''.join(f'<div><dt>{esc(e["label"])}</dt><dd>{esc(e["value"])}</dd></div>' for e in first['evidence'])
+    steps=''.join(f'<li data-workflow-stage class="{"is-current" if i==0 else ""}"><span>{i+1}</span><strong>{label}</strong></li>' for i,label in enumerate(['Detect','Investigate','Review action','Verify','Record outcome']))
+    return f'''<section id="westy" class="au-section au-workflow-section"><span id="how" class="au-anchor"></span><div class="au-shell" data-workflow><div class="au-section-intro"><h2>See what happens next.</h2><p>Choose a scenario and walk through the work. Interactive illustrations with sample data, entirely in your browser.</p></div><div class="au-tabs au-scenario-tabs" role="tablist" aria-label="Workflow examples">{tabs}</div><p class="au-scenario-intro" data-workflow-intro>{esc(data['scenarios']['device']['intro'])}</p><ol class="au-progress" aria-label="Example progress">{steps}</ol>
+<div class="au-workflow-frame" id="workflow-panel" data-workflow-panel role="tabpanel" aria-labelledby="workflow-tab-device"><aside><h3>Connected tools</h3><a href="#apps">Milepost{arrow()}</a><a href="#apps">Safeharbor{arrow()}</a><a href="#apps">Logbook{arrow()}</a><a href="#apps">Coastmark{arrow()}</a><p>Shared context.<br>Clear ownership.<br>A record of the outcome.</p></aside><div class="au-workflow-body"><div class="au-workflow-meta"><span data-workflow-position>Step 1 of 5 · Detect</span><span data-workflow-status>{esc(first['status'])}</span></div><h3 tabindex="-1" data-workflow-heading data-workflow-title>{esc(first['title'])}</h3><p data-workflow-text>{esc(first['text'])}</p><div class="au-evidence"><div><span>App in this step</span><strong data-workflow-app>{esc(first['app'])}</strong><p>Sample data</p></div><dl data-workflow-evidence>{evidence}</dl></div>
+<div data-review-controls hidden><div data-draft-controls hidden><label for="example-draft">Edit the sample reply</label><textarea id="example-draft" data-example-draft rows="3" maxlength="1200"></textarea><small>Stays in this page. Nothing is sent.</small></div><div data-window-controls hidden><label for="example-window">Try an approval or timing condition</label><select id="example-window" data-example-window><option value="allowed">Approved and within the allowed window</option><option value="closed">Outside the allowed restart window</option><option value="revoked">Approval has been withdrawn</option></select></div><div data-billing-controls hidden><label for="example-billing">How is this example work covered?</label><select id="example-billing" data-example-billing><option value="covered">Included service · $0 additional charge</option><option value="additional">Additional work · approval needed</option></select></div><label class="au-check"><input type="checkbox" data-example-approval> I have reviewed this sample next step.</label></div>
+<div class="au-actions" data-recovery-controls hidden><button type="button" class="au-button" data-example-recovery="recovered">Show verified sample recovery{arrow()}</button><button type="button" class="au-button au-outline" data-example-recovery="failed">Show failed recovery</button><p class="au-note">The observation period is summarized for this illustration. No real monitoring or repair runs.</p></div>
+<div class="au-actions au-demo-actions"><button type="button" class="au-button" data-workflow-next>Continue the example{arrow()}</button><button type="button" class="au-button au-outline" data-workflow-handoff>Show human handoff</button><button type="button" class="au-plain" data-workflow-back hidden>Previous step</button><button type="button" class="au-plain" data-workflow-reset>Restart example</button></div><p class="au-result" data-workflow-result></p><p class="au-sr-only" role="status" aria-live="polite" data-workflow-announcement></p></div></div>
+<div class="au-readiness">{''.join(f'<p><strong>{esc(s["label"])}:</strong> {esc(s["text"])}</p>' for s in data['status'])}</div><noscript><p>The first step is shown above. Enable JavaScript to explore scenarios and decisions.</p></noscript></div></section>'''
+def suite(data):
+    tabs=''.join(f'<button type="button" role="tab" data-suite-tab id="suite-tab-{app["key"]}" aria-controls="suite-panel-{app["key"]}" aria-selected="{str(i==0).lower()}">{esc(app["label"])}</button>' for i,app in enumerate(data['apps']))
+    panels=''
+    for app in data['apps']:
+        logo='assets/automation/'+LOGOS[app['key']]
+        panels+=f'''<div class="au-suite-panel" data-suite-panel id="suite-panel-{app['key']}" role="tabpanel" aria-labelledby="suite-tab-{app['key']}"><div><h3>{esc(app['name'])}</h3><p class="au-suite-description">{esc(app['description'])}</p><p>{esc(app['capability'])}</p>{link('Explore '+esc(app['name']),app['url'],'au-text-link','target="_blank" rel="noopener noreferrer" aria-label="Explore '+esc(app['name'])+' (opens in a new tab)"')}</div><div class="au-suite-detail"><div class="au-product-mark">{image(logo,app['name']+' logo','',1800,600)}</div><strong>{esc(app['status'])}</strong><p>{esc(app['note'])}</p></div></div>'''
+    return f'<section class="au-section au-suite" id="apps"><div class="au-shell" data-suite><h2>The right tools. One service story.</h2><div class="au-tabs au-suite-tabs" role="tablist" aria-label="Explore the suite">{tabs}</div>{panels}<p class="au-suite-foot">Shared access through 8 West ID. Each app keeps its own permissions and responsibilities.</p></div></section>'
+def calculator():return '''<section class="au-calculator" id="time-estimate"><div class="au-shell" data-calculator><div><h2>What could less admin<br>mean for your team?</h2><p>Explore your own assumptions.</p><div class="au-calculator-inputs"><label>Technicians<input type="number" min="0" max="500" step="1" value="3" inputmode="numeric" aria-describedby="estimate-note"></label><label>Hours per technician<br>each week<input type="number" min="0" max="40" step="0.5" value="4" inputmode="decimal" aria-describedby="estimate-note"></label><label>Share you could<br>streamline (%)<input type="number" min="0" max="100" step="1" value="25" inputmode="numeric" aria-describedby="estimate-note"></label></div><button type="button" class="au-plain" data-calculator-reset>Reset example inputs</button></div><div class="au-calculator-result"><output data-time-result aria-live="polite">3 hours / week</output><p>Illustrative time estimate</p><strong data-time-formula>3 × 4 × 25%</strong><small id="estimate-note">Your inputs, not measured product savings. Results depend on your workflow.</small></div></div></section>'''
+def product(data,road):
+    trail=(SOURCE/'trail.html').read_text(encoding='utf-8')
+    plans=(SOURCE/'plans.html').read_text(encoding='utf-8')
+    return f'''<section class="au-hero au-product-hero"><img class="au-scene" src="/{road}" alt="" width="1915" height="821" fetchpriority="high"><div class="au-shell au-product-hero-layout"><div><h1>Run your MSP.<br>Let the busywork go.</h1><p class="au-lead">{esc(data['heroDescription'])}</p><div class="au-actions">{link('Try the workflow','#westy')}{link('Explore the suite','#apps','au-text-link au-light')}</div><p class="au-hero-note">Westy drafts. You decide.</p></div><div class="au-preview"><div class="au-preview-frame"><strong>Illustrative workflow</strong><p>Sample device investigation</p><ol><li><span>1</span><div><strong>Detect</strong><small>A signal needs attention.</small></div></li><li><span>2</span><div><strong>Investigate</strong><small>Gather relevant context.</small></div></li><li class="au-preview-active"><span>3</span><div><strong>Review next step</strong><small>A decision stays with you.</small></div></li></ol>{link('Explore each step','#westy','au-text-link au-light')}</div>{image(WAVE,'Westy alongside an illustrative workflow','au-preview-mascot',eager=True)}</div></div></section>
+{workflow(data)}{suite(data)}{calculator()}
+<section class="au-proof au-section" id="proof"><div class="au-shell"><div><h2>Built by the MSP that uses it.</h2><p>8 West IT is the managed service provider behind 8 West IT 365. We use the live tools in our own operation.</p><p>Our own managed service business goes first. We verify each customer connection before calling it ready for that workflow.</p><p><strong>Frank Gonzalez</strong> · Founder, 8 West IT</p></div><div><p class="product-name" aria-label="8 West IT 365">8 West IT <span>365</span></p><p class="wy-tagline">Work where life takes you.</p><p>For MSPs and IT support businesses worldwide.</p></div></div></section>
+{trail}{plans}
+<section class="au-section au-faq" id="answers"><div class="au-shell"><div><h2>Start with a walkthrough.</h2><p>See how the suite fits your team, then choose a plan.</p><div class="au-actions">{link('Book a walkthrough','#contact')}{link('View current pricing','/pricing.html','au-text-link')}</div></div><div>{faqs_html(data['faqs'])}</div></div></section>{contact(True)}'''
+def build():
+    data=json.loads((SOURCE/'content.json').read_text(encoding='utf-8'))
+    outputs={'automation-data.js':'/* Reviewed public sample content; no live customer data. */\nwindow.EightWestDemoData = '+js({'scenarios':data['scenarios']})+';\n'}
+    GENERATED_BYTES['automation-data.js']=outputs['automation-data.js'].encode('utf-8')
+    road=next((ROOT/'assets/automation').glob('coastal-road-*.webp')).relative_to(ROOT).as_posix()
+    outputs['index.html']=shell(home(data,road),False,data)
+    outputs['8-west-it-365/index.html']=shell(product(data,road),True,data)
+    pricing=(SOURCE/'pricing-page.html').read_text(encoding='utf-8')
+    def refresh_schema(match):
+        schema=json.loads(match[1])
+        if schema.get('@type')=='SoftwareApplication':schema=software()
+        elif schema.get('@type')=='FAQPage':schema=faq_schema(data['faqs'])
+        return '<script type="application/ld+json">'+js(schema)+'</script>'
+    pricing=re.sub(r'<script type="application/ld\+json">(.*?)</script>',refresh_schema,pricing,flags=re.S)
+    pricing=re.sub(r'(<div class="wy-shell wy-faq-shell">\s*<h2>.*?</h2>).*?(</div>\s*</section>)',lambda m:m[1]+faqs_html(data['faqs'])+m[2],pricing,flags=re.S)
+    pricing=pricing.replace('Meet Westy','See it work').replace('</head>','<link rel="stylesheet" href="/automation-theme.css?v=20260918">\n</head>')
+    pricing=pricing.replace('class="product-pricing westy-site"','class="product-pricing westy-site automation-supporting"')
+    pricing=pricing.replace(f'<img src="/{FALLBACK}" alt="8 West IT, LLC" width="1726" height="594">',mark())
+    outputs['pricing.html']=pricing
+    return outputs
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check',action='store_true');args=parser.parse_args()
+    outputs=build()
+    changed=[p for p,s in outputs.items() if not (ROOT/p).exists() or (ROOT/p).read_text(encoding='utf-8')!=s]
+    if args.check:
+        if changed:raise SystemExit('Generated automation files are stale: '+', '.join(changed))
+        print('Automation pages and demo data are current.');return
+    for name,source in outputs.items():(ROOT/name).write_text(source,encoding='utf-8',newline='\n')
+    print('Built IT homepage, IT 365 platform, pricing FAQ, and local demo data.')
+if __name__=='__main__':main()

@@ -63,38 +63,35 @@ class ProductBrandingTests(unittest.TestCase):
         head = element(self.home, "head")
         self.assertIn("Managed IT Support", element(self.home, "title"))
         self.assertIn("small and midsize businesses", head)
+        self.assertIn('class="business-home westy-site automation-site"', self.home)
         self.assertIn('<link rel="canonical" href="https://8westit.com/">', head)
         self.assertIn('<link rel="manifest" href="/site.webmanifest?v=20260907-branding">', head)
         self.assertNotIn("site-365.webmanifest", head)
 
-        self.assertIn(
-            "Your business<br>runs better<br>with 8 West.",
-            self.home,
-        )
-        self.assertIn(">Request an IT consultation</a>", self.home)
+        self.assertIn("Your business moves.", self.home)
+        self.assertIn("Managed IT, Microsoft 365, and security", self.home)
+        self.assertIn('id="services"', self.home)
+        self.assertIn('id="how"', self.home)
+        self.assertIn('id="contact"', self.home)
         self.assertIn('data-inquiry-kind="consultation"', self.home)
         self.assertIn(f'href="{PRODUCT_ROUTE}"', self.home)
 
     def test_homepage_has_one_restrained_365_product_bridge(self) -> None:
         self.assertEqual(self.home.count('id="platform"'), 1)
-        self.assertIn('class="wy-bridge"', self.home)
-        self.assertIn(
-            '<p class="product-name home-365-name" aria-label="8 West IT 365">8 West IT <span>365</span></p>',
-            self.home,
-        )
+        self.assertRegex(self.home, r'class="[^"]*\bwy-bridge\b[^"]*"')
+        self.assertIn('aria-label="8 West IT 365"', self.home)
         self.assertIn("Running an MSP? Meet the suite built inside ours.", self.home)
         self.assertIn("/assets/brand/8w365/8w365-symbol-dark.svg", self.home)
         self.assertIn(
-            f'<a class="wy-text-link" href="{PRODUCT_ROUTE}">Explore 8 West IT 365',
+            f'href="{PRODUCT_ROUTE}"',
             self.home,
         )
 
         for product_funnel_only_content in (
-            'class="founding-bar"',
-            'class="hero hero-365',
+            'id="westy"',
+            'id="apps"',
             '"@type": "SoftwareApplication"',
             "Founding Crew",
-            ">Start with 8 West IT 365</a>",
         ):
             self.assertNotIn(product_funnel_only_content, self.home)
 
@@ -105,16 +102,12 @@ class ProductBrandingTests(unittest.TestCase):
             self.assertIn('alt="8 West IT, LLC"', header, name)
 
     def test_product_page_has_a_distinct_badge_free_hero_identity(self) -> None:
-        self.assertIn('class="product-landing westy-site"', self.product)
-        self.assertIn(
-            '<p class="product-name" aria-label="8 West IT 365">8 West IT <span>365</span></p>',
-            self.product,
-        )
-        self.assertIn(
-            '<p class="wy-tagline">Work where life takes you.</p>',
-            self.product,
-        )
-        self.assertIn("Meet Westy.<br>Your MSP’s new<br>right-hand man.", self.product)
+        self.assertIn('class="product-landing westy-site automation-site"', self.product)
+        self.assertIn('aria-label="8 West IT 365"', self.product)
+        self.assertIn("Run your MSP.", self.product)
+        self.assertIn("See what happens next.", self.product)
+        self.assertIn('id="westy"', self.product)
+        self.assertIn('id="apps"', self.product)
         self.assertIn("Westy drafts. You decide.", self.product)
         self.assertNotIn(REJECTED_HEADER_LOCKUP, self.product)
 
@@ -136,6 +129,8 @@ class ProductBrandingTests(unittest.TestCase):
             "8 West IT is the managed service provider behind 8 West IT 365",
             self.product,
         )
+        self.assertIn("approval-based automation", self.product)
+        self.assertIn("internal pilot", self.product)
 
         self.assertNotIn(
             "8 West IT is the managed service provider behind 8 West IT 365",
@@ -191,6 +186,22 @@ class ProductBrandingTests(unittest.TestCase):
             self.assertRegex(header, rf'href="{PRODUCT_ROUTE}#(?:how|westy)"', name)
             self.assertIn(f'href="{PRODUCT_ROUTE}#apps"', header, name)
             self.assertIn(f'href="{PRODUCT_ROUTE}"', html, name)
+
+    def test_homepage_service_links_have_stable_supporting_destinations(self) -> None:
+        services = read_page("services.html")
+        self.assertIn('id="microsoft-365"', services)
+        self.assertIn('id="security"', services)
+        self.assertIn('href="/services.html#microsoft-365"', self.home)
+        self.assertIn('href="/services.html#security"', self.home)
+
+    def test_conversion_and_workflow_boundaries_remain_explicit(self) -> None:
+        self.assertIn('data-inquiry-kind="consultation"', self.home)
+        self.assertIn('action="/api/inquiries.php"', self.home)
+        self.assertIn('data-inquiry-kind="walkthrough"', self.product)
+        self.assertIn('action="/api/inquiries.php"', self.product)
+        self.assertIn("Interactive illustrations with sample data", self.product)
+        self.assertIn("No real monitoring or repair runs", self.product)
+        self.assertIn("does not post or send an invoice", self.product)
 
     def test_product_route_is_in_all_static_surface_plumbing(self) -> None:
         sitemap = read_page("sitemap.xml")

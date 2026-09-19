@@ -13,16 +13,28 @@ setHeaderState();
 window.addEventListener('scroll', setHeaderState, { passive: true });
 
 if (navToggle && nav) {
-  navToggle.addEventListener('click', () => {
-    const isOpen = nav.classList.toggle('is-open');
+  const setNavOpen = (isOpen) => {
+    nav.classList.toggle('is-open', isOpen);
     navToggle.setAttribute('aria-expanded', String(isOpen));
+    navToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+  };
+  navToggle.addEventListener('click', () => {
+    setNavOpen(!nav.classList.contains('is-open'));
   });
   nav.addEventListener('click', (event) => {
-    if (event.target.tagName === 'A') {
-      nav.classList.remove('is-open');
-      navToggle.setAttribute('aria-expanded', 'false');
+    if (event.target.closest('a')) setNavOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+      setNavOpen(false);
+      navToggle.focus();
     }
   });
+  document.addEventListener('click', (event) => {
+    if (!nav.contains(event.target) && !navToggle.contains(event.target)) setNavOpen(false);
+  });
+  window.matchMedia('(min-width: 901px)').addEventListener('change', () => setNavOpen(false));
+  header?.classList.add('nav-ready');
 }
 
 const revealEls = document.querySelectorAll('.reveal');

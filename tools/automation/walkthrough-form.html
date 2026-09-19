@@ -1,0 +1,22 @@
+<form class="wy-form" action="/api/inquiries.php" method="post" data-inquiry-form data-inquiry-kind="walkthrough">
+ <input type="hidden" name="kind" value="walkthrough">
+ <div class="wy-field">
+<label for="walkthrough-name">Name</label><input id="walkthrough-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="100" required>
+</div>
+ <div class="wy-field">
+<label for="walkthrough-email">Work email</label><input id="walkthrough-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+</div>
+ <div class="wy-field">
+<label for="walkthrough-message">What would you like to see?</label>
+<textarea id="walkthrough-message" name="message" minlength="10" maxlength="3000" rows="4" aria-describedby="walkthrough-privacy" required></textarea>
+</div>
+ <div class="wy-honeypot" aria-hidden="true">
+<label for="walkthrough-website">Leave this field empty</label><input id="walkthrough-website" name="website" type="text" tabindex="-1" autocomplete="off">
+</div>
+ <button class="wy-button" type="submit" disabled>Request a walkthrough</button>
+ <p class="wy-form-status" role="status" aria-live="polite" tabindex="-1" data-form-status></p>
+ <p class="wy-fine-print" id="walkthrough-privacy">Please leave passwords and sensitive client details out of your message. <a href="/privacy.html">How we use your information</a></p>
+ <p class="wy-fine-print">Prefer email? <a href="mailto:sales@8westit.com">sales@8westit.com</a></p>
+ <noscript>
+<p>Please enable JavaScript to use this form, or email <a href="mailto:sales@8westit.com">sales@8westit.com</a>.</p></noscript>
+</form>

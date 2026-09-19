@@ -1,0 +1,22 @@
+<form class="wy-form" action="/api/inquiries.php" method="post" data-inquiry-form data-inquiry-kind="consultation">
+ <input type="hidden" name="kind" value="consultation">
+ <div class="wy-field">
+<label for="consultation-name">Name</label><input id="consultation-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="100" required>
+</div>
+ <div class="wy-field">
+<label for="consultation-email">Work email</label><input id="consultation-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+</div>
+ <div class="wy-field">
+<label for="consultation-message">What do you need help with?</label>
+<textarea id="consultation-message" name="message" minlength="10" maxlength="3000" rows="4" aria-describedby="consultation-privacy" required></textarea>
+</div>
+ <div class="wy-honeypot" aria-hidden="true">
+<label for="consultation-website">Leave this field empty</label><input id="consultation-website" name="website" type="text" tabindex="-1" autocomplete="off">
+</div>
+ <button class="wy-button" type="submit" disabled>Request a consultation</button>
+ <p class="wy-form-status" role="status" aria-live="polite" tabindex="-1" data-form-status></p>
+ <p class="wy-fine-print" id="consultation-privacy">Please leave passwords and sensitive client details out of your message. <a href="/privacy.html">How we use your information</a></p>
+ <p class="wy-fine-print">Prefer email? <a href="mailto:info@8westit.com">info@8westit.com</a></p>
+ <noscript>
+<p>Please enable JavaScript to use this form, or email <a href="mailto:info@8westit.com">info@8westit.com</a>.</p></noscript>
+</form>
