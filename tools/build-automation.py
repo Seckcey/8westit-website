@@ -35,6 +35,7 @@ def central_template(name, road=''):
     values={'ARROW':arrow(), 'DARK':url('assets/brand/central/central-on-dark.png'),
       'LIGHT':url('assets/brand/central/central-on-light.png'), 'SQUARE':url('assets/brand/central/central-logo-square-20260923.png'),
       'ICON':url('assets/brand/central/apple-touch-icon.png'), 'ROAD':'/'+road,
+      'BITDEFENDER':url('assets/brand/central/bitdefender-transparent-20260924.png'),
       'AUTOCSS':url('automation.css'), 'CENTRALCSS':url('central.css'), 'SCRIPT':url('script.js')}
     source=(SOURCE/name).read_text(encoding='utf-8')
     for key,value in values.items(): source=source.replace('@@'+key+'@@',value)
