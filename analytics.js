@@ -90,6 +90,9 @@
   }
 
   function sourceArea(link) {
+    if (link.closest(".central-feature")) return "homepage_central";
+    if (link.closest(".central-hero")) return "central_hero";
+    if (link.closest(".central-closing")) return "central_closing";
     if (link.closest(".founding-bar")) return "founding_bar";
     if (link.closest(".site-header")) return "primary_navigation";
     if (link.closest(".trail-home-section")) return "homepage_trail";
@@ -111,6 +114,7 @@
 
   function pageContext(canonicalPath) {
     const path = (canonicalPath || "/").toLowerCase();
+    if (path === "/central/" || path === "/central/index.html") return { category: "central_preview" };
 
     if (path === "/" || path === "/index.html") return PAGE_CONTEXTS.home;
     if (
@@ -276,6 +280,18 @@
   function trackApprovedLink(link) {
     const href = link.getAttribute("href") || "";
     const area = sourceArea(link);
+    if (href === "/central/") {
+      trackEvent("central_explored", { source_area: area, product: "central" });
+      return;
+    }
+    if (document.body.classList.contains("central-site") && href === "#coverage") {
+      trackEvent("central_coverage_viewed", { source_area: area, product: "central" });
+      return;
+    }
+    if (href === "https://central.8westit.com/") {
+      trackEvent("central_signin_clicked", { source_area: area, product: "central" });
+      return;
+    }
 
     if (href === "#contact" || href === "/#contact") {
       trackEvent("consultation_button_clicked", { source_area: area });

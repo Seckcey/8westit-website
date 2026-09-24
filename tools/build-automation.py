@@ -31,8 +31,16 @@ def arrow():return '<svg class="au-icon" viewBox="0 0 24 24" fill="none" stroke=
 def mark():return f'<picture><source srcset="/{BRAND}" type="image/webp"><img src="/{FALLBACK}" alt="8 West IT, LLC" width="1726" height="594"></picture>'
 def image(path,alt='',cls='',width=1254,height=1254,eager=False):return f'<img class="{cls}" src="/{path}" alt="{esc(alt)}" width="{width}" height="{height}" loading="{"eager" if eager else "lazy"}" decoding="async">'
 def link(label,href,style='au-button',attrs=''):return f'<a class="{style}" href="{href}" {attrs}>{label}{arrow()}</a>'
+def central_template(name, road=''):
+    values={'ARROW':arrow(), 'DARK':url('assets/brand/central/central-on-dark.png'),
+      'LIGHT':url('assets/brand/central/central-on-light.png'), 'SQUARE':url('assets/brand/central/central-logo-square-20260923.png'),
+      'ICON':url('assets/brand/central/apple-touch-icon.png'), 'ROAD':'/'+road,
+      'AUTOCSS':url('automation.css'), 'CENTRALCSS':url('central.css'), 'SCRIPT':url('script.js')}
+    source=(SOURCE/name).read_text(encoding='utf-8')
+    for key,value in values.items(): source=source.replace('@@'+key+'@@',value)
+    return source
 def header(product=False):
-    links=([(PRODUCT+'#westy','See it work'),(PRODUCT+'#apps','The suite'),('/pricing.html','Pricing'),('https://id.8westit.com/','Sign in')] if product else [('/#services','Services'),('/#how','How it works'),(PRODUCT,'For MSPs')])
+    links=([(PRODUCT+'#westy','See it work'),(PRODUCT+'#apps','The suite'),('/pricing.html','Pricing'),('https://id.8westit.com/','Sign in')] if product else [('/#services','Services'),('/#how','How it works'),('/central/','Central'),(PRODUCT,'For MSPs')])
     return f'''<a class="skip-link" href="#main">Skip to content</a><header class="site-header au-header" data-header><div class="au-shell au-nav">
 <a class="brand" href="/" aria-label="8 West IT home">{mark()}</a>{'<a class="au-product-name" href="/8-west-it-365/">8 West IT 365</a>' if product else ''}
 <button class="nav-toggle" type="button" data-nav-toggle aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
@@ -54,7 +62,7 @@ def shell(body,product,data):
 <link rel="canonical" href="{BASE}{route}"><link rel="icon" href="{icon}" type="image/png"><link rel="apple-touch-icon" href="{icon}"><link rel="manifest" href="{manifest}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:site_name" content="{'8 West IT 365' if product else '8 West IT, LLC'}"><meta property="og:url" content="{BASE}{route}"><meta property="og:image" content="{BASE}{url(og)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}{url(og)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="{url('automation.css')}">
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="{url('automation.css')}">{f'<link rel="stylesheet" href="{url("central.css")}">' if not product else ''}
 <script type="application/ld+json">{js(schema)}</script>{f'<script type="application/ld+json">{js(faq_schema(data["faqs"]))}</script>' if product else ''}
 </head><body class="{'product-landing' if product else 'business-home'} westy-site automation-site">{header(product)}<main id="main" tabindex="-1">{body}</main>{footer()}
 <script src="{url('script.js')}" defer></script><script src="{url('westy.js')}" defer></script><script src="/analytics.js" defer></script>{f'<script src="{url("automation-data.js")}" defer></script>' if product else ''}<script src="{url('automation.js')}" defer></script></body></html>\n'''
@@ -104,6 +112,10 @@ def build():
     road=next((ROOT/'assets/automation').glob('coastal-road-*.webp')).relative_to(ROOT).as_posix()
     outputs['index.html']=shell(home(data,road),False,data)
     outputs['8-west-it-365/index.html']=shell(product(data,road),True,data)
+    outputs['central/index.html']=central_template('central-page.html',road)
+    outputs['index.html']=outputs['index.html'].replace('<section class="au-section" id="services">',central_template('central-feature.html')+'<section class="au-section" id="services">')
+    for page in ('index.html','8-west-it-365/index.html'):
+        outputs[page]=outputs[page].replace('<a href="/services.html">Services</a>','<a href="/central/">Central</a><a href="/services.html">Services</a>')
     pricing=(SOURCE/'pricing-page.html').read_text(encoding='utf-8')
     def refresh_schema(match):
         schema=json.loads(match[1])
@@ -124,6 +136,8 @@ def main():
     if args.check:
         if changed:raise SystemExit('Generated automation files are stale: '+', '.join(changed))
         print('Automation pages and demo data are current.');return
-    for name,source in outputs.items():(ROOT/name).write_text(source,encoding='utf-8',newline='\n')
+    for name,source in outputs.items():
+        (ROOT/name).parent.mkdir(parents=True,exist_ok=True)
+        (ROOT/name).write_text(source,encoding='utf-8',newline='\n')
     print('Built IT homepage, IT 365 platform, pricing FAQ, and local demo data.')
 if __name__=='__main__':main()

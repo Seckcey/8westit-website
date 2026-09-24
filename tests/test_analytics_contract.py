@@ -196,6 +196,9 @@ class AnalyticsContractTests(unittest.TestCase):
 
     def test_contains_only_approved_custom_event_names(self) -> None:
         approved = {
+            "central_explored",
+            "central_coverage_viewed",
+            "central_signin_clicked",
             "consultation_button_clicked",
             "contact_email_clicked",
             "milepost_login_clicked",
