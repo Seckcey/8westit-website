@@ -1,0 +1,88 @@
+/* Central marketing: the existing website system, with approved product artwork. */
+.central-feature { padding: 60px 0; background: #fff; border-bottom: 1px solid var(--au-line); }
+.central-feature-layout { display: grid; grid-template-columns: 1.12fr 1fr; gap: 64px; align-items: center; }
+.central-feature h2 { font-size: clamp(1.8rem, 2.6vw, 2.65rem); }
+.central-feature p { max-width: 580px; }
+.central-brand-panel { background: var(--au-navy); padding: 36px 22px; border-radius: 12px; }
+.central-brand-panel img { display: block; width: 100%; height: auto; }
+.central-header-brand { display: block; width: 210px; flex: 0 0 auto; }
+.central-header-brand img, .central-footer-brand img { display: block; width: 100%; height: auto; }
+.central-site .au-header .site-nav .au-outline-light { color: var(--au-gold); border-color: var(--au-gold); }
+.central-hero { padding: 76px 0 64px; }
+.central-hero-layout { display: grid; grid-template-columns: 1.12fr 1fr; gap: 46px; align-items: center; position: relative; }
+.central-hero-logo { width: 100%; height: auto; }
+.central-hero h1 { font-size: clamp(2.8rem, 5.2vw, 4.5rem); }
+.central-hero .central-tagline { color: #fff; font-size: clamp(1.3rem, 2.2vw, 1.85rem); font-weight: 600; line-height: 1.35; }
+.central-hero .au-lead { font-size: 1.1rem; }
+.central-site .central-status, .central-feature .central-status { font-size: .9rem; line-height: 1.6; }
+.central-hero .central-status { color: #c6d4e2; margin: 18px 0 0; }
+.central-hero .au-actions { gap: 18px; }
+.central-hero .au-text-link { font-size: .95rem; }
+.central-benefits { padding-bottom: 52px; text-align: center; }
+.central-benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 38px; }
+.central-benefit-grid > div { padding: 0 26px; }
+.central-benefit-grid > div + div { border-left: 1px solid var(--au-line); }
+.central-benefit-grid h3 { color: #087b7e; }
+.central-workflow { padding-top: 48px; text-align: center; }
+.central-steps { display: grid; grid-template-columns: repeat(4,1fr); list-style: none; padding: 0; gap: 24px; margin: 42px 0 34px; }
+.central-steps li { position: relative; }
+.central-steps span { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 22px; border: 2px solid #0b9b9c; border-radius: 50%; color: #087b7e; font-size: 1.3rem; font-weight: 600; background: #fff; position: relative; z-index: 1; }
+.central-steps li:not(:last-child)::after { content: ''; position: absolute; height: 1px; background: #8bc9ca; top: 22px; left: calc(50% + 36px); width: calc(100% - 48px); }
+.central-steps h3 { font-size: 1.06rem; line-height: 1.4; }
+.central-boundary { font-size: .9rem; }
+.central-control, .central-closing { background: var(--au-navy); color: #fff; padding: 64px 0; }
+.central-control-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 70px; }
+.central-control p, .central-closing p { color: #c6d4e2; }
+.central-control ul { padding: 0; margin: 0; list-style: none; }
+.central-control li { padding-left: 30px; position: relative; margin-bottom: 24px; }
+.central-control li:last-child { margin-bottom: 0; }
+.central-control li::before { content: ''; width: 16px; height: 3px; background: #26bec0; position: absolute; left: 0; top: 12px; }
+.central-control h3 { font-size: 1.12rem; line-height: 1.5; margin-bottom: 5px; }
+.central-control li p { margin-bottom: 0; }
+.central-availability { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin: 32px 0; }
+.central-availability > div + div { padding-left: 64px; border-left: 1px solid #0b9b9c; }
+.central-availability ul { list-style: none; padding: 0; margin: 0; }
+.central-availability li { margin: 8px 0; }
+.central-coverage-note { border-top: 1px solid var(--au-line); padding-top: 26px; max-width: 900px; }
+.central-coverage { padding-bottom: 20px; }
+.central-faq { padding-top: 28px; }
+.central-faq details { border-bottom: 1px solid var(--au-line); }
+.central-faq summary { padding: 20px 36px 20px 0; font-weight: 600; position: relative; list-style: none; }
+.central-faq summary::-webkit-details-marker { display: none; }
+.central-faq summary::after { content: ''; position: absolute; right: 8px; top: 25px; width: 8px; height: 8px; border-right: 2px solid; border-bottom: 2px solid; transform: rotate(45deg); }
+.central-faq details[open] summary::after { transform: rotate(225deg); top: 29px; }
+.central-faq details p { max-width: 850px; padding-right: 24px; }
+.central-faq a { color: #087b7e; }
+.central-closing { text-align: center; }
+.central-closing h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.central-closing .central-signin { font-size: .9rem; margin: 22px 0 0; }
+.central-signin a { color: var(--au-gold); }
+.central-site .central-footer { background: #fff; color: var(--au-ink); }
+.central-site .central-footer a, .central-site .central-footer small { color: var(--au-ink); }
+.central-footer-brand { display: block; width: 210px; }
+@media (max-width: 1000px) {
+  .central-site .au-nav { gap: 20px; }
+  .central-header-brand { width: 175px; }
+  .central-hero-layout, .central-feature-layout { gap: 28px; }
+  .central-hero .au-actions { flex-direction: column; align-items: flex-start; }
+  .central-hero h1 { font-size: 3rem; }
+}
+@media (max-width: 760px) {
+  .central-feature { padding: 44px 0; }
+  .central-feature-layout, .central-hero-layout, .central-control-layout, .central-availability { grid-template-columns: 1fr; gap: 30px; }
+  .central-hero { padding: 42px 0; }
+  .central-hero h1 { font-size: clamp(2.7rem, 10vw, 3.4rem); }
+  .central-hero-logo { width: min(100%, 420px); justify-self: center; margin-top: 12px; }
+  .central-brand-panel { max-width: 480px; padding: 24px; }
+  .central-benefit-grid { grid-template-columns: 1fr; gap: 24px; text-align: left; }
+  .central-benefit-grid > div { padding: 0; }
+  .central-benefit-grid > div + div { border-left: 0; }
+  .central-benefit-grid p { margin-bottom: 0; }
+  .central-benefits, .central-workflow { text-align: left; padding: 44px 0; }
+  .central-steps { grid-template-columns: 1fr 1fr; gap: 28px 20px; text-align: left; }
+  .central-steps span { margin: 0 0 16px; }
+  .central-steps li::after { display: none; }
+  .central-control, .central-closing { padding: 48px 0; }
+  .central-availability > div + div { padding: 26px 0 0; border-left: 0; border-top: 1px solid #0b9b9c; }
+  .central-header-brand { width: 175px; }
+}

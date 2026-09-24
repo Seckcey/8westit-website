@@ -51,6 +51,11 @@ class ProductBrandingTests(unittest.TestCase):
             pages_with_headers += 1
             name = path.relative_to(ROOT).as_posix()
             header = element(html, "header")
+            if name == 'central/index.html':
+                self.assertIn('assets/brand/central/central-on-dark.png', header)
+                self.assertIn('alt="Central by 8 West IT"', header)
+                self.assertIn('href="/">8 West IT</a>', element(html, 'footer'))
+                continue
             self.assertIn(CORPORATE_LOGO, header, name)
             self.assertIn('alt="8 West IT, LLC"', header, name)
             self.assertIn('aria-label="8 West IT home"', header, name)
