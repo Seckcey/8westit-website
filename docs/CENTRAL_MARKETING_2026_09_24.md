@@ -19,3 +19,17 @@ The 39 website contract/inquiry tests and 21-page metadata/internal-link check p
 Visual ledger: approved hero hierarchy, navy/gold/white palette, three benefit columns, planned-workflow sequence, availability comparison, FAQ and homepage brand panel are retained. The accepted plan explicitly reuses the existing coastal artwork/site typography scale and original logo exports in place of the concept generator's approximations. Phone layout stacks text/CTA before branding. Header sign-in contrast was corrected during browser review. Copy follows the approved plan's narrower consent language, not the mockup's absolute safety wording.
 
 Deployment must copy the active website release before overlaying only changed manifest-listed public files; this preserves server-only files and the existing inquiry worker. Record active/rollback paths, exact file hashes and production browser acceptance after activation.
+
+## Production acceptance
+
+Published from [PR 26](https://github.com/Seckcey/8westit-website/pull/26), source `e32a36abbe186cb8ecd83c525c13af402f86ef56`. PR checks and exact-main workflow [35955790372](https://github.com/Seckcey/8westit-website/actions/runs/35955790372) passed.
+
+- Verified AWS account `406260045660`, instance `i-0aca036629e5f6ea5`, region `us-west-1`, host `ip-172-31-31-195` via `milepost-ec2`.
+- Active release `/srv/8west/www/8westit.com/releases/central-20260924-e32a36a`; rollback `/srv/8west/www/8westit.com/releases/automation-20260919T014600Z-6a4fc20`.
+- Only 11 public files were overlaid onto a copy of the active release. Existing server-only `metrics_history.php` remained byte-identical. No service restart or inquiry-worker change was required.
+- Release archive SHA-256 `1f0f3ac459c8b6d654583c6097e450fc5f1bc1f661986ab51f60e8e0fff58554`. The release directory retains `central-source-revision` and `central-files.sha256`.
+- `/central` returns 301 to `/central/`; the public Central HTML, CSS, JavaScript, sitemap and supplied branding match the merged artifact bytes. Homepage and 365 HTML retain Cloudflare's existing email-obfuscation transformation; their origin hashes match, and their production content/behavior were checked independently.
+- All nine production route/viewport checks passed: homepage, Central and 365 at 390, 768 and 1440 pixels. Images loaded, no sideways overflow or application page errors occurred, mobile navigation and FAQ worked, and existing homepage service tabs/365 scenario progression remained functional. No real form submission, purchase or provider action was performed.
+- A signed-in browser also opened the public Central page and confirmed its current preview copy. Browser-profile extension messages were distinct from the clean automated Chromium run, which had no application page errors.
+
+This completes the marketing release. It does not change Central's private-preview product status or open paid enrollment.
