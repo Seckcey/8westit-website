@@ -63,3 +63,38 @@ verify source hashes, plain public URLs, origin responses, navigation, and
 Apache configuration before accepting the symlink switch. Add the resulting
 release identity and verification receipt to `README_DEPLOYMENT.md` after
 production acceptance.
+
+## Production release
+
+PR [#31](https://github.com/Seckcey/8westit-website/pull/31) merged as
+`c417d6ece7c5cfcb2b651b76e262b793bab70e5f`. The exact-main Analytics
+Contract run `36348355421` passed before release. On 2026-09-27, the named
+executor published `app-discovery-20260927T203759Z-c417d6e` on `milepost-ec2`;
+`/srv/8west/www/8westit.com/current` resolves to that immutable release.
+The preceding `plenipo-20260927T165146Z-9d9a39d` release remains available
+for rollback.
+
+The release copied the prior public tree, then overlaid 18 reviewed public
+files. All 18 source, staged, live, and direct Apache origin SHA-256 checks
+passed. The private inquiry and delivery files, server-only
+`metrics_history.php`, `.htaccess`, and the existing corporate home, Central,
+and Plenipo page bytes were unchanged. Apache configuration reported
+`Syntax OK`. The release receipt is stored at `current/release-record.json`.
+
+The seven public routes returned HTTP 200 with self canonicals and no
+`noindex`. Their logo assets, `robots.txt`, and the sitemap resolved; the
+directory navigation passed in live Chromium at 1440px and 390px without
+horizontal overflow or console errors. Sixteen of the 18 changed public files
+matched source bytes exactly. Cloudflare rewrites the existing email link and
+decoder-script lines in the 365 and pricing HTML responses; those two files
+matched source at the direct Apache origin and their new public content was
+verified. This proves crawl eligibility, not Google indexing.
+
+Two Windows-to-Linux line-ending faults interrupted staging and activation.
+The first created `app-discovery-20260927T203622Z-c417d6e` but stopped before
+activation because its checksum manifest used CRLF; that directory is marked
+`UNACTIVATED_CHECKSUM_CRLF`. The second caused the guarded activation to roll
+back automatically to the prior release after QA. An LF-only, `bash -n`-checked
+activation script reused the verified immutable candidate, repeated checks,
+and accepted the active release. The old target remained healthy throughout
+both recovery checks.
