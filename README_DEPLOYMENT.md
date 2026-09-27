@@ -69,9 +69,18 @@ Local-only files and folders that must not be uploaded
 3. Create a new release as a copy of the active one, overlay the public files from the repo,
    and flip the symlink:
 
-   **Westy releases also require `westy.css`, `westy.js`, `api/inquiries.php` and
-   the private inquiry files.** Follow `ops/README.md` before activating a release
-   with forms. The older static-only command below is incomplete for those releases.
+   **The current `DEPLOYMENT_MANIFEST.md` is the authoritative public upload list.**
+   Reconcile the example below with that manifest for every release; it is not an
+   alternative release inventory. Plenipo requires `plenipo/index.html`,
+   `plenipo.css`, its two images under `assets/brand/plenipo/`, and the updated
+   homepage and sitemap. Build the pages with `python tools/build-automation.py`
+   and pass its `--check` mode before packaging. A Plenipo-only release can seed
+   from the current release and overlay those six verified public files, leaving
+   the existing private inquiry setup and server-only files intact.
+
+   **Changes to forms or delivery also require the private inquiry procedure in
+   `ops/README.md`.** Public files alone do not configure inquiry delivery; never
+   copy the private implementation or queue into the public document root.
 
    ```bash
    TS=$(date -u +%Y%m%dT%H%M%SZ); REL="deploy-$TS"
@@ -79,6 +88,8 @@ Local-only files and folders that must not be uploaded
    ssh milepost-ec2 "sudo -n cp -a /srv/8west/www/8westit.com/releases/$PREV /srv/8west/www/8westit.com/releases/$REL"
    tar czf - .htaccess 404.html index.html pricing.html privacy.html service-area.html \
      services.html signin.html styles.css script.js analytics.js robots.txt sitemap.xml site.webmanifest \
+     central/index.html central.css plenipo/index.html plenipo.css \
+     westy.css westy.js automation.css automation-theme.css automation.js automation-data.js api/inquiries.php \
      site-365.webmanifest \
      8-west-it-365/index.html trail/index.html assets blog/index.html blog/blog.js blog/posts.json blog/rss.xml blog/posts \
      | ssh milepost-ec2 "sudo -n tar xzf - -C /srv/8west/www/8westit.com/releases/$REL/public"
