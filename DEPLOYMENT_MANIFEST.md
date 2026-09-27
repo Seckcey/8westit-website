@@ -15,6 +15,8 @@ Deploy these files into the release's `public/` docroot:
 index.html
 central/index.html
 central.css
+plenipo/index.html
+plenipo.css
 pricing.html
 privacy.html
 service-area.html

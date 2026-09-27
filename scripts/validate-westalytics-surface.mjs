@@ -13,6 +13,7 @@ const repositoryRoot = resolve(import.meta.dirname, '..');
 const fixedPages = [
   'index.html',
   'central/index.html',
+  'plenipo/index.html',
   '8-west-it-365/index.html',
   'trail/index.html',
   'services.html',
