@@ -47,6 +47,15 @@ def header(product=False):
 <button class="nav-toggle" type="button" data-nav-toggle aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
 <nav class="site-nav" id="primary-nav" data-nav aria-label="Primary navigation">{''.join(f'<a href="{href}">{label}</a>' for href,label in links)}{link('Book a walkthrough' if product else 'Talk to our team','#contact')}</nav></div></header>'''
 def footer():return f'''<footer class="au-footer"><div class="au-shell"><a class="brand" href="/" aria-label="8 West IT home">{mark()}</a><nav aria-label="Footer navigation"><a href="/services.html">Services</a><a href="/service-area.html">Service area</a><a href="/8-west-it-365/">8 West IT 365</a><a href="/pricing.html">Pricing</a><a href="/blog/">Blog</a><a href="/privacy.html">Privacy</a><a href="https://id.8westit.com/">Sign in</a></nav><small>© <span data-year>2026</span> 8 West IT, LLC</small></div></footer>'''
+def plenipo_template(name):
+    values={'ARROW':arrow(), 'SQUARE':url('assets/brand/plenipo/plenipo-square-on-light.png'),
+      'DARK':url('assets/brand/plenipo/plenipo-horizontal-on-dark.png'),
+      'AUTOCSS':url('automation.css'), 'PLENIPOCSS':url('plenipo.css'), 'SCRIPT':url('script.js'),
+      'HEADER':header().replace('href="#contact"','href="/#contact"'),
+      'FOOTER':footer().replace('<a href="/services.html">Services</a>','<a href="/plenipo/">Plenipo</a><a href="/services.html">Services</a>')}
+    source=(SOURCE/name).read_text(encoding='utf-8')
+    for key,value in values.items():source=source.replace('@@'+key+'@@',value)
+    return source
 def faq_schema(faqs):return {'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':f['question'],'acceptedAnswer':{'@type':'Answer','text':f['answer']}} for f in faqs]}
 def faqs_html(faqs):return ''.join(f'<details><summary>{esc(f["question"])}<span aria-hidden="true"></span></summary><p>{esc(f["answer"])}</p></details>' for f in faqs)
 def software():return {'@context':'https://schema.org','@type':'SoftwareApplication','name':'8 West IT 365','slogan':'Work where life takes you.','applicationCategory':'BusinessApplication','operatingSystem':'Web','url':BASE+PRODUCT,'description':'Connected monitoring, support, billing, knowledge and identity for MSPs, with approval-based automation in a controlled internal pilot.','publisher':{'@type':'Organization','name':'8 West IT, LLC','url':BASE+'/'},'offers':{'@type':'AggregateOffer','priceCurrency':'USD','lowPrice':'39','highPrice':'119','offerCount':'4','unitText':'per technician per month'}}
@@ -114,6 +123,10 @@ def build():
     outputs['index.html']=shell(home(data,road),False,data)
     outputs['8-west-it-365/index.html']=shell(product(data,road),True,data)
     outputs['central/index.html']=central_template('central-page.html',road)
+    outputs['plenipo/index.html']=plenipo_template('plenipo-page.html')
+    outputs['index.html']=outputs['index.html'].replace('</head>',f'<link rel="stylesheet" href="{url("plenipo.css")}"></head>')
+    outputs['index.html']=outputs['index.html'].replace('<section class="au-contact au-section" id="contact">',plenipo_template('plenipo-feature.html')+'<section class="au-contact au-section" id="contact">')
+    outputs['index.html']=outputs['index.html'].replace('<a href="/services.html">Services</a>','<a href="/plenipo/">Plenipo</a><a href="/services.html">Services</a>')
     outputs['index.html']=outputs['index.html'].replace('<section class="au-section" id="services">',central_template('central-feature.html')+'<section class="au-section" id="services">')
     for page in ('index.html','8-west-it-365/index.html'):
         outputs[page]=outputs[page].replace('<a href="/services.html">Services</a>','<a href="/central/">Central</a><a href="/services.html">Services</a>')

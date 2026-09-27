@@ -10,6 +10,7 @@ one repository:
 | `/8-west-it-365/` | MSP owners and IT support businesses | Sell **8 West IT 365**, the suite built and used inside the 8 West IT MSP |
 | `/pricing.html` | MSP owners and IT support businesses | Published 8 West IT 365 product pricing |
 | `/trail/` | MSP owners and technicians | Playable product tour that connects the 8 West Trail to the real workflow |
+| `/plenipo/` | People organizing AI work on Windows | Plenipo overview with a link to the current product site |
 | `/blog/` | Both | Ten posts, eight aimed at MSPs |
 
 Live at **https://8westit.com**.
@@ -41,6 +42,11 @@ tests/              Analytics privacy contract, runs in CI
 ```
 
 ## Working on it
+
+The homepage, IT 365, Central and Plenipo pages are generated from
+`tools/build-automation.py` and `tools/automation/`. Edit their source templates,
+then run `python tools/build-automation.py` and its `--check` mode. See
+[Plenipo feature notes](docs/PLENIPO_FEATURE_2026-09-27.md) for assets and release scope.
 
 There is nothing to install. Edit the files, then:
 
