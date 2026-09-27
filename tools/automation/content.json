@@ -107,7 +107,7 @@
     },
     {
       "question": "What remains on the roadmap?",
-      "answer": "The next proof point is a genuine eligible repair with sustained recovery, followed by repeatable customer onboarding and exception handling. Cloudline remains an incomplete product shell and is not presented here as a live MSP capability. Broader repair coverage, patch rollback, backup drills, and automatic customer delivery need separate proof before they are advertised as complete."
+      "answer": "The next proof point is a genuine eligible repair with sustained recovery, followed by repeatable customer onboarding and exception handling. Cloudline has a limited production workspace for invited operators to administer connected Microsoft 365 tenants and licenses; license resale and Coastmark invoicing are not complete. Broader repair coverage, patch rollback, backup drills, and automatic customer delivery need separate proof before they are advertised as complete."
     }
   ],
   "scenarios": {

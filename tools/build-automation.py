@@ -17,6 +17,16 @@ LOGOS={
  'devices':'milepost-horizontal-55d7fef2.webp','support':'safeharbor-horizontal-8ecf2249.webp',
  'billing':'coastmark-horizontal-198faeaf.webp','knowledge':'logbook-horizontal-0c912322.webp',
  'identity':'8westid-tile-0699f3a2.webp','servers':'controlpanel-horizontal-a800e107.webp'}
+APP_SLUGS={'devices':'milepost','support':'safeharbor','billing':'coastmark',
+ 'knowledge':'logbook','identity':'8-west-id','servers':'control-panel'}
+APP_ASSETS={
+ '8-west-id':'8-west-id-8e3a56ad.png','milepost':'milepost-7c6e6f81.png',
+ 'coastmark':'coastmark-d04daf5f.png','safeharbor':'safeharbor-f61e01db.png',
+ 'logbook':'logbook-2a39a471.png','cloudline':'cloudline-50ccb3fe.png',
+ 'control-panel':'control-panel-8b10b9e0.png'}
+APP_ASSET_SIZES={'8-west-id':(512,512),'milepost':(1802,487),
+ 'coastmark':(1816,638),'safeharbor':(1851,513),'logbook':(1806,518),
+ 'cloudline':(1784,532),'control-panel':(1810,506)}
 GENERATED_BYTES={}
 
 def esc(value):return escape(str(value),quote=True)
@@ -56,6 +66,41 @@ def plenipo_template(name):
     source=(SOURCE/name).read_text(encoding='utf-8')
     for key,value in values.items():source=source.replace('@@'+key+'@@',value)
     return source
+def app_asset(slug):return '/assets/brand/apps/'+APP_ASSETS[slug]
+def app_directory(apps):
+    cards=''.join(f'<a class="ad-directory-card" href="/{slug}/"><strong>{esc(app["name"])}</strong><span>{esc(app["label"])}</span>{arrow()}</a>' for slug,app in apps.items())
+    return f'<section class="ad-directory au-section" id="app-directory"><div class="au-shell"><div class="ad-section-heading"><div><p class="ad-eyebrow">Explore the apps</p><h2>Meet the connected tools.</h2><p>Each page explains what the app does and who can access it today.</p></div></div><div class="ad-directory-grid">{cards}</div></div></section>'
+def app_page(slug,app,apps):
+    route='/'+slug+'/'
+    logo_width,logo_height=APP_ASSET_SIZES[slug]
+    title=app['name']+' | '+app['label']+' | 8 West IT'
+    description=app['description']
+    image_url=BASE+app_asset(slug)
+    schema={'@context':'https://schema.org','@type':'WebPage','name':title,'url':BASE+route,
+      'description':description,'isPartOf':{'@type':'WebSite','name':'8 West IT','url':BASE+'/'},
+      'about':{'@type':'SoftwareApplication','name':app['name'],'url':BASE+route,
+        'applicationCategory':'BusinessApplication','description':description}}
+    breadcrumb={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
+      {'@type':'ListItem','position':1,'name':'8 West IT','item':BASE+'/'},
+      {'@type':'ListItem','position':2,'name':'8 West IT 365','item':BASE+PRODUCT},
+      {'@type':'ListItem','position':3,'name':app['name'],'item':BASE+route}]}
+    capabilities=''.join(f'<article><span class="ad-card-number">0{i}</span><h3>{esc(heading)}</h3><p>{esc(copy)}</p></article>' for i,(heading,copy) in enumerate(app['capabilities'],1))
+    header_html=header(True).replace('href="#contact"','href="/8-west-it-365/#contact"')
+    footer_html=footer().replace('<a href="/pricing.html">Pricing</a>','<a href="/8-west-it-365/#app-directory">Explore apps</a><a href="/pricing.html">Pricing</a>')
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="theme-color" content="#07172b"><link rel="canonical" href="{BASE}{route}">
+<link rel="icon" href="/assets/brand/corporate/8westit-square-20260907.png" type="image/png"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:site_name" content="8 West IT"><meta property="og:url" content="{BASE}{route}"><meta property="og:image" content="{image_url}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{image_url}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="{url('automation.css')}"><link rel="stylesheet" href="{url('app-pages.css')}">
+<script type="application/ld+json">{js(schema)}</script><script type="application/ld+json">{js(breadcrumb)}</script></head>
+<body class="automation-site app-discovery">{header_html}<main id="main" tabindex="-1">
+<nav class="au-shell ad-breadcrumb" aria-label="Breadcrumb"><a href="/">8 West IT</a><span aria-hidden="true">/</span><a href="/8-west-it-365/">8 West IT 365</a><span aria-hidden="true">/</span><span aria-current="page">{esc(app['name'])}</span></nav>
+<section class="ad-hero"><div class="au-shell ad-hero-layout"><div><p class="ad-eyebrow">8 West IT 365 · {esc(app['label'])}</p><h1>{esc(app['name'])}</h1><p class="ad-tagline">{esc(app['headline'])}</p><p class="ad-lead">{esc(app['summary'])}</p><div class="au-actions"><a class="au-button" href="#capabilities">Explore {esc(app['name'])} {arrow()}</a><a class="au-button au-outline-light" href="/8-west-it-365/#contact">Book a walkthrough {arrow()}</a></div><p class="ad-hero-note">Public product information · App access requires an authorized account</p></div><div class="ad-logo-panel"><img src="{app_asset(slug)}" alt="{esc(app['name'])} logo" width="{logo_width}" height="{logo_height}" fetchpriority="high" decoding="async"></div></div></section>
+<section class="ad-intro au-section" id="capabilities"><div class="au-shell"><div class="ad-section-heading"><p class="ad-eyebrow">What it does</p><h2>Useful work, with a clear owner.</h2><p>{esc(description)}</p></div><div class="ad-capabilities">{capabilities}</div></div></section>
+<section class="ad-status au-section"><div class="au-shell ad-status-layout"><div><p class="ad-eyebrow">Current boundary</p><h2>Where {esc(app['name'])} stands.</h2><p>{esc(app['boundary'])}</p></div><div class="ad-availability"><h3>Access and rollout</h3><p>{esc(app['availability'])}</p><a href="{esc(app['access_url'])}" target="_blank" rel="noopener noreferrer">{esc(app['access_label'])} <span class="ad-external" aria-hidden="true">↗</span><span class="au-sr-only"> (opens in a new tab)</span></a><small>For people who already have access. This link opens the application, not a public signup.</small></div></div></section>
+{app_directory(apps)}
+<section class="ad-closing"><div class="au-shell"><p class="ad-eyebrow">For MSPs and IT support teams</p><h2>See how the apps fit your work.</h2><p>Talk with 8 West IT about your team, current access, and which workflows are ready for you.</p><a class="au-button" href="/8-west-it-365/#contact">Book a walkthrough {arrow()}</a></div></section>
+</main>{footer_html}<script src="{url('script.js')}" defer></script><script src="/analytics.js" defer></script></body></html>\n'''
 def faq_schema(faqs):return {'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':f['question'],'acceptedAnswer':{'@type':'Answer','text':f['answer']}} for f in faqs]}
 def faqs_html(faqs):return ''.join(f'<details><summary>{esc(f["question"])}<span aria-hidden="true"></span></summary><p>{esc(f["answer"])}</p></details>' for f in faqs)
 def software():return {'@context':'https://schema.org','@type':'SoftwareApplication','name':'8 West IT 365','slogan':'Work where life takes you.','applicationCategory':'BusinessApplication','operatingSystem':'Web','url':BASE+PRODUCT,'description':'Connected monitoring, support, billing, knowledge and identity for MSPs, with approval-based automation in a controlled internal pilot.','publisher':{'@type':'Organization','name':'8 West IT, LLC','url':BASE+'/'},'offers':{'@type':'AggregateOffer','priceCurrency':'USD','lowPrice':'39','highPrice':'119','offerCount':'4','unitText':'per technician per month'}}
@@ -67,12 +112,13 @@ def shell(body,product,data):
     schema=software() if product else {'@context':'https://schema.org','@type':'ProfessionalService','name':'8 West IT, LLC','url':BASE+'/','email':'info@8westit.com','description':description,'areaServed':'Worldwide','serviceType':['Managed IT Support','Microsoft 365 Administration','Network Services','Cybersecurity Basics','Compliance Readiness']}
     manifest='/site-365.webmanifest' if product else '/site.webmanifest?v=20260907-branding'
     icon='/assets/brand/8w365/favicon-32x32.png?v=73d0cb4d' if product else '/assets/brand/corporate/8westit-square-20260907.png'
+    extra_css=url('app-pages.css') if product else url('central.css')
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="theme-color" content="#07172b"><meta name="google-site-verification" content="W77Vf4sLzboqGHIn2HCyINqq4IM2fahChsLFxmsAo6I">
 <link rel="canonical" href="{BASE}{route}"><link rel="icon" href="{icon}" type="image/png"><link rel="apple-touch-icon" href="{icon}"><link rel="manifest" href="{manifest}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:site_name" content="{'8 West IT 365' if product else '8 West IT, LLC'}"><meta property="og:url" content="{BASE}{route}"><meta property="og:image" content="{BASE}{url(og)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}{url(og)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="{url('automation.css')}">{f'<link rel="stylesheet" href="{url("central.css")}">' if not product else ''}
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="{url('automation.css')}"><link rel="stylesheet" href="{extra_css}">
 <script type="application/ld+json">{js(schema)}</script>{f'<script type="application/ld+json">{js(faq_schema(data["faqs"]))}</script>' if product else ''}
 </head><body class="{'product-landing' if product else 'business-home'} westy-site automation-site">{header(product)}<main id="main" tabindex="-1">{body}</main>{footer()}
 <script src="{url('script.js')}" defer></script><script src="{url('westy.js')}" defer></script><script src="/analytics.js" defer></script>{f'<script src="{url("automation-data.js")}" defer></script>' if product else ''}<script src="{url('automation.js')}" defer></script></body></html>\n'''
@@ -104,26 +150,28 @@ def suite(data):
     panels=''
     for app in data['apps']:
         logo='assets/automation/'+LOGOS[app['key']]
-        panels+=f'''<div class="au-suite-panel" data-suite-panel id="suite-panel-{app['key']}" role="tabpanel" aria-labelledby="suite-tab-{app['key']}"><div><h3>{esc(app['name'])}</h3><p class="au-suite-description">{esc(app['description'])}</p><p>{esc(app['capability'])}</p>{link('Explore '+esc(app['name']),app['url'],'au-text-link','target="_blank" rel="noopener noreferrer" aria-label="Explore '+esc(app['name'])+' (opens in a new tab)"')}</div><div class="au-suite-detail"><div class="au-product-mark">{image(logo,app['name']+' logo','',1800,600)}</div><strong>{esc(app['status'])}</strong><p>{esc(app['note'])}</p></div></div>'''
+        panels+=f'''<div class="au-suite-panel" data-suite-panel id="suite-panel-{app['key']}" role="tabpanel" aria-labelledby="suite-tab-{app['key']}"><div><h3>{esc(app['name'])}</h3><p class="au-suite-description">{esc(app['description'])}</p><p>{esc(app['capability'])}</p>{link('Discover '+esc(app['name']),'/' + APP_SLUGS[app['key']] + '/','au-text-link')}<p><a href="{esc(app['url'])}" target="_blank" rel="noopener noreferrer">Open app for authorized accounts (new tab)</a></p></div><div class="au-suite-detail"><div class="au-product-mark">{image(logo,app['name']+' logo','',1800,600)}</div><strong>{esc(app['status'])}</strong><p>{esc(app['note'])}</p></div></div>'''
     return f'<section class="au-section au-suite" id="apps"><div class="au-shell" data-suite><h2>The right tools. One service story.</h2><div class="au-tabs au-suite-tabs" role="tablist" aria-label="Explore the suite">{tabs}</div>{panels}<p class="au-suite-foot">Shared access through 8 West ID. Each app keeps its own permissions and responsibilities.</p></div></section>'
 def calculator():return '''<section class="au-calculator" id="time-estimate"><div class="au-shell" data-calculator><div><h2>What could less admin<br>mean for your team?</h2><p>Explore your own assumptions.</p><div class="au-calculator-inputs"><label>Technicians<input type="number" min="0" max="500" step="1" value="3" inputmode="numeric" aria-describedby="estimate-note"></label><label>Hours per technician<br>each week<input type="number" min="0" max="40" step="0.5" value="4" inputmode="decimal" aria-describedby="estimate-note"></label><label>Share you could<br>streamline (%)<input type="number" min="0" max="100" step="1" value="25" inputmode="numeric" aria-describedby="estimate-note"></label></div><button type="button" class="au-plain" data-calculator-reset>Reset example inputs</button></div><div class="au-calculator-result"><output data-time-result aria-live="polite">3 hours / week</output><p>Illustrative time estimate</p><strong data-time-formula>3 × 4 × 25%</strong><small id="estimate-note">Your inputs, not measured product savings. Results depend on your workflow.</small></div></div></section>'''
-def product(data,road):
+def product(data,road,apps):
     trail=(SOURCE/'trail.html').read_text(encoding='utf-8')
     plans=(SOURCE/'plans.html').read_text(encoding='utf-8')
     return f'''<section class="au-hero au-product-hero"><img class="au-scene" src="/{road}" alt="" width="1915" height="821" fetchpriority="high"><div class="au-shell au-product-hero-layout"><div><h1>Run your MSP.<br>Let the busywork go.</h1><p class="au-lead">{esc(data['heroDescription'])}</p><div class="au-actions">{link('Try the workflow','#westy')}{link('Explore the suite','#apps','au-text-link au-light')}</div><p class="au-hero-note">Westy drafts. You decide.</p></div><div class="au-preview"><div class="au-preview-frame"><strong>Illustrative workflow</strong><p>Sample device investigation</p><ol><li><span>1</span><div><strong>Detect</strong><small>A signal needs attention.</small></div></li><li><span>2</span><div><strong>Investigate</strong><small>Gather relevant context.</small></div></li><li class="au-preview-active"><span>3</span><div><strong>Review next step</strong><small>A decision stays with you.</small></div></li></ol>{link('Explore each step','#westy','au-text-link au-light')}</div>{image(WAVE,'Westy alongside an illustrative workflow','au-preview-mascot',eager=True)}</div></div></section>
-{workflow(data)}{suite(data)}{calculator()}
+{workflow(data)}{suite(data)}{app_directory(apps)}{calculator()}
 <section class="au-proof au-section" id="proof"><div class="au-shell"><div><h2>Built by the MSP that uses it.</h2><p>8 West IT is the managed service provider behind 8 West IT 365. We use the live tools in our own operation.</p><p>Our own managed service business goes first. We verify each customer connection before calling it ready for that workflow.</p><p><strong>Frank Gonzalez</strong> · Founder, 8 West IT</p></div><div><p class="product-name" aria-label="8 West IT 365">8 West IT <span>365</span></p><p class="wy-tagline">Work where life takes you.</p><p>For MSPs and IT support businesses worldwide.</p></div></div></section>
 {trail}{plans}
 <section class="au-section au-faq" id="answers"><div class="au-shell"><div><h2>Start with a walkthrough.</h2><p>See how the suite fits your team, then choose a plan.</p><div class="au-actions">{link('Book a walkthrough','#contact')}{link('View current pricing','/pricing.html','au-text-link')}</div></div><div>{faqs_html(data['faqs'])}</div></div></section>{contact(True)}'''
 def build():
     data=json.loads((SOURCE/'content.json').read_text(encoding='utf-8'))
+    apps=json.loads((SOURCE/'app-pages.json').read_text(encoding='utf-8'))
     outputs={'automation-data.js':'/* Reviewed public sample content; no live customer data. */\nwindow.EightWestDemoData = '+js({'scenarios':data['scenarios']})+';\n'}
     GENERATED_BYTES['automation-data.js']=outputs['automation-data.js'].encode('utf-8')
     road=next((ROOT/'assets/automation').glob('coastal-road-*.webp')).relative_to(ROOT).as_posix()
     outputs['index.html']=shell(home(data,road),False,data)
-    outputs['8-west-it-365/index.html']=shell(product(data,road),True,data)
+    outputs['8-west-it-365/index.html']=shell(product(data,road,apps),True,data)
     outputs['central/index.html']=central_template('central-page.html',road)
     outputs['plenipo/index.html']=plenipo_template('plenipo-page.html')
+    for slug,app in apps.items():outputs[slug+'/index.html']=app_page(slug,app,apps)
     outputs['index.html']=outputs['index.html'].replace('</head>',f'<link rel="stylesheet" href="{url("plenipo.css")}"></head>')
     outputs['index.html']=outputs['index.html'].replace('<section class="au-contact au-section" id="contact">',plenipo_template('plenipo-feature.html')+'<section class="au-contact au-section" id="contact">')
     outputs['index.html']=outputs['index.html'].replace('<a href="/services.html">Services</a>','<a href="/plenipo/">Plenipo</a><a href="/services.html">Services</a>')

@@ -17,6 +17,14 @@ central/index.html
 central.css
 plenipo/index.html
 plenipo.css
+8-west-id/index.html
+milepost/index.html
+coastmark/index.html
+safeharbor/index.html
+logbook/index.html
+cloudline/index.html
+control-panel/index.html
+app-pages.css
 pricing.html
 privacy.html
 service-area.html
@@ -51,6 +59,11 @@ Graph image (`assets/og/`), the content-hashed Trail campaign art
 (`assets/trail/`), and the content-hashed September 2026 illustrations in
 `assets/westy/2026/`. The redesigned pages do not display the stale static
 Founding Crew count. `assets/founding.json` remains a legacy asset.
+
+The seven app discovery pages use the reviewed, content-hashed logo copies in
+`assets/brand/apps/`. These are public marketing pages; application source,
+credentials, internal operations, and private repository contents are not part
+of the upload. Keep the source masters in the corporate Branding Assets folder.
 
 The 8 West IT 365 product release depends on these product-specific public files
 inside that upload set:

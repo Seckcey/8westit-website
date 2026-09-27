@@ -724,6 +724,13 @@ ${items}
 
 function renderSitemap(publicPosts) {
   const staticUrls = [
+      { loc: '/8-west-id/', priority: '0.7', changefreq: 'monthly' },
+      { loc: '/milepost/', priority: '0.7', changefreq: 'monthly' },
+      { loc: '/coastmark/', priority: '0.7', changefreq: 'monthly' },
+      { loc: '/safeharbor/', priority: '0.7', changefreq: 'monthly' },
+      { loc: '/logbook/', priority: '0.7', changefreq: 'monthly' },
+      { loc: '/cloudline/', priority: '0.7', changefreq: 'monthly' },
+      { loc: '/control-panel/', priority: '0.7', changefreq: 'monthly' },
     { loc: '/plenipo/', priority: '0.8', changefreq: 'monthly' },
     { loc: '/central/', priority: '0.9', changefreq: 'monthly' },
     { loc: '/', priority: '1.0', changefreq: 'weekly' },
