@@ -35,7 +35,33 @@ switch only this site's `current` symlink, and verify plain public URLs.
 Coordinate the two website releases serially; no Apache restart or application
 backend, inquiry configuration, database or provider change is needed.
 
-This record describes the implementation; it is not a production deployment receipt.
+## Production release
+
+Released on September 27, 2026 from merged `main` commit
+`9d9a39d7eff17a9a3e311c0a29c053bcbb067d29` ([PR #29](https://github.com/Seckcey/8westit-website/pull/29));
+the exact-main Analytics Contract run `36334674099` passed. The active release on
+`milepost-ec2` is `plenipo-20260927T165146Z-9d9a39d`. Its previous release,
+`central-family-20260924-87153cb`, remains available for rollback.
+
+The six changed public files matched the merged source SHA-256 before and after
+activation. The homepage hash is
+`6112edfdf50ed3deea1b8d549234fe053931dfb081f9bb6ad5d58fd6afa53a82`;
+the `/plenipo/` page hash is
+`90ed66ffaca3ae621f35efaef11fa9c04727cede9316049d80c6a0fcabba3114`.
+The origin HTTPS page matched the staged source byte for byte. The plain apex
+homepage, detail page, stylesheet and sitemap, plus the `www` detail page,
+returned HTTP 200. Live Chromium checks at 1440 and 390 pixels passed feature
+navigation, workflow anchor, mobile menu, images, metadata and Windows 11
+structured data without page errors, console errors or horizontal overflow.
+The 153 retained public files were byte-identical to the previous release;
+Apache configuration passed syntax validation. No rollback was needed.
+
+An initial unactivated stage named `plenipo-20260927-9d9a39d` failed before
+the live symlink changed because its generated checksum list used Windows line
+endings. The worker corrected the list, built a fresh timestamped release and
+verified every changed file before activating it. The failed stage is not a
+rollback target. Source and hash receipts are stored outside the public
+document root in the active release.
 
 ## Validation
 
