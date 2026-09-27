@@ -1,0 +1,114 @@
+{
+  "8-west-id": {
+    "name": "8 West ID",
+    "label": "Identity and access",
+    "headline": "One place to enter the apps your team can use.",
+    "description": "8 West ID is the sign-in and app launcher for eligible 8 West IT 365 teams. It manages people, tenant context, and access to connected apps.",
+    "summary": "Sign in once, see the applications assigned to your organization, and manage your account settings from one place.",
+    "capabilities": [
+      ["Shared sign-in", "Open entitled suite apps through the 8 West ID launcher."],
+      ["People and access", "Tenant administrators manage their people; app access remains scoped to the organization and each person's grants."],
+      ["Account settings", "Manage profile and preference settings in the identity service."]
+    ],
+    "boundary": "An 8 West ID account does not automatically grant every app. Each destination checks its own permissions and tenant context.",
+    "availability": "Access is for invited and provisioned organizations. Public self-service signup for these app pages is not available.",
+    "access_url": "https://id.8westit.com/",
+    "access_label": "Open 8 West ID"
+  },
+  "milepost": {
+    "name": "Milepost",
+    "label": "Device operations",
+    "headline": "See the device issue and the next support step.",
+    "description": "Milepost gives authorized IT teams device monitoring, alerts, diagnostics, and remote support context for enrolled computers.",
+    "summary": "Keep an enrolled device's status, alerts, diagnostic context, and support work together.",
+    "capabilities": [
+      ["Device visibility", "Review enrolled computers, inventory, and current observations."],
+      ["Alerts and diagnostics", "Investigate monitored signals and collect context for the support team."],
+      ["Guarded operations", "Authorized operators can use supported jobs and remote support paths under their permissions."]
+    ],
+    "boundary": "Automatic repair is limited to a narrow internal Windows service pilot. A genuine eligible repair with sustained recovery is still a proof point, not a general customer promise.",
+    "availability": "Milepost is in operational use. Device enrollment, features, and actions depend on the customer's setup and operator authority.",
+    "access_url": "https://support.8westit.com/login.php",
+    "access_label": "Open Milepost sign-in"
+  },
+  "coastmark": {
+    "name": "Coastmark",
+    "label": "Billing and accounting",
+    "headline": "Review the work before it becomes a financial record.",
+    "description": "Coastmark is the billing and accounting workspace for eligible 8 West IT 365 teams, with reviewable drafts, agreements, reports, and a ledger.",
+    "summary": "Move approved service work into a draft for financial review and keep accounting decisions with authorized people.",
+    "capabilities": [
+      ["Reviewable billing", "Prepare and review invoices and agreement-based service records."],
+      ["Approved time", "Bring approved technician time into a Coastmark draft for review."],
+      ["Accounting view", "See customer billing history, payments, and financial reports within the team's access scope."]
+    ],
+    "boundary": "A covered-service receipt does not create an invoice. Drafts are not automatically posted or sent; payment collection has separate rollout gates.",
+    "availability": "Coastmark is live for authorized teams. The support-to-billing connection is enabled in a controlled customer scope; public registration is not open here.",
+    "access_url": "https://coastmark.8westit.com/auth/suite",
+    "access_label": "Open Coastmark sign-in"
+  },
+  "safeharbor": {
+    "name": "Safeharbor",
+    "label": "Support desk",
+    "headline": "Give every issue a clear owner and history.",
+    "description": "Safeharbor is the support desk for eligible 8 West IT 365 teams, connecting tickets, conversations, service goals, reviewed time, and reports.",
+    "summary": "Keep the request, technician work, customer conversation, and follow-up in one support record.",
+    "capabilities": [
+      ["Ticket ownership", "Track requests, status, assignments, and the conversation behind each issue."],
+      ["Service records", "Capture response goals and technician time for authorized review."],
+      ["Customer visibility", "Offer eligible customers a portal for requests and reviewed reports."]
+    ],
+    "boundary": "Advice drafts require human review before sending. Broad customer portal and reporting activation remains controlled, and billing decisions stay in Coastmark.",
+    "availability": "Safeharbor is live for 8 West IT operations and selected customer workflows. Access and portal features depend on the customer's rollout.",
+    "access_url": "https://safeharbor.8westit.com/",
+    "access_label": "Open Safeharbor sign-in"
+  },
+  "logbook": {
+    "name": "Logbook",
+    "label": "Documentation",
+    "headline": "Keep useful knowledge close to the work.",
+    "description": "Logbook organizes customer documentation, relationships, diagrams, and credential records for authorized 8 West IT 365 teams.",
+    "summary": "Turn service knowledge into reviewed records that the right team can find and maintain.",
+    "capabilities": [
+      ["Customer records", "Organize documentation, relationships, diagrams, and search results."],
+      ["Reviewed knowledge", "Prepare drafts from eligible solved support work for a person to review and publish."],
+      ["Credential records", "Store and use supported credential types through authorized access workflows."]
+    ],
+    "boundary": "Imported knowledge stays a draft until reviewed. Some signed-in credential and customer-pairing acceptance steps remain open; access is limited to authorized users.",
+    "availability": "Logbook runs in production for controlled use. Availability for a customer depends on onboarding and entitlement.",
+    "access_url": "https://logbook.8westit.com/auth/login",
+    "access_label": "Open Logbook sign-in"
+  },
+  "cloudline": {
+    "name": "Cloudline",
+    "label": "Microsoft 365 licensing",
+    "headline": "A focused view of connected Microsoft 365 tenants.",
+    "description": "Cloudline is an invited-operator workspace for connected Microsoft 365 tenants, users, and license administration. Resale and Coastmark invoicing are still in development.",
+    "summary": "Authorized MSP operators can work with connected tenant and license information in a limited production workspace.",
+    "capabilities": [
+      ["Tenant context", "View connected Microsoft 365 tenant and customer context within assigned access."],
+      ["License administration", "View users and licenses and use the supported assignment or removal controls for connected tenants."],
+      ["Suite entry", "Use 8 West ID access where the operator and organization are entitled."]
+    ],
+    "boundary": "Cloudline does not currently sell licenses or invoice them through Coastmark. It is not an email product, and wider self-service rollout has not been announced.",
+    "availability": "Limited production use for invited operators. Connection setup, entitlements, and customer readiness are reviewed individually.",
+    "access_url": "https://cloudline.8westit.com/",
+    "access_label": "Open Cloudline sign-in"
+  },
+  "control-panel": {
+    "name": "Control Panel",
+    "label": "Linux infrastructure",
+    "headline": "See server health with the right tenant context.",
+    "description": "Control Panel shows Linux server and container observations for entitled 8 West IT 365 operators, with read-only context and advisory Westy explanations.",
+    "summary": "See enrolled hosts, container state, and current observations in a tenant-scoped workspace.",
+    "capabilities": [
+      ["Host visibility", "Review enrolled Linux hosts, status, and reported metrics."],
+      ["Container context", "See container inventory and application groupings where an enrolled host reports them."],
+      ["Advisory help", "Ask Westy to explain health and suggest a next step for a person to review."]
+    ],
+    "boundary": "Westy does not execute server actions from Control Panel. Remote enrollment remains a controlled Linux pilot, with further lifecycle acceptance still pending.",
+    "availability": "Control Panel runs in production for an entitled, controlled pilot. A new host needs approved enrollment and a verified connection.",
+    "access_url": "https://cp.8westit.com/",
+    "access_label": "Open Control Panel sign-in"
+  }
+}

@@ -73,7 +73,9 @@ Local-only files and folders that must not be uploaded
    Reconcile the example below with that manifest for every release; it is not an
    alternative release inventory. Plenipo requires `plenipo/index.html`,
    `plenipo.css`, its two images under `assets/brand/plenipo/`, and the updated
-   homepage and sitemap. Build the pages with `python tools/build-automation.py`
+   homepage and sitemap. The app discovery release adds seven `*/index.html`
+   routes listed in the manifest, `app-pages.css`, seven stamped logo copies in
+   `assets/brand/apps/`, the 365 page, pricing FAQ, and sitemap. Build the pages with `python tools/build-automation.py`
    and pass its `--check` mode before packaging. A Plenipo-only release can seed
    from the current release and overlay those six verified public files, leaving
    the existing private inquiry setup and server-only files intact.
@@ -89,6 +91,8 @@ Local-only files and folders that must not be uploaded
    tar czf - .htaccess 404.html index.html pricing.html privacy.html service-area.html \
      services.html signin.html styles.css script.js analytics.js robots.txt sitemap.xml site.webmanifest \
      central/index.html central.css plenipo/index.html plenipo.css \
+     8-west-id/index.html milepost/index.html coastmark/index.html safeharbor/index.html \
+     logbook/index.html cloudline/index.html control-panel/index.html app-pages.css \
      westy.css westy.js automation.css automation-theme.css automation.js automation-data.js api/inquiries.php \
      site-365.webmanifest \
      8-west-it-365/index.html trail/index.html assets blog/index.html blog/blog.js blog/posts.json blog/rss.xml blog/posts \
@@ -115,6 +119,11 @@ Local-only files and folders that must not be uploaded
 " "https://8westit.com$u";
    done
    ```
+
+   For the app discovery release, also check the seven plain URLs, their
+   self-canonicals, logo requests, links back to `/8-west-it-365/`, and desktop
+   and phone navigation. `robots.txt` must allow the routes and `sitemap.xml`
+   must list them. Crawl eligibility does not prove search-engine indexing.
 
    Confirm the product route's badge-free identity, fonts, manifest, and social
    card all resolve from their plain public URLs:
