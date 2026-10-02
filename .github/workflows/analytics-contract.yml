@@ -26,9 +26,12 @@ jobs:
           node scripts/validate-westalytics-surface.mjs
           node --check script.js
           node --check automation.js
+          node --check signup.js
           node --check automation-data.js
           node --check westy.js
           node --check analytics.js
           php -l api/inquiries.php
           php -l ops/inquiries.php
           php -l ops/deliver-inquiries.php
+          php -l api/support-enrollment.php
+          php -l ops/support-enrollment.php

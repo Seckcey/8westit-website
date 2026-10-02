@@ -161,6 +161,20 @@ def product(data,road,apps):
 <section class="au-proof au-section" id="proof"><div class="au-shell"><div><h2>Built by the MSP that uses it.</h2><p>8 West IT is the managed service provider behind 8 West IT 365. We use the live tools in our own operation.</p><p>Our own managed service business goes first. We verify each customer connection before calling it ready for that workflow.</p><p><strong>Frank Gonzalez</strong> · Founder, 8 West IT</p></div><div><p class="product-name" aria-label="8 West IT 365">8 West IT <span>365</span></p><p class="wy-tagline">Work where life takes you.</p><p>For MSPs and IT support businesses worldwide.</p></div></div></section>
 {trail}{plans}
 <section class="au-section au-faq" id="answers"><div class="au-shell"><div><h2>Start with a walkthrough.</h2><p>See how the suite fits your team, then choose a plan.</p><div class="au-actions">{link('Book a walkthrough','#contact')}{link('View current pricing','/pricing.html','au-text-link')}</div></div><div>{faqs_html(data['faqs'])}</div></div></section>{contact(True)}'''
+def signup_header():
+    return header().replace('Talk to our team','START HERE').replace('href="#contact"','href="/start-here/"').replace('<a href="/#how">How it works</a>','<a href="https://safeharbor.8westit.com/portal/">Customer sign in</a>')
+
+def signup_page(template, route, title, description):
+    body=(SOURCE/template).read_text(encoding='utf-8').replace('@@ARROW@@',arrow())
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)} | 8 West IT</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{BASE}{route}">
+<meta property="og:title" content="{esc(title)} | 8 West IT"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE}{route}">
+<link rel="icon" href="/assets/brand/corporate/8westit-square-20260907.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="{url('automation.css')}"><link rel="stylesheet" href="{url('signup.css')}"></head>
+<body class="automation-site signup-page">{signup_header()}<main id="main" tabindex="-1">{body}</main>{footer()}
+<script src="{url('script.js')}" defer></script><script src="{url('signup.js')}" defer></script><script src="/analytics.js" defer></script></body></html>
+'''
+
 def build():
     data=json.loads((SOURCE/'content.json').read_text(encoding='utf-8'))
     apps=json.loads((SOURCE/'app-pages.json').read_text(encoding='utf-8'))
@@ -178,6 +192,15 @@ def build():
     outputs['index.html']=outputs['index.html'].replace('<section class="au-section" id="services">',central_template('central-feature.html')+'<section class="au-section" id="services">')
     for page in ('index.html','8-west-it-365/index.html'):
         outputs[page]=outputs[page].replace('<a href="/services.html">Services</a>','<a href="/central/">Central</a><a href="/services.html">Services</a>')
+    # Home-only changes: shared Central, Plenipo and product-page headers stay byte-identical.
+    outputs['index.html']=outputs['index.html'].replace(header(),signup_header())
+    outputs['index.html']=outputs['index.html'].replace(link('Find your IT fit','#services'),link('START HERE','/start-here/'))
+    outputs['index.html']=outputs['index.html'].replace('</head>',f'<link rel="stylesheet" href="{url("signup.css")}"></head>')
+    band=f'<section class="signup-band"><div class="au-shell"><div><h2>Ready for your next step?</h2><p>Get support for your business or start your own MSP workspace.</p></div>{link("START HERE","/start-here/")}</div></section>'
+    outputs['index.html']=outputs['index.html'].replace('<section class="au-contact au-section" id="contact">',band+'<section class="au-contact au-section" id="contact">')
+    outputs['index.html']=outputs['index.html'].replace('<a href="https://id.8westit.com/">Sign in</a>','<a href="https://safeharbor.8westit.com/portal/">Customer sign in</a><a href="https://id.8westit.com/">MSP sign in</a>')
+    outputs['start-here/index.html']=signup_page('start-here.html','/start-here/','Start here','Choose business IT support from 8 West IT or your own 8 West IT 365 MSP workspace.')
+    outputs['business-signup/index.html']=signup_page('business-signup.html','/business-signup/','Business support signup','Request IT support for your business. Our team reviews your needs before customer setup and portal access.')
     pricing=(SOURCE/'pricing-page.html').read_text(encoding='utf-8')
     def refresh_schema(match):
         schema=json.loads(match[1])
