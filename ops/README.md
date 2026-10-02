@@ -1,7 +1,5 @@
 # Website inquiry delivery
 
-Business signup uses a separate durable inbox and staff approval workflow. See [Support enrollment](SUPPORT_ENROLLMENT.md) for its deployment, permissions, handoff and rollback; the consultation retention below does not apply to enrollments.
-
 The homepage consultation form and 365/pricing walkthrough forms post to
 `/api/inquiries.php`. Only this small entry point is public. The implementation
 and worker are deployed as `<release>/private/inquiries.php` and

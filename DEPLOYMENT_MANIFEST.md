@@ -16,8 +16,6 @@ index.html
 start-here/index.html
 business-signup/index.html
 signup.css
-signup.js
-api/support-enrollment.php
 central/index.html
 central.css
 plenipo/index.html
@@ -173,7 +171,7 @@ which rewrites URLs in the pages before a deploy but is not itself part of the s
 
 Draft-only and scheduled source JSON files live under `tools/blog-admin/content/posts/`. Keep them local or in private backup storage only. Do not place them in the public docroot.
 
-The public `.htaccess` file returns 404 for `/tools`, `/web_app`, `/ops`, `/docs`, `/tests` and `/private` if those folders are accidentally uploaded. Those folders must still stay outside the public document root. Deploy `ops/inquiries.php`, `ops/support-enrollment.php` and `ops/deliver-inquiries.php` to the release's sibling `private/` directory; the systemd unit/timer goes to `/etc/systemd/system/`, never public hosting. Coordinate enrollment activation and the Milepost library dependency using [the enrollment runbook](ops/SUPPORT_ENROLLMENT.md) before publishing its public entry.
+The public `.htaccess` file returns 404 for `/tools`, `/web_app`, `/ops`, `/docs`, `/tests` and `/private` if those folders are accidentally uploaded. Those folders must still stay outside the public document root. Deploy `ops/inquiries.php` and `ops/deliver-inquiries.php` to the release's sibling `private/` directory; the systemd unit/timer goes to `/etc/systemd/system/`, never public hosting. Business signup uses 8 West ID's verified automatic signup flow; publish its links only after the ID/Milepost prerequisites in [the signup runbook](ops/SUPPORT_ENROLLMENT.md) pass.
 
 ## Blog Publishing Checklist
 

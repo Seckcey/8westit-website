@@ -172,7 +172,7 @@ def signup_page(template, route, title, description):
 <meta property="og:title" content="{esc(title)} | 8 West IT"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE}{route}">
 <link rel="icon" href="/assets/brand/corporate/8westit-square-20260907.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="{url('automation.css')}"><link rel="stylesheet" href="{url('signup.css')}"></head>
 <body class="automation-site signup-page">{signup_header()}<main id="main" tabindex="-1">{body}</main>{footer()}
-<script src="{url('script.js')}" defer></script><script src="{url('signup.js')}" defer></script><script src="/analytics.js" defer></script></body></html>
+<script src="{url('script.js')}" defer></script><script src="/analytics.js" defer></script></body></html>
 '''
 
 def build():
@@ -200,7 +200,7 @@ def build():
     outputs['index.html']=outputs['index.html'].replace('<section class="au-contact au-section" id="contact">',band+'<section class="au-contact au-section" id="contact">')
     outputs['index.html']=outputs['index.html'].replace('<a href="https://id.8westit.com/">Sign in</a>','<a href="https://safeharbor.8westit.com/portal/">Customer sign in</a><a href="https://id.8westit.com/">MSP sign in</a>')
     outputs['start-here/index.html']=signup_page('start-here.html','/start-here/','Start here','Choose business IT support from 8 West IT or your own 8 West IT 365 MSP workspace.')
-    outputs['business-signup/index.html']=signup_page('business-signup.html','/business-signup/','Business support signup','Request IT support for your business. Our team reviews your needs before customer setup and portal access.')
+    outputs['business-signup/index.html']=signup_page('business-signup.html','/business-signup/','Business support signup','Create your business customer account with 8 West IT. Verify your email and open your customer portal.')
     pricing=(SOURCE/'pricing-page.html').read_text(encoding='utf-8')
     def refresh_schema(match):
         schema=json.loads(match[1])
