@@ -739,6 +739,8 @@ function renderSitemap(publicPosts) {
     { loc: '/pricing.html', priority: '0.9', changefreq: 'monthly' },
     { loc: '/services.html', priority: '0.8', changefreq: 'monthly' },
     { loc: '/service-area.html', priority: '0.8', changefreq: 'monthly' },
+    { loc: '/start-here/', priority: '0.9', changefreq: 'monthly' },
+    { loc: '/business-signup/', priority: '0.8', changefreq: 'monthly' },
     { loc: '/blog/', priority: '0.7', changefreq: 'weekly' },
     { loc: '/privacy.html', priority: '0.3', changefreq: 'yearly' }
   ];
