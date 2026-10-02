@@ -105,6 +105,15 @@ Local-only files and folders that must not be uploaded
    `current` to an empty release. Resolve the previous release name in its own step as above, and
    confirm the symlink only after the new release is fully populated.
 
+   Before switching, verify Apache's actual user (`www-data` on this host) can
+   traverse the candidate directories and read every public file. A private
+   deployment umask can turn a requested `0750` directory into `0700`; explicitly
+   set reviewed new public directories to `root:www-data 0750` and files to
+   `root:www-data 0640`, then check readability with `sudo -u www-data test -r`
+   and directory traversal with `test -x`. Preserve unrelated existing entries
+   and keep protected controls/backups root-only. A failed origin check after
+   switching must restore the retained previous symlink before retrying.
+
    A new release is always a **copy of the current one**, never an empty directory: some files
    exist only on the server (`metrics_history.php`) and starting from scratch loses them.
 
@@ -179,6 +188,7 @@ authoritative list; this table is the reason each one exists.
 
 | Release | Date (UTC) | Notes |
 | --- | --- | --- |
+| `business-signup-20261002T140903Z-878adcf` | 2026-10-02 | Business/MSP signup paths from `878adcfed781f35d8f6706a44f82e12ad4ce799a` ([PR #33](https://github.com/Seckcey/8westit-website/pull/33)); exact-main CI `37003289414` passed. Five-file overlay, exact origin hashes, 18 public URL checks and completed real customer signup/MFA/portal acceptance verified; 217 unrelated entries preserved. An initial new-directory permission failure rolled back automatically before a corrected Apache-user-readable candidate passed. Previous `app-discovery-20260927T203759Z-c417d6e` retained. See the [cross-app release record](https://github.com/Seckcey/8westit_webapp/blob/main/docs/deployment/BUSINESS_SIGNUP_RELEASE_2026_10_02.md). |
 | `app-discovery-20260927T203759Z-c417d6e` | 2026-09-27 | Seven public IT 365 app discovery pages from merge `c417d6ece7c5cfcb2b651b76e262b793bab70e5f` ([PR #31](https://github.com/Seckcey/8westit-website/pull/31)); exact-main CI `36348355421` passed. Eighteen-file public overlay, origin hashes, plain public URLs, desktop/mobile rendering, Apache syntax, and rollback target verified. Previous `plenipo-20260927T165146Z-9d9a39d` retained. See [release record](docs/APP_DISCOVERY_2026-09-27.md#production-release). |
 | `plenipo-20260927T165146Z-9d9a39d` | 2026-09-27 | Plenipo homepage feature and `/plenipo/` page from merge `9d9a39d7eff17a9a3e311c0a29c053bcbb067d29` ([PR #29](https://github.com/Seckcey/8westit-website/pull/29)); six-file public overlay, exact-main CI, source hashes and live desktop/mobile checks passed. Previous `central-family-20260924-87153cb` retained for rollback. See [release record](docs/PLENIPO_FEATURE_2026-09-27.md#production-release). |
 | `corporate-branding-20260907T071746Z` | 2026-09-07 | Cursive corporate horizontal/square branding across headers, blog templates and site icons; merge `2df3b92a491d09ae4d131a5c5803e315be182012`. 24-file overlay, public hash and desktop/mobile checks passed. See [release record](docs/CORPORATE_BRANDING_2026-09-07.md). |
