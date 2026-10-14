@@ -29,6 +29,9 @@ Companion implementation or public "v2.0 live" badge.
   not a claim that the Central application is live.
 - Managed services, MSP technician plans, Plenipo and other product routes remain
   separate. The four existing MSP prices and signup plan parameters are unchanged.
+- All five customer-page footers explicitly label Customer sign in (the existing
+  Safeharbor customer portal) and MSP sign in (8 West ID). Pricing navigation uses
+  those same labels and destinations; no authentication behavior changes.
 
 ## Approved commercial copy
 

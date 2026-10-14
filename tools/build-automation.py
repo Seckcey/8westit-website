@@ -168,6 +168,11 @@ def signup_header():
         .replace('<a href="/#how">How it works</a>','<a href="https://safeharbor.8westit.com/portal/">Customer sign in</a>')
         .replace('<a href="/central/">Central</a>',''))
 
+def customer_signin_links(source):
+    return source.replace('<a href="https://id.8westit.com/">Sign in</a>',
+        '<a href="https://safeharbor.8westit.com/portal/">Customer sign in</a>'
+        '<a href="https://id.8westit.com/">MSP sign in</a>')
+
 def customer_template(name):
     body=(SOURCE/name).read_text(encoding='utf-8')
     for token,template in [('PACKAGES','customer-packages.html'),('FAQ','customer-faq.html')]:
@@ -190,7 +195,7 @@ def signup_page(template, route, title, description):
 <title>{esc(title)} | 8 West IT</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{BASE}{route}">
 <meta property="og:title" content="{esc(title)} | 8 West IT"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE}{route}">
 <link rel="icon" href="/assets/brand/corporate/8westit-square-20260907.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="{url('automation.css')}"><link rel="stylesheet" href="{url('signup.css')}"></head>
-<body class="automation-site signup-page">{signup_header()}<main id="main" tabindex="-1">{body}</main>{footer()}
+<body class="automation-site signup-page">{signup_header()}<main id="main" tabindex="-1">{body}</main>{customer_signin_links(footer())}
 <script src="{url('script.js')}" defer></script><script src="/analytics.js" defer></script></body></html>
 '''
 
@@ -225,7 +230,7 @@ def build():
     outputs['index.html']=outputs['index.html'].replace('</head>',f'<link rel="stylesheet" href="{url("signup.css")}"></head>')
     band=f'<section class="signup-band"><div class="au-shell"><div><h2>Find your everyday peace of mind.</h2><p>7 days free. Payment method required. First bill on day 8 unless canceled.</p></div>{link("Free Trial","/start-here/")}</div></section>'
     outputs['index.html']=outputs['index.html'].replace('<section class="au-contact au-section" id="contact">',band+'<section class="au-contact au-section" id="contact">')
-    outputs['index.html']=outputs['index.html'].replace('<a href="https://id.8westit.com/">Sign in</a>','<a href="https://safeharbor.8westit.com/portal/">Customer sign in</a><a href="https://id.8westit.com/">MSP sign in</a>')
+    outputs['index.html']=customer_signin_links(outputs['index.html'])
     outputs['start-here/index.html']=signup_page('free-trial.html','/start-here/','Free Trial for Small Businesses & Families','Compare Small Business Essentials and FamilyCare. Seven free days, payment method at signup, first billing on day 8 unless canceled.')
     outputs['business-signup/index.html']=signup_page('business-trial.html','/business-signup/','Small Business Essentials Free Trial','AI computer care and licensed Windows protection. $29 per paid employee per month, minimum 3. Seven free days; payment method required.')
     outputs['family-signup/index.html']=signup_page('family-signup.html','/family-signup/','FamilyCare Free Trial','AI computer care and licensed Windows protection for your family. $39/month for 2 PCs or $69 for 5; extra PCs $15/month. Seven free days.')
@@ -249,7 +254,7 @@ def build():
     pricing=re.sub(r'<title>.*?</title>','<title>Small Business, FamilyCare & MSP Pricing | 8 West IT</title>',pricing)
     pricing=re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*',r'\g<1>Compare Small Business Essentials from $87/month, FamilyCare from $39/month, and separate MSP plans. Customer plans include seven free days with a payment method at signup.',pricing)
     pricing=re.sub(r'(<meta property="og:title" content=")[^"]*',r'\g<1>Small Business, FamilyCare & MSP Pricing | 8 West IT',pricing)
-    outputs['pricing.html']=pricing
+    outputs['pricing.html']=customer_signin_links(pricing)
     return outputs
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check',action='store_true');args=parser.parse_args()
