@@ -6,11 +6,12 @@ activate protection or restart the archived Central application.
 
 ## Planned suite milestone: v2.0
 
-The founder designated the release combining this website copy, matching family
-and business onboarding, and the forthcoming personal-Claude Companion PR as the
-active **v2.0** milestone. This is a planned suite release, not a claim that v2.0
-or its customer trial is live. Colonel owns integration and release sequencing;
-the Companion candidate remains with its separate author and integration owner.
+The founder designated the release combining this website copy and matching
+family and business onboarding as the active **v2.0** milestone. On October 14,
+he confirmed that the personal Claude session has no pending Companion PR:
+Milepost #713 shipped in 1.26.22. No additional Companion candidate is required
+for this release. Colonel owns integration and release sequencing; v2.0 and its
+customer trial remain planned until the customer-launch gates below are met.
 
 The milestone name does not change component, API, schema or offer versions.
 Approved prices, seven-day trial terms, account/device boundaries and the exact
@@ -120,6 +121,5 @@ outside the repository. Stop the task preview and tunnel after use.
    the website with the functioning launch. Include `family-signup/index.html`.
 4. The broader customer-launch tracker stays open until the full journey and
    owner acceptance are complete. Website source/CI is a separate evidence tier.
-   Planned v2.0 also retains the separately owned forthcoming Companion candidate
-   in Colonel's release integration; this website handoff does not accept or
-   release that candidate.
+   The October 14 Companion clarification above removes the earlier pending-PR
+   dependency; it does not complete the customer-launch gates.
