@@ -1,14 +1,18 @@
 # 8westit.com
 
-The public website for **8 West IT, LLC**. Two offers, two distinct audiences,
-one repository:
+The public website for **8 West IT, LLC**, with separate customer, managed-service
+and MSP offerings. The customer trial pages in this candidate are **release-held**
+until the matching ID signup and licensed service delivery are verified. See
+[customer launch notes](docs/CUSTOMER_TRIAL_LAUNCH.md).
 
 | Path | Audience | Job |
 |---|---|---|
-| `/` | Small and medium-sized businesses | Convert visitors into **8 West IT managed-support** customers |
+| `/` | Small businesses and families | Introduce Westy AI computer care and supported Windows protection |
+| `/start-here/` | Small businesses and families | Free Trial plan comparison; retains the existing inbound URL |
+| `/business-signup/`, `/family-signup/` | Employees or households | Explain the selected package and link to the matching ID selection |
 | `/services.html`, `/service-area.html` | Small and medium-sized businesses worldwide | Managed IT support details and worldwide remote coverage |
 | `/8-west-it-365/` | MSP owners and IT support businesses | Sell **8 West IT 365**, the suite built and used inside the 8 West IT MSP |
-| `/pricing.html` | MSP owners and IT support businesses | Published 8 West IT 365 product pricing |
+| `/pricing.html` | Customers and MSPs | Customer plans first, distinct MSP technician plans at `#msp-plans` |
 | `/trail/` | MSP owners and technicians | Playable product tour that connects the 8 West Trail to the real workflow |
 | `/plenipo/` | People organizing AI work on Windows | Plenipo overview with a link to the current product site |
 | `/blog/` | Both | Ten posts, eight aimed at MSPs |
@@ -17,16 +21,18 @@ Live at **https://8westit.com**.
 
 ## What it is built from
 
-Hand-written static HTML, one stylesheet, one script file. **No framework, no build
-step, no dependencies, no package manager.** That is deliberate: the whole site
-is served as files by Apache, first byte lands in under 200ms, and anybody can
-open `index.html` and read it.
+Static HTML/CSS/JS with Python-generated pages and no frontend framework or package
+manager. Apache serves the generated files; the generator keeps shared content,
+asset versions and the customer package links consistent.
 
 ```
-index.html          8 West IT managed support — the SMB conversion page
+index.html          Customer computer care, plus separate managed services
+start-here/         Free Trial comparison for businesses and families
+business-signup/    Small Business Essentials introduction
+family-signup/      FamilyCare 2-PC and 5-PC introductions
 8-west-it-365/      8 West IT 365 — the MSP/IT support business product page
 trail/index.html    The 8 West Trail campaign landing page
-pricing.html        Four plans, published prices
+pricing.html        Customer pricing and separate MSP technician plans
 services.html       Worldwide managed IT services
 service-area.html   Worldwide remote support and service planning
 signin.html         Static app launcher for existing tenants
@@ -43,7 +49,7 @@ tests/              Analytics privacy contract, runs in CI
 
 ## Working on it
 
-The homepage, IT 365, Central and Plenipo pages are generated from
+The homepage, customer trial, pricing, IT 365, Central and Plenipo pages are generated from
 `tools/build-automation.py` and `tools/automation/`. Edit their source templates,
 then run `python tools/build-automation.py` and its `--check` mode. See
 [Plenipo feature notes](docs/PLENIPO_FEATURE_2026-09-27.md) for assets and release scope.
@@ -140,8 +146,12 @@ the 8 West IT 365 product sold at `/8-west-it-365/` runs in separate repositorie
 | Control Panel | `Seckcey/8_west_control_panel` — cp.8westit.com |
 | Westy (the assistant) | `Seckcey/8_west_westy` — westy.8westit.com |
 
-Signup, Checkout and subscription state are all in **8 West ID**, not here. The
-website only links to `id.8westit.com/signup.php`.
+Signup, Checkout and subscription state are all in **8 West ID**, not here.
+Customer plan links use `id.8westit.com/customer-signup.php` with ID-owned offer
+selection fields. MSP links continue to use `id.8westit.com/signup.php`.
+Browser copy and query strings never establish price, payment, trial or access
+authority. Family/trial URLs are prospective until the ID launch is verified;
+the website draft alone must not be deployed as a working offer.
 
 ## Documentation index
 
@@ -149,6 +159,7 @@ website only links to `id.8westit.com/signup.php`.
 |---|---|
 | [README_DEPLOYMENT.md](README_DEPLOYMENT.md) | How to deploy, roll back, and the release history |
 | [DEPLOYMENT_MANIFEST.md](DEPLOYMENT_MANIFEST.md) | Exactly what ships and what must never ship |
+| [docs/CUSTOMER_TRIAL_LAUNCH.md](docs/CUSTOMER_TRIAL_LAUNCH.md) | Approved customer terms, ID route contract and publication hold |
 | [BLOG_ADMIN.md](BLOG_ADMIN.md) | Running the local blog tool, drafts and scheduling |
 | [docs/PRODUCT_STRATEGY_STATUS.md](docs/PRODUCT_STRATEGY_STATUS.md) | Positioning, pricing, and which older strategy docs are void |
 | [assets/westy/README.md](assets/westy/README.md) | Westy's avatar slots and how to generate new poses |

@@ -1,0 +1,125 @@
+# Planned v2.0 customer trial website candidate — October 13, 2026
+
+Status: website source and preview only; public launch is held. This change does
+not deploy the website, change ID, create a subscription, collect payment,
+activate protection or restart the archived Central application.
+
+## Planned suite milestone: v2.0
+
+The founder designated the release combining this website copy, matching family
+and business onboarding, and the forthcoming personal-Claude Companion PR as the
+active **v2.0** milestone. This is a planned suite release, not a claim that v2.0
+or its customer trial is live. Colonel owns integration and release sequencing;
+the Companion candidate remains with its separate author and integration owner.
+
+The milestone name does not change component, API, schema or offer versions.
+Approved prices, seven-day trial terms, account/device boundaries and the exact
+ID-owned entry contract below remain unchanged. This website PR contains no
+Companion implementation or public "v2.0 live" badge.
+
+## Customer-facing changes
+
+- Free Trial replaces Start Here on the homepage and customer navigation. The
+  existing `/start-here/` URL is retained for inbound links.
+- Home and pricing introduce Small Business Essentials and FamilyCare. Package
+  choices lead to `/business-signup/` or `/family-signup/`, then the matching
+  ID-owned offer selection. No website account or payment form is introduced.
+- Central is removed from the customer top navigation and homepage promotion.
+  Its old static page remains unchanged; FamilyCare is a website customer offer,
+  not a claim that the Central application is live.
+- Managed services, MSP technician plans, Plenipo and other product routes remain
+  separate. The four existing MSP prices and signup plan parameters are unchanged.
+- All five customer-page footers explicitly label Customer sign in (the existing
+  Safeharbor customer portal) and MSP sign in (8 West ID). Pricing navigation uses
+  those same labels and destinations; no authentication behavior changes.
+
+## Approved commercial copy
+
+| Plan | Monthly USD terms | Accounts and supported PCs |
+|---|---|---|
+| Small Business Essentials | $29 per paid employee; minimum 3 ($87/month) | One supported Windows PC per paid employee; no family account cap applied to businesses |
+| FamilyCare, 2 PCs | $39 per household; $15 per extra PC | 2 included supported Windows PCs; up to 6 accounts including the owner |
+| FamilyCare, 5 PCs | $69 per household; $15 per extra PC | 5 included supported Windows PCs; up to 6 accounts including the owner |
+
+Payment method at signup, seven free days, first billing on day 8 unless canceled,
+then monthly renewal. Exact price, first billing and renewal dates, and cancellation
+instructions must be shown by the authoritative signup flow before commitment.
+The website does not calculate a billing date or create a browser price authority.
+
+Promised services are Westy AI computer care and the agreed licensed Windows
+protection. No human helpdesk, Microsoft 365 licenses, Mac/mobile, parental-control
+or unlimited AI promise is added. Actual supplier licensing and the existing
+selected-device installation authority remain backend delivery gates; signup
+does not imply automatic fleet installation.
+
+## ID-owned route contract and availability
+
+The ID lead supplied this finite target contract on October 13 for the same
+trial/onboarding implementer. The route is the existing HTTPS
+`https://id.8westit.com/customer-signup.php`:
+
+| Selection | Exact query fields |
+|---|---|
+| Business | `offer=small_business_essentials&offer_version=1&seats=3` |
+| Family 2 PCs | `offer=home_family_care_2&offer_version=1&extra_pcs=0` |
+| Family 5 PCs | `offer=home_family_care_5&offer_version=1&extra_pcs=0` |
+
+Business `seats` defaults to the minimum; family `extra_pcs` defaults to zero.
+Customers choose further quantities in ID. Family quantities are not business
+seats or member counts. The website passes no price, currency, trial duration,
+coupon, tenant or identity assertion. GET only selects a plan; ID must revalidate
+the selection and own subsequent account, payment and access changes.
+
+At the handoff, only the business selection exists in merged ID source
+`808ced82a82488529e9880ca37e8827b15bb4709`. The family keys and trial behavior are
+**prospective ID-owned instructions**, not implemented/deployed proof. The retained
+runtime observation was ID 715 with offers and Checkout disabled. Do not infer
+availability from a valid URL, a static screenshot or these contract tests.
+Reconcile any backend counterproposal with the same ID author before integration.
+The initial backend attempt stopped before a final source report or commit.
+Colonel subsequently reported restored Claude access and a resumed run of the
+same trial/onboarding assignment. A resumed run is not final source or route
+acceptance: matching backend delivery and release verification remain pending.
+The original partial work and assignment stay with their existing owner.
+
+## Generation and validation
+
+Edit `tools/automation/{free-trial,business-trial,family-signup,customer-packages,customer-faq}.html`,
+`tools/build-automation.py` and `signup.css`; regenerate instead of hand-editing
+the public pages. The new family route is included in the deployment manifest,
+sitemap generator and static-page validator. Existing analytics consent/event
+contracts are unchanged.
+
+```text
+python tools/build-automation.py
+python tools/build-automation.py --check
+python -m unittest discover -s tests -p 'test_*.py'
+node scripts/validate-westalytics-surface.mjs
+```
+
+Focused contract coverage checks plan-to-audience destinations, the exact ID query
+fields without browser price authority, approved terms, unresolved template tokens,
+MSP separation and family route delivery. Existing analytics, inquiry, branding,
+Central archive, product discovery and Trail tests remain required.
+
+Rendered verification uses an isolated static copy on SSH Coastline through a
+temporary loopback tunnel. It exercises home → Free Trial → business/family,
+the family tier links, mobile menu, pricing navigation and FAQ expansion. It
+does not submit an ID signup or call a provider. Screenshots are review artifacts
+outside the repository. Stop the task preview and tunnel after use.
+
+## Publication and handoff gates
+
+1. ID confirms exact implemented offer keys/quantity fields and passing matching
+   business/household onboarding tests; static query agreement is insufficient.
+2. The app owners complete normal integration and protected release, including
+   working trial benefits, licensed protection, payment-method collection,
+   real billing/renewal dates, cancellation and matching account/device access.
+3. The agreed website integration/release owner reviews the complete candidate,
+   required CI, documentation, current deployed source and rollback, then releases
+   the website with the functioning launch. Include `family-signup/index.html`.
+4. The broader customer-launch tracker stays open until the full journey and
+   owner acceptance are complete. Website source/CI is a separate evidence tier.
+   Planned v2.0 also retains the separately owned forthcoming Companion candidate
+   in Colonel's release integration; this website handoff does not accept or
+   release that candidate.

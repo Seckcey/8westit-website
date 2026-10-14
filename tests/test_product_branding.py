@@ -64,17 +64,18 @@ class ProductBrandingTests(unittest.TestCase):
 
         self.assertGreaterEqual(pages_with_headers, 10)
 
-    def test_homepage_is_the_corporate_smb_support_offer(self) -> None:
+    def test_homepage_is_the_customer_offer_with_separate_managed_services(self) -> None:
         head = element(self.home, "head")
-        self.assertIn("Managed IT Support", element(self.home, "title"))
-        self.assertIn("small and midsize businesses", head)
+        self.assertIn("AI Computer Care", element(self.home, "title"))
+        self.assertIn("small businesses and families", head)
         self.assertIn('class="business-home westy-site automation-site"', self.home)
         self.assertIn('<link rel="canonical" href="https://8westit.com/">', head)
         self.assertIn('<link rel="manifest" href="/site.webmanifest?v=20260907-branding">', head)
         self.assertNotIn("site-365.webmanifest", head)
 
-        self.assertIn("Your business moves.", self.home)
-        self.assertIn("Managed IT, Microsoft 365, and security", self.home)
+        self.assertIn("Life keeps moving.", self.home)
+        self.assertIn("Separate managed business services", self.home)
+        self.assertIn("arranged separately from Small Business Essentials and FamilyCare", self.home)
         self.assertIn('id="services"', self.home)
         self.assertIn('id="how"', self.home)
         self.assertIn('id="contact"', self.home)

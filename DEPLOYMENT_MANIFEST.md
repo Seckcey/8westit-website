@@ -15,6 +15,7 @@ Deploy these files into the release's `public/` docroot:
 index.html
 start-here/index.html
 business-signup/index.html
+family-signup/index.html
 signup.css
 central/index.html
 central.css
