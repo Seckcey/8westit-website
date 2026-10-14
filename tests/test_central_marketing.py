@@ -18,10 +18,12 @@ class CentralMarketingTests(unittest.TestCase):
         self.assertIn('AI assistance and device enrollment', page)
         self.assertIn('Verified protection and supported repairs', page)
 
-    def test_discovery_and_regeneration_keep_central(self):
+    def test_customer_launch_replaces_central_promotion_but_retains_archive(self):
         home = (ROOT / 'index.html').read_text(encoding='utf-8')
-        self.assertLess(home.index('id="central"'), home.index('id="services"'))
-        self.assertIn('href="/central/">Central</a>', home)
+        self.assertNotIn('id="central"', home)
+        header = re.search(r'<header\b.*?</header>', home, re.S).group(0)
+        self.assertNotIn('href="/central/"', header)
+        self.assertIn('FamilyCare', home)
         for file in ['sitemap.xml', 'tools/blog-admin/lib/blog-core.js']:
             self.assertIn('/central/', (ROOT / file).read_text(encoding='utf-8'))
         manifest = (ROOT / 'DEPLOYMENT_MANIFEST.md').read_text(encoding='utf-8')

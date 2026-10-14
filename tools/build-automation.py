@@ -162,10 +162,29 @@ def product(data,road,apps):
 {trail}{plans}
 <section class="au-section au-faq" id="answers"><div class="au-shell"><div><h2>Start with a walkthrough.</h2><p>See how the suite fits your team, then choose a plan.</p><div class="au-actions">{link('Book a walkthrough','#contact')}{link('View current pricing','/pricing.html','au-text-link')}</div></div><div>{faqs_html(data['faqs'])}</div></div></section>{contact(True)}'''
 def signup_header():
-    return header().replace('Talk to our team','START HERE').replace('href="#contact"','href="/start-here/"').replace('<a href="/#how">How it works</a>','<a href="https://safeharbor.8westit.com/portal/">Customer sign in</a>')
+    return (header().replace('Talk to our team','Free Trial')
+        .replace('href="#contact"','href="/start-here/"')
+        .replace('<a href="/#services">Services</a>','<a href="/pricing.html#customer-plans">Plans & pricing</a>')
+        .replace('<a href="/#how">How it works</a>','<a href="https://safeharbor.8westit.com/portal/">Customer sign in</a>')
+        .replace('<a href="/central/">Central</a>',''))
+
+def customer_template(name):
+    body=(SOURCE/name).read_text(encoding='utf-8')
+    for token,template in [('PACKAGES','customer-packages.html'),('FAQ','customer-faq.html')]:
+        body=body.replace('@@'+token+'@@',(SOURCE/template).read_text(encoding='utf-8'))
+    # ID-owned Release 2 contract, 2026-10-13. Family/trial publication is held
+    # until these exact selections are implemented and verified in ID.
+    # Query values select a plan only; ID owns price, dates, payment and access.
+    entries={
+        'BUSINESS_URL':'https://id.8westit.com/customer-signup.php?offer=small_business_essentials&offer_version=1&seats=3',
+        'FAMILY2_URL':'https://id.8westit.com/customer-signup.php?offer=home_family_care_2&offer_version=1&extra_pcs=0',
+        'FAMILY5_URL':'https://id.8westit.com/customer-signup.php?offer=home_family_care_5&offer_version=1&extra_pcs=0',
+    }
+    for token,destination in entries.items():body=body.replace('@@'+token+'@@',esc(destination))
+    return body.replace('@@ARROW@@',arrow())
 
 def signup_page(template, route, title, description):
-    body=(SOURCE/template).read_text(encoding='utf-8').replace('@@ARROW@@',arrow())
+    body=customer_template(template)
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} | 8 West IT</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{BASE}{route}">
@@ -189,18 +208,27 @@ def build():
     outputs['index.html']=outputs['index.html'].replace('</head>',f'<link rel="stylesheet" href="{url("plenipo.css")}"></head>')
     outputs['index.html']=outputs['index.html'].replace('<section class="au-contact au-section" id="contact">',plenipo_template('plenipo-feature.html')+'<section class="au-contact au-section" id="contact">')
     outputs['index.html']=outputs['index.html'].replace('<a href="/services.html">Services</a>','<a href="/plenipo/">Plenipo</a><a href="/services.html">Services</a>')
-    outputs['index.html']=outputs['index.html'].replace('<section class="au-section" id="services">',central_template('central-feature.html')+'<section class="au-section" id="services">')
-    for page in ('index.html','8-west-it-365/index.html'):
-        outputs[page]=outputs[page].replace('<a href="/services.html">Services</a>','<a href="/central/">Central</a><a href="/services.html">Services</a>')
-    # Home-only changes: shared Central, Plenipo and product-page headers stay byte-identical.
+    # The customer trial replaces the homepage Central preview promotion.
+    # Central's existing page and the distinct MSP offering remain independent.
+    outputs['8-west-it-365/index.html']=outputs['8-west-it-365/index.html'].replace('<a href="/services.html">Services</a>','<a href="/central/">Central</a><a href="/services.html">Services</a>')
     outputs['index.html']=outputs['index.html'].replace(header(),signup_header())
-    outputs['index.html']=outputs['index.html'].replace(link('Find your IT fit','#services'),link('START HERE','/start-here/'))
+    outputs['index.html']=outputs['index.html'].replace(link('Find your IT fit','#services'),link('Free Trial','/start-here/'))
+    outputs['index.html']=outputs['index.html'].replace('Your business moves.<br>Your IT should keep up.','Life keeps moving.<br>Let’s care for your PCs.')
+    outputs['index.html']=outputs['index.html'].replace('Managed IT, Microsoft 365, and security, powered by connected tools and Westy AI. Expert support for businesses worldwide.','Westy AI computer care and licensed Windows protection for small businesses and families. Seven free days to get started.')
+    outputs['index.html']=outputs['index.html'].replace(link('See how we help','#how','au-button au-outline-light'),link('Compare plans','#packages','au-button au-outline-light'))
+    outputs['index.html']=outputs['index.html'].replace(link('Compare plans','#packages','au-button au-outline-light')+'</div>',link('Compare plans','#packages','au-button au-outline-light')+'</div><p class="au-hero-note">Payment method required. First bill on day 8 unless canceled.</p>')
+    outputs['index.html']=outputs['index.html'].replace('Westy welcoming your team','Westy welcoming your business and family')
+    outputs['index.html']=outputs['index.html'].replace('Worldwide Managed IT Support | 8 West IT, LLC','AI Computer Care for Small Businesses & Families | 8 West IT, LLC')
+    outputs['index.html']=outputs['index.html'].replace('Managed IT support for small and midsize businesses worldwide. Connected monitoring, Microsoft 365, security and a team that follows through.','Westy AI computer care and licensed Windows protection for small businesses and families. Compare plans and start a seven-day free trial with a payment method at signup.')
+    outputs['index.html']=outputs['index.html'].replace('<section class="au-section" id="services">',customer_template('customer-packages.html')+customer_template('customer-faq.html')+'<section class="au-section" id="services">')
+    outputs['index.html']=outputs['index.html'].replace('<h2>What would you like to simplify?</h2>','<p class="signup-eyebrow">Separate managed business services</p><h2>Need a human support team?</h2><p>Managed IT, Microsoft 365 administration and security services are arranged separately from Small Business Essentials and FamilyCare.</p>')
     outputs['index.html']=outputs['index.html'].replace('</head>',f'<link rel="stylesheet" href="{url("signup.css")}"></head>')
-    band=f'<section class="signup-band"><div class="au-shell"><div><h2>Ready for your next step?</h2><p>Get support for your business or start your own MSP workspace.</p></div>{link("START HERE","/start-here/")}</div></section>'
+    band=f'<section class="signup-band"><div class="au-shell"><div><h2>Find your everyday peace of mind.</h2><p>7 days free. Payment method required. First bill on day 8 unless canceled.</p></div>{link("Free Trial","/start-here/")}</div></section>'
     outputs['index.html']=outputs['index.html'].replace('<section class="au-contact au-section" id="contact">',band+'<section class="au-contact au-section" id="contact">')
     outputs['index.html']=outputs['index.html'].replace('<a href="https://id.8westit.com/">Sign in</a>','<a href="https://safeharbor.8westit.com/portal/">Customer sign in</a><a href="https://id.8westit.com/">MSP sign in</a>')
-    outputs['start-here/index.html']=signup_page('start-here.html','/start-here/','Start here','Choose business IT support from 8 West IT or your own 8 West IT 365 MSP workspace.')
-    outputs['business-signup/index.html']=signup_page('business-signup.html','/business-signup/','Business support signup','Create your business customer account with 8 West IT. Verify your email and open your customer portal.')
+    outputs['start-here/index.html']=signup_page('free-trial.html','/start-here/','Free Trial for Small Businesses & Families','Compare Small Business Essentials and FamilyCare. Seven free days, payment method at signup, first billing on day 8 unless canceled.')
+    outputs['business-signup/index.html']=signup_page('business-trial.html','/business-signup/','Small Business Essentials Free Trial','AI computer care and licensed Windows protection. $29 per paid employee per month, minimum 3. Seven free days; payment method required.')
+    outputs['family-signup/index.html']=signup_page('family-signup.html','/family-signup/','FamilyCare Free Trial','AI computer care and licensed Windows protection for your family. $39/month for 2 PCs or $69 for 5; extra PCs $15/month. Seven free days.')
     pricing=(SOURCE/'pricing-page.html').read_text(encoding='utf-8')
     def refresh_schema(match):
         schema=json.loads(match[1])
@@ -212,6 +240,15 @@ def build():
     pricing=pricing.replace('Meet Westy','See it work').replace('</head>','<link rel="stylesheet" href="/automation-theme.css?v=20260918">\n</head>')
     pricing=pricing.replace('class="product-pricing westy-site"','class="product-pricing westy-site automation-supporting"')
     pricing=pricing.replace(f'<img src="/{FALLBACK}" alt="8 West IT, LLC" width="1726" height="594">',mark())
+    pricing=pricing.replace('</head>',f'<link rel="stylesheet" href="{url("automation.css")}"><link rel="stylesheet" href="{url("signup.css")}"></head>')
+    pricing=pricing.replace('<main id="main">','<main id="main"><div class="automation-site"><section class="signup-intro" id="customer-plans"><div class="au-shell"><p class="signup-eyebrow">Small businesses & families</p><h1>Pick your people.<br>We’ll help care for their PCs.</h1><p>Simple monthly plans. Seven days free. Payment method required; first billing on day 8 unless canceled.</p></div></section>'+customer_template('customer-packages.html')+customer_template('customer-faq.html')+'</div>')
+    pricing=pricing.replace('<h1>You pay per tech.<br>The computers are free.</h1>','<h2>MSP plans: you pay per tech.<br>The computers are free.</h2>')
+    pricing=pricing.replace('<section class="wy-pricing-intro">','<section class="wy-pricing-intro" id="msp-plans">')
+    pricing=pricing.replace('<a href="/pricing.html">Pricing</a>','<a href="/pricing.html#customer-plans">Customer plans</a><a href="#msp-plans">MSP plans</a>')
+    pricing=pricing.replace('<a class="wy-button" href="https://id.8westit.com/signup.php?plan=founding">Get started</a>','<a class="wy-button" href="/start-here/">Free Trial</a>')
+    pricing=re.sub(r'<title>.*?</title>','<title>Small Business, FamilyCare & MSP Pricing | 8 West IT</title>',pricing)
+    pricing=re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*',r'\g<1>Compare Small Business Essentials from $87/month, FamilyCare from $39/month, and separate MSP plans. Customer plans include seven free days with a payment method at signup.',pricing)
+    pricing=re.sub(r'(<meta property="og:title" content=")[^"]*',r'\g<1>Small Business, FamilyCare & MSP Pricing | 8 West IT',pricing)
     outputs['pricing.html']=pricing
     return outputs
 def main():
