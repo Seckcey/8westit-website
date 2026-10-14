@@ -18,12 +18,15 @@ That folder is separate from the public 8westit.com static website.
 
 ## Deployment Manifest
 
-**Customer launch candidate:** do not publish the Free Trial/FamilyCare pages
+**Planned v2.0 customer launch candidate:** do not publish the Free Trial/FamilyCare pages
 until the matching ID offer selection, payment-method collection, seven-day trial,
 renewal/cancellation disclosure and licensed service delivery pass the agreed
 launch gates. [Customer launch notes](docs/CUSTOMER_TRIAL_LAUNCH.md) distinguish
 the ID-owned prospective URLs from implemented and deployed functionality.
 Source or website CI success alone does not release this hold.
+The v2.0 milestone combines this website, matching business/family onboarding and
+the forthcoming separately owned Companion PR. It does not describe a live
+release or change component/API/schema/offer versions.
 
 Use `DEPLOYMENT_MANIFEST.md` as the authoritative upload list. It separates:
 

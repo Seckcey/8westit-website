@@ -1,8 +1,21 @@
-# Customer trial website candidate — October 13, 2026
+# Planned v2.0 customer trial website candidate — October 13, 2026
 
 Status: website source and preview only; public launch is held. This change does
 not deploy the website, change ID, create a subscription, collect payment,
 activate protection or restart the archived Central application.
+
+## Planned suite milestone: v2.0
+
+The founder designated the release combining this website copy, matching family
+and business onboarding, and the forthcoming personal-Claude Companion PR as the
+active **v2.0** milestone. This is a planned suite release, not a claim that v2.0
+or its customer trial is live. Colonel owns integration and release sequencing;
+the Companion candidate remains with its separate author and integration owner.
+
+The milestone name does not change component, API, schema or offer versions.
+Approved prices, seven-day trial terms, account/device boundaries and the exact
+ID-owned entry contract below remain unchanged. This website PR contains no
+Companion implementation or public "v2.0 live" badge.
 
 ## Customer-facing changes
 
@@ -60,10 +73,11 @@ At the handoff, only the business selection exists in merged ID source
 runtime observation was ID 715 with offers and Checkout disabled. Do not infer
 availability from a valid URL, a static screenshot or these contract tests.
 Reconcile any backend counterproposal with the same ID author before integration.
-The ID lead subsequently confirmed that the backend implementation stopped before
-a final source report or commit. No implemented family/trial acceptance is claimed
-by this website handoff; the same backend assignment and its partial work remain
-with that owner.
+The initial backend attempt stopped before a final source report or commit.
+Colonel subsequently reported restored Claude access and a resumed run of the
+same trial/onboarding assignment. A resumed run is not final source or route
+acceptance: matching backend delivery and release verification remain pending.
+The original partial work and assignment stay with their existing owner.
 
 ## Generation and validation
 
@@ -103,3 +117,6 @@ outside the repository. Stop the task preview and tunnel after use.
    the website with the functioning launch. Include `family-signup/index.html`.
 4. The broader customer-launch tracker stays open until the full journey and
    owner acceptance are complete. Website source/CI is a separate evidence tier.
+   Planned v2.0 also retains the separately owned forthcoming Companion candidate
+   in Colonel's release integration; this website handoff does not accept or
+   release that candidate.
