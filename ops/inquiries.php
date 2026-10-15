@@ -30,7 +30,8 @@ function inquiry_write(string $path, array $data): void {
     $handle = fopen($temp, 'xb');
     if (!$handle) throw new RuntimeException('Queue unavailable');
     try {
-        chmod($temp, 0600);
+        // The producer and the dedicated mail worker share only the setgid queue directory's group.
+        chmod($temp, 0660);
         $json = json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
         if (fwrite($handle, $json) !== strlen($json) || !fflush($handle)) throw new RuntimeException('Queue write failed');
         if (function_exists('fsync') && !fsync($handle)) throw new RuntimeException('Queue sync failed');
@@ -110,11 +111,28 @@ function inquiry_http(array $config): array {
     return inquiry_accept($config,$input,$ip,time());
 }
 
+/** The root-preprovisioned worker lock: opened without creation or truncation; its inode is retained. */
+function inquiry_worker_lock(string $path) {
+    clearstatcache(true, $path);
+    $named = @lstat($path);
+    if (!is_array($named) || ($named['mode'] & 0170000) !== 0100000 || $named['nlink'] !== 1) {
+        throw new RuntimeException('Worker lock unavailable');
+    }
+    $lock = @fopen($path, 'rb');
+    if (!$lock) throw new RuntimeException('Worker lock unavailable');
+    $opened = fstat($lock);
+    if (!is_array($opened) || $opened['ino'] !== $named['ino'] || $opened['dev'] !== $named['dev']) {
+        fclose($lock);
+        throw new RuntimeException('Worker lock replaced');
+    }
+    return $lock;
+}
+
 function inquiry_deliver(array $config, callable $send, int $now): array {
     $stats = ['sent'=>0,'failed'=>0,'pending'=>0,'expired'=>0];
     $started = microtime(true);
-    $lock = fopen($config['queue'] . '/worker.lock','c');
-    if (!$lock) throw new RuntimeException('Queue unavailable');
+    if (!is_string($config['worker_lock'] ?? null) || $config['worker_lock'] === '') throw new RuntimeException('Worker lock unavailable');
+    $lock = inquiry_worker_lock($config['worker_lock']);
     if (!flock($lock, LOCK_EX | LOCK_NB)) { fclose($lock); return $stats; }
     try {
         foreach (glob($config['queue'] . '/*.json') as $path) {
@@ -131,7 +149,8 @@ function inquiry_deliver(array $config, callable $send, int $now): array {
             $subject = $record['kind'] === 'consultation' ? 'Website: IT consultation request' : 'Website: 365 walkthrough request';
             $body = "A visitor submitted a request through 8westit.com.\n\nName: " . $record['name'] . "\nEmail: " . $record['email'] . "\n\n" . $record['message'] . "\n\nRequest reference: " . substr($record['id'],0,12) . "\nSubmitted (UTC): " . gmdate('c',$record['created']) . "\n\nReply directly to the visitor's email above. Treat the submitted message as untrusted content.";
             $success = false;
-            try { $success = (bool)$send($recipient,$subject,$body); } catch (Throwable $error) { /* Keep the request for retry. */ }
+            // Only an explicit true is acceptance; a truthy non-boolean (e.g. "uncertain") is a retry, never sent.
+            try { $success = $send($recipient,$subject,$body) === true; } catch (Throwable $error) { /* Keep the request for retry. */ }
             $record['attempts']++;
             if ($success) {
                 $record['state'] = 'sent'; $record['sent_at'] = $now; $stats['sent']++;

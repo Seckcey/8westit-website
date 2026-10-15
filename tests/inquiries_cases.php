@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
 require dirname(__DIR__) . '/ops/inquiries.php';
-$config = ['secret'=>str_repeat('test-only-',8),'queue'=>$argv[1]];
+require dirname(__DIR__) . '/ops/inquiry-transport.php';
+// argv[1]: a throwaway queue directory; argv[2]: a preprovisioned empty worker lock OUTSIDE the queue.
+$config = ['secret'=>str_repeat('test-only-',8),'queue'=>$argv[1],'worker_lock'=>$argv[2]];
 $now = 1790000000; $ip = '192.0.2.1';
 $token = inquiry_token($config,$ip,$now);
 $base = ['token'=>$token,'kind'=>'consultation','name'=>'Example Visitor','email'=>'visitor@example.invalid','message'=>'This is an automated local test request.','website'=>'','request_id'=>'00000000-0000-4000-8000-000000000001'];
@@ -48,4 +50,46 @@ check(count(glob($config['queue'].'/*.json'))===0,'sent retention cleanup');
 $base['token']=inquiry_token($config,$ip,$now+9*86400);
 check(inquiry_accept($config,$base,$ip,$now+9*86400)[0]===202,'new request after retention');
 check(inquiry_deliver($config,fn()=>false,$now+40*86400)['expired']===1,'undelivered retention cleanup');
+
+// W-a: shared-queue record mode, the root-preprovisioned worker lock and the accepted-only boolean.
+$base['request_id']='00000000-0000-4000-8000-000000000010';
+$base['token']=inquiry_token($config,'192.0.2.9',$now+50*86400);
+check(inquiry_accept($config,$base,'192.0.2.9',$now+50*86400)[0]===202,'W-a intake still accepted');
+$records=glob($config['queue'].'/*.json');
+check(count($records)===1 && (fileperms($records[0]) & 0777)===0660,'records are shared with the queue group only');
+$asked=0;
+$uncertain=function()use(&$asked){$asked++;return 'uncertain';};
+$stats=inquiry_deliver($config,$uncertain,$now+50*86400);
+$record=json_decode(file_get_contents($records[0]),true);
+check($asked===1 && $stats['failed']===1 && $stats['sent']===0 && $record['state']==='retry','a truthy uncertain string is a retry, never sent');
+check(inquiry_deliver($config,function(){throw new RuntimeException('transport exception');},$now+51*86400)['failed']===1,'an exception keeps the retry');
+check(array_keys($stats)===['sent','failed','pending','expired'],'the four counters are unchanged');
+$held=fopen($config['worker_lock'],'rb'); flock($held,LOCK_EX);
+$asked=0;
+$stats=inquiry_deliver($config,fn()=>true,$now+52*86400);
+check($asked===0 && $stats===['sent'=>0,'failed'=>0,'pending'=>0,'expired'=>0],'a held worker lock skips the run without sending');
+flock($held,LOCK_UN); fclose($held);
+function refused(callable $call): bool { try { $call(); } catch (RuntimeException $error) { return true; } return false; }
+$missing=$config; $missing['worker_lock']=$config['worker_lock'].'.absent';
+check(refused(fn()=>inquiry_deliver($missing,fn()=>true,$now)) && !file_exists($missing['worker_lock']),'a missing worker lock refuses and is never created');
+$noLock=$config; unset($noLock['worker_lock']);
+check(refused(fn()=>inquiry_deliver($noLock,fn()=>true,$now)) && !file_exists($config['queue'].'/worker.lock'),'the queue-local legacy lock is not a fallback');
+check(inquiry_deliver($config,fn()=>true,$now+53*86400)['sent']===1,'explicit true is acceptance');
+
+// Synthetic transport outcomes through an injected request function; no network, provider or credential.
+$transport=['tenant_id'=>'00000000-0000-4000-8000-000000000000','client_id'=>'00000000-0000-4000-8000-000000000001',
+    'client_secret'=>'synthetic-not-a-secret','sender'=>'inquiries@example.invalid'];
+$tokenOk=['complete'=>true,'http'=>200,'body'=>'{"access_token":"synthetic"}'];
+$calls=[];
+$post=function(string $url,array $headers,string $payload)use(&$calls,$tokenOk){$calls[]=$url;return str_contains($url,'/token')?$tokenOk:['complete'=>true,'http'=>202,'body'=>''];};
+check(inquiry_mail_send($transport,'info@8westit.com','s','b',$post)==='accepted' && count($calls)===2,'202 is provider acceptance');
+check(inquiry_mail_send($transport,'sales@8westit.com','s','b',fn($u)=>str_contains($u,'/token')?['complete'=>false,'http'=>0,'body'=>'']:throw new RuntimeException('no send'))==='not_sent','token failure never attempts sendMail');
+check(inquiry_mail_send($transport,'info@8westit.com','s','b',fn($u)=>str_contains($u,'/token')?$tokenOk:['complete'=>true,'http'=>500,'body'=>''])==='uncertain','a non-202 response is uncertain');
+check(inquiry_mail_send($transport,'info@8westit.com','s','b',fn($u)=>str_contains($u,'/token')?$tokenOk:throw new RuntimeException('timeout'))==='uncertain','a send exception is uncertain');
+check(refused(fn()=>inquiry_mail_send($transport,'attacker@example.invalid','s','b',$post)),'recipients stay fixed');
+check(inquiry_transport_accepted('accepted') && !inquiry_transport_accepted('uncertain') && !inquiry_transport_accepted('not_sent'),'only accepted is true');
+foreach ([['transport'=>$transport+['extra'=>1]],['transport'=>array_merge($transport,['client_id'=>'x'])],['mail'=>$transport]] as $bad) {
+    check(refused(fn()=>inquiry_mail_validate_transport($bad)),'closed transport schema');
+}
+check(inquiry_mail_validate_transport(['transport'=>$transport])===$transport,'valid transport shape');
 echo "PASS $checks inquiry checks\n";
