@@ -4,15 +4,18 @@ After=network-online.target
 
 [Service]
 Type=oneshot
-User=www-data
-Group=www-data
-UMask=0077
+User=eightwest-inquiry-mail
+Group=eightwest-inquiry-mail
+SupplementaryGroups=eightwest-inquiry-queue
+UMask=0007
 ExecStart=/usr/bin/php /srv/8west/www/8westit.com/current/private/deliver-inquiries.php
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
-ReadWritePaths=/srv/8west/www/8westit.com/shared/inquiries
+ReadWritePaths=/srv/8west/www/8westit.com/shared/inquiries/queue
+InaccessiblePaths=/srv/8west/apps /srv/8west/secrets /srv/8west/www/8westit.com/shared/inquiries/config.php
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
 TimeoutStartSec=180
 
 [Install]
