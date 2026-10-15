@@ -21,8 +21,11 @@ class CentralMarketingTests(unittest.TestCase):
     def test_customer_launch_replaces_central_promotion_but_retains_archive(self):
         home = (ROOT / 'index.html').read_text(encoding='utf-8')
         self.assertNotIn('id="central"', home)
-        header = re.search(r'<header\b.*?</header>', home, re.S).group(0)
-        self.assertNotIn('href="/central/"', header)
+        for file in ['index.html', 'plenipo/index.html']:
+            with self.subTest(page=file):
+                page = (ROOT / file).read_text(encoding='utf-8')
+                header = re.search(r'<header\b.*?</header>', page, re.S).group(0)
+                self.assertNotIn('href="/central/"', header)
         self.assertIn('FamilyCare', home)
         for file in ['sitemap.xml', 'tools/blog-admin/lib/blog-core.js']:
             self.assertIn('/central/', (ROOT / file).read_text(encoding='utf-8'))

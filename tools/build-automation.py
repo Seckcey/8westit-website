@@ -51,7 +51,7 @@ def central_template(name, road=''):
     for key,value in values.items(): source=source.replace('@@'+key+'@@',value)
     return source
 def header(product=False):
-    links=([(PRODUCT+'#westy','See it work'),(PRODUCT+'#apps','The suite'),('/pricing.html','Pricing'),('https://id.8westit.com/','Sign in')] if product else [('/#services','Services'),('/#how','How it works'),('/central/','Central'),(PRODUCT,'For MSPs')])
+    links=([(PRODUCT+'#westy','See it work'),(PRODUCT+'#apps','The suite'),('/pricing.html','Pricing'),('https://id.8westit.com/','Sign in')] if product else [('/#services','Services'),('/#how','How it works'),(PRODUCT,'For MSPs')])
     return f'''<a class="skip-link" href="#main">Skip to content</a><header class="site-header au-header" data-header><div class="au-shell au-nav">
 <a class="brand" href="/" aria-label="8 West IT home">{mark()}</a>{'<a class="au-product-name" href="/8-west-it-365/">8 West IT 365</a>' if product else ''}
 <button class="nav-toggle" type="button" data-nav-toggle aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
