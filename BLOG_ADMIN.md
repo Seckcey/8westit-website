@@ -1,8 +1,8 @@
 # 8 West IT Blog Admin
 
-This blog system keeps 8westit.com static for HostGator. The admin tool is local-only: it edits source JSON files under `tools/blog-admin/content/posts/` and generates public HTML, JSON, RSS, and sitemap files for upload.
+This blog system keeps 8westit.com static. The admin tool is local-only: it edits source JSON files under `tools/blog-admin/content/posts/` and generates public HTML, JSON, RSS, and sitemap files for upload.
 
-Do not upload `tools/blog-admin/` to HostGator. Do not add a public admin login, database, or WordPress install for this workflow.
+Do not upload `tools/blog-admin/` to the web server. Do not add a public admin login, database, or WordPress install for this workflow.
 
 ## Start The Admin Tool
 
@@ -44,7 +44,7 @@ Drafts stay local in `tools/blog-admin/content/posts/`. Drafts are excluded from
 3. Click `Schedule`.
 4. Click `Generate Static Site` before deployment.
 
-Future scheduled posts stay private until the scheduled time has passed and the static site is generated again. HostGator will not publish scheduled posts automatically by itself because this is a static site.
+Future scheduled posts stay private until the scheduled time has passed and the static site is generated again. The web server will not publish scheduled posts by itself because this is a static site.
 
 ## Publish Now
 
@@ -53,7 +53,7 @@ Future scheduled posts stay private until the scheduled time has passed and the 
 3. The tool sets `Status` to `Published` and updates `Publish Date` to the current time.
 4. Click `Generate Static Site`.
 
-Published posts appear publicly only after the generated files are uploaded to HostGator.
+Published posts appear publicly only after the generated files are deployed.
 
 ## Regenerate Public Blog Files
 
@@ -76,7 +76,7 @@ The generator also maintains this local tracking file:
 blog/.generated-posts.json
 ```
 
-That hidden tracking file is not required on HostGator.
+That hidden tracking file is not needed on the web server.
 
 ## Upload After Blog Changes
 
@@ -95,7 +95,7 @@ Also upload any changed shared public assets that the post uses, such as files u
 
 ## Keep Local Only
 
-Never upload these paths to HostGator public hosting:
+Never upload these paths to the public web server:
 
 ```text
 web_app/
@@ -106,7 +106,7 @@ blog/.generated-posts.json
 .vscode/
 ```
 
-Draft-only and scheduled source JSON files should remain local unless they are being backed up to a private storage location such as OneDrive. Do not place source drafts in HostGator `public_html`.
+Draft-only and scheduled source JSON files should remain local unless they are being backed up to a private storage location such as OneDrive. Do not place source drafts in the public docroot.
 
 ## Blog Publishing Checklist
 

@@ -38,7 +38,7 @@ service-area.html   Worldwide remote support and service planning
 signin.html         Static app launcher for existing tenants
 privacy.html        Privacy notice
 404.html
-styles.css          One stylesheet, ~2500 lines, sectioned by page area
+styles.css          One stylesheet, sectioned by page area
 script.js           Nav, scroll reveals, the founding-places counter
 analytics.js        Consent-gated GA4, a short list of approved events, checked by tests/
 assets/             Brand marks, Westy avatars, OG image, Trail campaign art
@@ -51,8 +51,9 @@ tests/              Privacy, sign-up link and contact-form tests; run in CI
 
 The homepage, customer trial, pricing, IT 365, Central and Plenipo pages are generated from
 `tools/build-automation.py` and `tools/automation/`. Edit their source templates,
-then run `python tools/build-automation.py` and its `--check` mode. See
-[Plenipo feature notes](docs/PLENIPO_FEATURE_2026-09-27.md) for assets and release scope.
+then run `python tools/build-automation.py` and its `--check` mode.
+`automation-data.js` holds only public synthetic examples; never put customer or
+operational identifiers in it.
 
 There is nothing to install. Edit the files, then:
 
@@ -157,10 +158,9 @@ the website draft alone must not be deployed as a working offer.
 
 | File | What it covers |
 |---|---|
-| [README_DEPLOYMENT.md](README_DEPLOYMENT.md) | How to deploy, roll back, and the release history |
+| [README_DEPLOYMENT.md](README_DEPLOYMENT.md) | How to deploy and roll back |
 | [DEPLOYMENT_MANIFEST.md](DEPLOYMENT_MANIFEST.md) | Exactly what ships and what must never ship |
 | [docs/CUSTOMER_TRIAL_LAUNCH.md](docs/CUSTOMER_TRIAL_LAUNCH.md) | Approved customer terms, ID route contract and publication hold |
 | [BLOG_ADMIN.md](BLOG_ADMIN.md) | Running the local blog tool, drafts and scheduling |
 | [docs/PRODUCT_STRATEGY_STATUS.md](docs/PRODUCT_STRATEGY_STATUS.md) | Positioning, pricing, and which older strategy docs are void |
 | [assets/westy/README.md](assets/westy/README.md) | Westy's avatar slots and how to generate new poses |
-| [docs/archive/](docs/archive/) | Completed 2026 rollout checklists, kept for history |
