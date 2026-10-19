@@ -7,50 +7,10 @@ Use this manifest before every EC2 deploy. Publish the static website plus its n
 
 ## Upload To EC2 Public Docroot
 
-Deploy these files into the release's `public/` docroot:
-
-```text
-.htaccess
-404.html
-index.html
-start-here/index.html
-business-signup/index.html
-family-signup/index.html
-signup.css
-central/index.html
-central.css
-plenipo/index.html
-plenipo.css
-8-west-id/index.html
-milepost/index.html
-coastmark/index.html
-safeharbor/index.html
-logbook/index.html
-cloudline/index.html
-control-panel/index.html
-app-pages.css
-pricing.html
-privacy.html
-service-area.html
-services.html
-signin.html
-styles.css
-script.js
-analytics.js
-westy.css
-westy.js
-automation.css
-automation-theme.css
-automation.js
-automation-data.js
-api/inquiries.php
-robots.txt
-sitemap.xml
-site.webmanifest
-site-365.webmanifest
-8-west-it-365/index.html
-trail/index.html
-```
+The exact upload list is `PUBLIC_PATHS` in `deploy/deploy.sh`, which ships it into the release's
+`public/` docroot. It holds the root pages, stylesheets and scripts, every route page
+(`*/index.html`, including the held trial pages), `api/inquiries.php`, `assets/` and the generated
+blog files. Add a new public file there, in the same pull request that adds it.
 
 Upload these public asset folders:
 

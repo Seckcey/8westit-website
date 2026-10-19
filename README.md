@@ -63,9 +63,10 @@ python -m unittest discover -s tests
 python tools/stamp-assets.py   # only if you changed an image
 ```
 
-Deploying is documented in **[README_DEPLOYMENT.md](README_DEPLOYMENT.md)** and the
-file list lives in **[DEPLOYMENT_MANIFEST.md](DEPLOYMENT_MANIFEST.md)**. Read both
-before your first deploy; there are two traps in there that have each cost a day.
+Deploy with `bash deploy/deploy.sh` ([README_DEPLOYMENT.md](README_DEPLOYMENT.md)). Its
+`PUBLIC_PATHS` list is the only upload list, and [DEPLOYMENT_MANIFEST.md](DEPLOYMENT_MANIFEST.md)
+lists what must never ship. Two things that each once cost a day: stamp image URLs after changing
+an image, and check plain URLs, not cache-busted ones.
 
 ## Things worth knowing before you change something
 
