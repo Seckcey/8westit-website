@@ -1,4 +1,4 @@
-name: Analytics Contract
+name: Website checks
 
 on:
   pull_request:
@@ -18,7 +18,7 @@ jobs:
       - name: Verify PHP runtime for inquiry tests
         run: |
           php -r "exit(extension_loaded('mbstring') ? 0 : 1);"
-      - name: Run website contract and inquiry tests
+      - name: Run privacy, sign-up link and contact-form tests
         run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Validate public pages and JavaScript
         run: |

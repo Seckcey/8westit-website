@@ -40,11 +40,11 @@ privacy.html        Privacy notice
 404.html
 styles.css          One stylesheet, ~2500 lines, sectioned by page area
 script.js           Nav, scroll reveals, the founding-places counter
-analytics.js        Consent-gated GA4, 11 approved events, gated by tests/
+analytics.js        Consent-gated GA4, a short list of approved events, checked by tests/
 assets/             Brand marks, Westy avatars, OG image, Trail campaign art
 blog/               GENERATED — do not hand-edit, see BLOG_ADMIN.md
 tools/              LOCAL ONLY — never deployed
-tests/              Analytics privacy contract, runs in CI
+tests/              Privacy, sign-up link and contact-form tests; run in CI
 ```
 
 ## Working on it
@@ -78,10 +78,10 @@ Cloudflare honours it, so replacing a file changes nothing a visitor sees — th
 CDN keeps serving the old bytes from the same URL. `tools/stamp-assets.py` appends
 a content hash to image URLs. **Run it after changing any image, before deploying.**
 
-**Analytics events are a contract.** `analytics.js` may only send the eleven approved
-event names, with categorical properties, never free-form URLs or page text.
-`tests/test_analytics_contract.py` enforces this in CI and will fail the build if a
-new event appears. That is intentional — it is the guardrail on a deliberately
+**Analytics events are a contract.** `analytics.js` may only send the approved event
+names, with categorical properties, never free-form URLs or page text.
+`tests/test_privacy_and_signup.py` enforces this in CI and fails the build if a new
+event appears, so every new event gets a privacy look first. That is intentional — it is the guardrail on a deliberately
 privacy-narrow analytics setup.
 
 **Google Analytics is explicit opt-in.** The Google tag is not requested and no
@@ -112,7 +112,7 @@ The GA4 web stream must match the code's narrow collection boundary:
 
 1. Use `https://8westit.com` as the web stream URL.
 2. Turn **Enhanced Measurement off**. The site sends one manual `page_view` and its
-   eleven approved categorical events; leaving Enhanced Measurement on would add a
+   short list of approved categorical events; leaving Enhanced Measurement on would add a
    second, broader set of page, outbound-click, scroll, search, download, and form
    events.
 3. Keep Google Signals, ads personalization, and user-provided data collection off
