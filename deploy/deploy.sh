@@ -161,6 +161,7 @@ server_deploy() {
   [[ ! -e "$next" && ! -e "$next.partial" ]] || fail "$next already exists"
   say "Copying the live release to $rel"
   cp -a -- "$LIVE" "$next.partial"
+  refresh_identity "$next.partial" "$sha"
   apply_files "$next.partial/public"
   verify_files "$next.partial/public" || { rm -rf -- "$next.partial"; fail 'the new files did not pass the read and PHP syntax check'; }
   mv -T -- "$next.partial" "$next"
@@ -196,6 +197,23 @@ server_rollback() {
     record "rolled back ${LIVE##*/} -> ${prev##*/}, but the site fails its check"
     fail "rolled back, but https://$SITE fails its check. Look at it now."
   fi
+}
+
+# The copy still carries the live release's own record files; make them describe this release instead.
+# Rewriting a file in place keeps its owner, mode and ACL.
+refresh_identity() { # <new release folder> <sha>
+  local r="$1" sha="$2" f
+  if [[ -f "$r/DEPLOYED_COMMIT" ]]; then printf '%s\n' "$sha" > "$r/DEPLOYED_COMMIT"; fi
+  if [[ -f "$r/REVISION" ]]; then
+    if grep -qxE '[0-9a-f]{40}' "$r/REVISION"; then printf '%s\n' "$sha" > "$r/REVISION"; else rm -f -- "$r/REVISION"; fi
+  fi
+  if [[ -f "$r/PREVIOUS-RELEASE" ]]; then
+    if [[ "$(head -c 1 "$r/PREVIOUS-RELEASE")" == / ]]; then f="$LIVE"; else f="${LIVE##*/}"; fi
+    printf '%s\n' "$f" > "$r/PREVIOUS-RELEASE"
+  fi
+  for f in RELEASE-MANIFEST.json release-record.json; do
+    if [[ -e "$r/$f" ]]; then rm -f -- "$r/$f"; say "Dropped the copied $f; it described ${LIVE##*/}"; fi
+  done
 }
 
 make_plan() { # changed and added files, compared with the live release; nothing is ever deleted
