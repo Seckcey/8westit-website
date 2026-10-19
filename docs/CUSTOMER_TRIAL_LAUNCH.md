@@ -119,6 +119,8 @@ outside the repository. Stop the task preview and tunnel after use.
 3. The agreed website integration/release owner reviews the complete candidate,
    required CI, documentation, current deployed source and rollback, then releases
    the website with the functioning launch. Include `family-signup/index.html`.
+   Deleting `deploy/PUBLICATION_HOLD` in that pull request is what lets
+   `deploy/deploy.sh` ship it.
 4. The broader customer-launch tracker stays open until the full journey and
    owner acceptance are complete. Website source/CI is a separate evidence tier.
    The October 14 Companion clarification above removes the earlier pending-PR
