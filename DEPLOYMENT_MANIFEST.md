@@ -157,7 +157,6 @@ BLOG_ADMIN.md
 README_DEPLOYMENT.md
 DEPLOYMENT_MANIFEST.md
 docs/
-Website Frontdoor Rollout Docs/
 Milepost-Product-Roadmap.docx
 milepost_brand_assets_ready/
 milepost_brand_assets_ready.zip
@@ -198,20 +197,6 @@ The public `.htaccess` file returns 404 for `/tools`, `/web_app`, `/ops`, `/docs
 6. Confirm future scheduled posts are not present in public output.
 7. Upload only the files listed in the public upload sections above.
 8. Confirm `tools/blog-admin/`, `web_app/`, and draft source JSON files are not in the upload queue.
-
-## Current Public Blog Output
-
-As of the current local generation, the public blog output should include:
-
-```text
-blog/posts/small-business-it-cleaned-up/index.html
-```
-
-The scheduled future post source file below must remain local until its publish time has passed and the site is regenerated:
-
-```text
-tools/blog-admin/content/posts/why-your-business-needs-an-it-map-before-it-needs-more-tools.json
-```
 
 ## September 2026 corporate identity
 
