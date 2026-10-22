@@ -105,18 +105,18 @@ def faq_schema(faqs):return {'@context':'https://schema.org','@type':'FAQPage','
 def faqs_html(faqs):return ''.join(f'<details><summary>{esc(f["question"])}<span aria-hidden="true"></span></summary><p>{esc(f["answer"])}</p></details>' for f in faqs)
 def software():return {'@context':'https://schema.org','@type':'SoftwareApplication','name':'8 West IT 365','slogan':'Work where life takes you.','applicationCategory':'BusinessApplication','operatingSystem':'Web','url':BASE+PRODUCT,'description':'Connected monitoring, support, billing, knowledge and identity for MSPs, with approval-based automation in a controlled internal pilot.','publisher':{'@type':'Organization','name':'8 West IT, LLC','url':BASE+'/'},'offers':{'@type':'AggregateOffer','priceCurrency':'USD','lowPrice':'39','highPrice':'119','offerCount':'4','unitText':'per technician per month'}}
 def shell(body,product,data):
-    title='8 West IT 365 | Connected MSP Tools & Controlled Automation' if product else 'Worldwide Managed IT Support | 8 West IT, LLC'
-    description=('Explore connected MSP tools, Westy AI and approval-based automation. Try interactive examples, understand the internal pilot, and plan your next step.' if product else 'Managed IT support for small and midsize businesses worldwide. Connected monitoring, Microsoft 365, security and a team that follows through.')
+    title='8 West IT 365 | Connected MSP Tools & Controlled Automation' if product else 'Veteran-Owned IT Support in San Diego | 8 West IT'
+    description=('Explore connected MSP tools, Westy AI and approval-based automation. Try interactive examples, understand the internal pilot, and plan your next step.' if product else 'Veteran-owned and based in San Diego / East County. IT support and AI computer care for small businesses and families across the United States, Canada and Mexico.')
     route=PRODUCT if product else '/'
-    og='assets/og/8westit-365-worldwide-88e1f5e5.jpg' if product else 'assets/og/8westit-worldwide-87062a3e.jpg'
-    schema=software() if product else {'@context':'https://schema.org','@type':'ProfessionalService','name':'8 West IT, LLC','url':BASE+'/','email':'info@8westit.com','description':description,'areaServed':'Worldwide','serviceType':['Managed IT Support','Microsoft 365 Administration','Network Services','Cybersecurity Basics','Compliance Readiness']}
+    og='assets/og/8westit-365-worldwide-88e1f5e5.jpg' if product else 'assets/brand/corporate/8westit-square-20260907.png'
+    schema=software() if product else {'@context':'https://schema.org','@type':'ProfessionalService','name':'8 West IT, LLC','url':BASE+'/','email':'info@8westit.com','description':description,'address':{'@type':'PostalAddress','addressLocality':'San Diego','addressRegion':'CA','addressCountry':'US'},'areaServed':[{'@type':'AdministrativeArea','name':'San Diego County'},{'@type':'Country','name':'United States'},{'@type':'Country','name':'Canada'},{'@type':'Country','name':'Mexico'}],'serviceType':['Managed IT Support','Microsoft 365 Administration','Network Services','Cybersecurity Basics','Compliance Readiness']}
     manifest='/site-365.webmanifest' if product else '/site.webmanifest?v=20260907-branding'
     icon='/assets/brand/8w365/favicon-32x32.png?v=73d0cb4d' if product else '/assets/brand/corporate/8westit-square-20260907.png'
     extra_css=url('app-pages.css') if product else url('central.css')
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="theme-color" content="#07172b"><meta name="google-site-verification" content="W77Vf4sLzboqGHIn2HCyINqq4IM2fahChsLFxmsAo6I">
 <link rel="canonical" href="{BASE}{route}"><link rel="icon" href="{icon}" type="image/png"><link rel="apple-touch-icon" href="{icon}"><link rel="manifest" href="{manifest}">
-<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:site_name" content="{'8 West IT 365' if product else '8 West IT, LLC'}"><meta property="og:url" content="{BASE}{route}"><meta property="og:image" content="{BASE}{url(og)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}{url(og)}">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:site_name" content="{'8 West IT 365' if product else '8 West IT, LLC'}"><meta property="og:url" content="{BASE}{route}"><meta property="og:image" content="{BASE}{url(og)}"><meta property="og:image:width" content="{1200 if product else 1254}"><meta property="og:image:height" content="{630 if product else 1254}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}{url(og)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="{url('automation.css')}"><link rel="stylesheet" href="{extra_css}">
 <script type="application/ld+json">{js(schema)}</script>{f'<script type="application/ld+json">{js(faq_schema(data["faqs"]))}</script>' if product else ''}
@@ -207,24 +207,22 @@ def build():
     road=next((ROOT/'assets/automation').glob('coastal-road-*.webp')).relative_to(ROOT).as_posix()
     outputs['index.html']=shell(home(data,road),False,data)
     outputs['8-west-it-365/index.html']=shell(product(data,road,apps),True,data)
-    outputs['central/index.html']=central_template('central-page.html',road)
+    # Overwrite the old public page even on deployments seeded from a prior release.
+    # Historical Central templates/assets remain internal source history.
+    outputs['central/index.html']=(SOURCE/'retired-page.html').read_text(encoding='utf-8')
     outputs['plenipo/index.html']=plenipo_template('plenipo-page.html')
     for slug,app in apps.items():outputs[slug+'/index.html']=app_page(slug,app,apps)
     outputs['index.html']=outputs['index.html'].replace('</head>',f'<link rel="stylesheet" href="{url("plenipo.css")}"></head>')
     outputs['index.html']=outputs['index.html'].replace('<section class="au-contact au-section" id="contact">',plenipo_template('plenipo-feature.html')+'<section class="au-contact au-section" id="contact">')
     outputs['index.html']=outputs['index.html'].replace('<a href="/services.html">Services</a>','<a href="/plenipo/">Plenipo</a><a href="/services.html">Services</a>')
-    # The customer trial replaces the homepage Central preview promotion.
-    # Central's existing page and the distinct MSP offering remain independent.
-    outputs['8-west-it-365/index.html']=outputs['8-west-it-365/index.html'].replace('<a href="/services.html">Services</a>','<a href="/central/">Central</a><a href="/services.html">Services</a>')
     outputs['index.html']=outputs['index.html'].replace(header(),signup_header())
     outputs['index.html']=outputs['index.html'].replace(link('Find your IT fit','#services'),link('Free Trial','/start-here/'))
     outputs['index.html']=outputs['index.html'].replace('Your business moves.<br>Your IT should keep up.','Life keeps moving.<br>Let’s care for your PCs.')
-    outputs['index.html']=outputs['index.html'].replace('Managed IT, Microsoft 365, and security, powered by connected tools and Westy AI. Expert support for businesses worldwide.','Westy AI computer care and licensed Windows protection for small businesses and families. Seven free days to get started.')
+    outputs['index.html']=outputs['index.html'].replace('<h1>Life keeps moving.', '<p class="au-hero-note">Veteran-owned · Based in San Diego / East County · Serving North America</p><h1>Life keeps moving.')
+    outputs['index.html']=outputs['index.html'].replace('Managed IT, Microsoft 365, and security, powered by connected tools and Westy AI. Expert support for businesses worldwide.','Westy is our AI computer-care assistant. It helps you understand PC problems and take steps to keep your computers updated, secure and running. For small businesses and families across the United States, Canada and Mexico.')
     outputs['index.html']=outputs['index.html'].replace(link('See how we help','#how','au-button au-outline-light'),link('Compare plans','#packages','au-button au-outline-light'))
     outputs['index.html']=outputs['index.html'].replace(link('Compare plans','#packages','au-button au-outline-light')+'</div>',link('Compare plans','#packages','au-button au-outline-light')+'</div><p class="au-hero-note">Payment method required. First bill on day 8 unless canceled.</p>')
     outputs['index.html']=outputs['index.html'].replace('Westy welcoming your team','Westy welcoming your business and family')
-    outputs['index.html']=outputs['index.html'].replace('Worldwide Managed IT Support | 8 West IT, LLC','AI Computer Care for Small Businesses & Families | 8 West IT, LLC')
-    outputs['index.html']=outputs['index.html'].replace('Managed IT support for small and midsize businesses worldwide. Connected monitoring, Microsoft 365, security and a team that follows through.','Westy AI computer care and licensed Windows protection for small businesses and families. Compare plans and start a seven-day free trial with a payment method at signup.')
     outputs['index.html']=outputs['index.html'].replace('<section class="au-section" id="services">',customer_template('customer-packages.html')+customer_template('customer-faq.html')+'<section class="au-section" id="services">')
     outputs['index.html']=outputs['index.html'].replace('<h2>What would you like to simplify?</h2>','<p class="signup-eyebrow">Separate managed business services</p><h2>Need a human support team?</h2><p>Managed IT, Microsoft 365 administration and security services are arranged separately from Small Business Essentials and FamilyCare.</p>')
     outputs['index.html']=outputs['index.html'].replace('</head>',f'<link rel="stylesheet" href="{url("signup.css")}"></head>')

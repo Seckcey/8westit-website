@@ -25,9 +25,11 @@ Companion implementation or public "v2.0 live" badge.
 - Home and pricing introduce Small Business Essentials and FamilyCare. Package
   choices lead to `/business-signup/` or `/family-signup/`, then the matching
   ID-owned offer selection. No website account or payment form is introduced.
-- Central is removed from the customer top navigation and homepage promotion.
-  Its old static page remains unchanged; FamilyCare is a website customer offer,
-  not a claim that the Central application is live.
+- Central is removed from public marketing navigation and the sitemap. Its former
+  public route redirects to the homepage, with a generated noindex retirement
+  notice replacing the old page in copied releases. Historical internal source,
+  legal records and backend account compatibility remain intact. FamilyCare is
+  a website customer offer, not a claim that the Central application is live.
 - Managed services, MSP technician plans, Plenipo and other product routes remain
   separate. The four existing MSP prices and signup plan parameters are unchanged.
 - All five customer-page footers explicitly label Customer sign in (the existing
@@ -35,6 +37,29 @@ Companion implementation or public "v2.0 live" badge.
   those same labels and destinations; no authentication behavior changes.
 
 ## Approved commercial copy
+
+### October 22 identity and service-area correction
+
+The homepage now identifies 8 West IT as veteran-owned, based in San Diego /
+East County and serving North America. Homepage, services and service-area
+metadata and ProfessionalService JSON-LD identify San Diego County plus the
+United States, Canada and Mexico. The homepage social preview uses the existing
+corporate mark instead of the old image containing “Worldwide.” Westy's plain
+description explains AI assistance with PC problems; connected actions still
+require setup and supported tools, and licensed protection requires installation
+and activation. Prices, trial terms and ID offer links are unchanged.
+
+These are source changes under the existing `deploy/PUBLICATION_HOLD`, not proof
+of publication or backend readiness. The accepted ID technical lead owns the
+live-to-default-branch source reconciliation and release decision. Exact private
+tracker wording remains a separate pending owner input; the title here implements
+the direct human location request and is not claimed as a recovered tracker title.
+
+Validation: generator check, 25-page structure/link validator, location/schema/meta
+consistency, and desktop/mobile homepage render at 1440/390 pixels (no horizontal
+overflow). Existing privacy and signup tests pass on Windows; the inquiry Unix
+permission test requires Linux and passed all 54 PHP checks in an isolated,
+network-disabled Coastline container. PR Linux CI is the full-suite gate.
 
 | Plan | Monthly USD terms | Accounts and supported PCs |
 |---|---|---|

@@ -10,7 +10,7 @@ until the matching ID signup and licensed service delivery are verified. See
 | `/` | Small businesses and families | Introduce Westy AI computer care and supported Windows protection |
 | `/start-here/` | Small businesses and families | Free Trial plan comparison; retains the existing inbound URL |
 | `/business-signup/`, `/family-signup/` | Employees or households | Explain the selected package and link to the matching ID selection |
-| `/services.html`, `/service-area.html` | Small and medium-sized businesses worldwide | Managed IT support details and worldwide remote coverage |
+| `/services.html`, `/service-area.html` | Small and medium-sized businesses in North America | San Diego County roots and remote coverage across the United States, Canada and Mexico |
 | `/8-west-it-365/` | MSP owners and IT support businesses | Sell **8 West IT 365**, the suite built and used inside the 8 West IT MSP |
 | `/pricing.html` | Customers and MSPs | Customer plans first, distinct MSP technician plans at `#msp-plans` |
 | `/trail/` | MSP owners and technicians | Playable product tour that connects the 8 West Trail to the real workflow |
@@ -33,8 +33,8 @@ family-signup/      FamilyCare 2-PC and 5-PC introductions
 8-west-it-365/      8 West IT 365 — the MSP/IT support business product page
 trail/index.html    The 8 West Trail campaign landing page
 pricing.html        Customer pricing and separate MSP technician plans
-services.html       Worldwide managed IT services
-service-area.html   Worldwide remote support and service planning
+services.html       San Diego-based managed IT services across North America
+service-area.html   San Diego County and North American remote support and service planning
 signin.html         Static app launcher for existing tenants
 privacy.html        Privacy notice
 404.html
@@ -49,7 +49,7 @@ tests/              Privacy, sign-up link and contact-form tests; run in CI
 
 ## Working on it
 
-The homepage, customer trial, pricing, IT 365, Central and Plenipo pages are generated from
+The homepage, customer trial, pricing, IT 365, retired-page notice and Plenipo pages are generated from
 `tools/build-automation.py` and `tools/automation/`. Edit their source templates,
 then run `python tools/build-automation.py` and its `--check` mode.
 `automation-data.js` holds only public synthetic examples; never put customer or

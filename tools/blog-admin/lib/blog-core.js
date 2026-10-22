@@ -732,7 +732,6 @@ function renderSitemap(publicPosts) {
       { loc: '/cloudline/', priority: '0.7', changefreq: 'monthly' },
       { loc: '/control-panel/', priority: '0.7', changefreq: 'monthly' },
     { loc: '/plenipo/', priority: '0.8', changefreq: 'monthly' },
-    { loc: '/central/', priority: '0.9', changefreq: 'monthly' },
     { loc: '/', priority: '1.0', changefreq: 'weekly' },
     { loc: '/8-west-it-365/', priority: '0.9', changefreq: 'weekly' },
     { loc: '/trail/', priority: '0.8', changefreq: 'monthly' },
