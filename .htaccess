@@ -21,6 +21,9 @@ DirectoryIndex index.html
   # their attribution intact.
   RewriteRule ^365/?$ /8-west-it-365/ [R=301,L]
 
+  # Retired product marketing, including old deep links and index.html.
+  RewriteRule ^central(/.*)?$ / [R=301,L,NC]
+
   # Defense-in-depth: local tooling and app workspaces should never be public.
   RewriteRule ^(tools|web_app|ops|docs|tests|private)(/|$) - [R=404,L]
 

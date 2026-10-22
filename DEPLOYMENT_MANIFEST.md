@@ -55,9 +55,10 @@ with `assets/brand/corporate/8westit-horizontal-transparent-20260909.png` as its
 retired small `IT 365` badge treatment beside the corporate logo.
 
 The previous worldwide audience update used `assets/westy/2026/world-connected-a34742c0.webp`.
-That asset remains available for rollback continuity. Home and 365 retain separate
-1200 x 630 social cards: `assets/og/8westit-worldwide-87062a3e.jpg` and
-`assets/og/8westit-365-worldwide-88e1f5e5.jpg`. Keep their content-stamped URLs.
+That asset remains available for rollback continuity. The homepage uses the existing
+1254 x 1254 corporate square mark for social previews; its former worldwide card
+is retained only for rollback continuity. The MSP product retains its separate
+1200 x 630 `assets/og/8westit-365-worldwide-88e1f5e5.jpg` card.
 The older coastal assets remain available to existing pages and rollback releases.
 
 The September 18 automation refresh uses the supplied corporate and product marks
