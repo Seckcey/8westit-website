@@ -55,11 +55,20 @@ live-to-default-branch source reconciliation and release decision. Exact private
 tracker wording remains a separate pending owner input; the title here implements
 the direct human location request and is not claimed as a recovered tracker title.
 
+Read-only release comparison on October 22 found all 177 public files selected
+by `PUBLIC_PATHS` at main `e5bf755` present on the live server: 98 were byte-equal
+and 79 differed only in CRLF/LF line endings. No other public content difference
+was found, including in the existing trial pages. The retained `REVISION` label
+`301ee985` therefore does not identify those public bytes. This comparison does
+not cover private inquiry code, runtime configuration or working signup/payment
+behavior, and does not release the publication hold.
+
 Validation: generator check, 25-page structure/link validator, location/schema/meta
 consistency, and desktop/mobile homepage render at 1440/390 pixels (no horizontal
 overflow). Existing privacy and signup tests pass on Windows; the inquiry Unix
 permission test requires Linux and passed all 54 PHP checks in an isolated,
-network-disabled Coastline container. PR Linux CI is the full-suite gate.
+network-disabled Coastline container. The same Windows permission assertion also
+fails on unchanged `e5bf755`. PR Linux CI is the full-suite gate.
 
 | Plan | Monthly USD terms | Accounts and supported PCs |
 |---|---|---|
