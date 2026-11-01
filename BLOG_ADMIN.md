@@ -144,3 +144,10 @@ owns them (its `FRAME` table and `site_header()` / `site_footer()`) and writes
 To change the site nav, change the generator, run `python tools/build-automation.py`,
 then `Generate Static Site`. `python tools/build-automation.py --check` fails with
 "blog chrome is stale: run the blog tool" until the blog carries the current chrome.
+The same holds for `tools/site-frame/head.html` (the Inter preload and `/site.css`, which must
+stay the last stylesheet on every blog page).
+
+After a run made only to refresh the chrome, keep the commit to the chrome: the tool also
+rewrites `sitemap.xml` (it reformats the hand-compacted entries and bumps `lastmod`) and the
+timestamp in `blog/.generated-posts.json`. If no post changed, restore both with
+`git checkout -- sitemap.xml blog/.generated-posts.json` before committing.

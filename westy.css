@@ -132,35 +132,6 @@
 .wy-mobile-label {
   display:none
 }
-.westy-site .wy-header {
-  height:84px;
-  min-height:84px;
-  background:#031127f5;
-  backdrop-filter:blur(12px)
-}
-.wy-nav {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:24px;
-  min-height:84px
-}
-.wy-header .brand img {
-  width:225px;
-  height:60px
-}
-.wy-header .site-nav {
-  font-size:14px;
-  gap:26px
-}
-.wy-header .site-nav a {
-  white-space:nowrap
-}
-.wy-header .site-nav .wy-button {
-  padding:11px 17px;
-  min-height:46px;
-  font-size:14px
-}
 .westy-site .wy-hero {
   display:block;
   min-height:640px;
@@ -632,38 +603,6 @@
 .wy-bridge img {
   width:180px;
   height:auto
-}
-.wy-footer {
-  padding:33px 0;
-  background:#020e20;
-  border:0
-}
-.wy-footer-inner {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:30px;
-  color:#c2d1e6
-}
-.wy-footer img {
-  width:175px;
-  height:auto
-}
-.wy-footer nav {
-  display:flex;
-  gap:24px;
-  flex-wrap:wrap
-}
-.wy-footer nav a {
-  font-size:13px;
-  text-decoration:none
-}
-.wy-footer nav a:hover {
-  text-decoration:underline
-}
-.wy-footer small {
-  font-size:11px;
-  white-space:nowrap
 }
 .wy-demo {
   background:var(--wy-cream);
@@ -1179,12 +1118,6 @@
   }
 }
 @media(max-width:1150px) {
-  .wy-header .site-nav {
-    gap:17px
-  }
-  .wy-header .brand img {
-    width:195px
-  }
   .wy-hero-layout {
     gap:10px;
     min-height:595px
@@ -1226,25 +1159,8 @@
   .wy-plan h3 {
     font-size:16px
   }
-  .wy-footer-inner {
-    flex-wrap:wrap
-  }
-  .wy-footer small {
-    margin-left:auto
-  }
 }
 @media(max-width:900px) {
-  .wy-header .site-nav {
-    gap:13px;
-    font-size:12px
-  }
-  .wy-header .brand img {
-    width:175px
-  }
-  .wy-header .site-nav .wy-button {
-    font-size:12px;
-    padding:10px 12px
-  }
   .wy-hero-copy h1 {
     font-size:56px
   }
@@ -1334,12 +1250,6 @@
   .wy-bridge img {
     display:none
   }
-  .wy-footer-inner {
-    justify-content:center
-  }
-  .wy-footer small {
-    margin-left:0
-  }
   .wy-trail>.wy-shell {
     gap:30px
   }
@@ -1350,45 +1260,6 @@
 @media(max-width:700px) {
   .westy-site {
     --header-height:70px
-  }
-  .westy-site .wy-header {
-    height:70px;
-    min-height:70px
-  }
-  .wy-nav {
-    min-height:70px
-  }
-  .wy-header .brand img {
-    width:182px;
-    height:auto
-  }
-  .wy-header .nav-toggle {
-    display:block
-  }
-  .wy-header .site-nav {
-    position:absolute;
-    top:69px;
-    left:0;
-    right:0;
-    display:none;
-    flex-direction:column;
-    align-items:stretch;
-    gap:4px;
-    padding:20px 24px 25px;
-    background:#05172e;
-    border-bottom:1px solid #46617d;
-    box-shadow:0 15px 25px #0005;
-    font-size:16px
-  }
-  .wy-header .site-nav.is-open {
-    display:flex
-  }
-  .wy-header .site-nav a {
-    padding:11px 8px
-  }
-  .wy-header .site-nav .wy-button {
-    margin-top:5px;
-    font-size:15px
   }
   .westy-site section[id] {
     scroll-margin-top:0
@@ -1584,22 +1455,6 @@
   .wy-bridge .wy-text-link {
     margin-top:14px;
     font-size:15px
-  }
-  .wy-footer-inner {
-    gap:22px
-  }
-  .wy-footer nav {
-    justify-content:center;
-    gap:17px;
-    font-size:12px
-  }
-  .wy-footer img {
-    width:165px
-  }
-  .wy-footer small {
-    display:block;
-    width:100%;
-    text-align:center
   }
   .wy-demo h2 {
     text-align:left

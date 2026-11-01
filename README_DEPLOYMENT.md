@@ -21,7 +21,10 @@ The upload list is `PUBLIC_PATHS` in `deploy/deploy.sh`; nothing outside it ever
 ## Shared page frame (site.css, Inter, markers and partials)
 
 - **`site.css`** (repo root) holds the self-hosted Inter `@font-face`, the shared colour and type
-  tokens, the focus rings and the shared button rules. It is the last stylesheet on every page
+  tokens, the focus rings, the shared button rules and every shared component: the one header
+  and footer (`sf-` classes), the plan picks (`.sf-picks`, which switch to a compact tile by
+  container query when the group is 440px or narrower), the approved terms and identity lines,
+  the analytics prompt bar and the services "two ways" block. It is the last stylesheet on every page
   except the retired `/central/` notice, so it wins over the older stylesheets. Like `styles.css`
   it has no `?v=` stamp: `.htaccess` serves CSS with `no-cache`, so a CSS edit rewrites no page.
   It ships through `PUBLIC_PATHS`.
@@ -37,7 +40,8 @@ The upload list is `PUBLIC_PATHS` in `deploy/deploy.sh`; nothing outside it ever
   preload and `/site.css`, and stops if any stylesheet would follow `/site.css`.
 - **Hand-written pages** (services, service-area, privacy, 404, signin and `trail/index.html`)
   carry `<!-- sf:head --><!-- /sf:head -->` just before `</head>`, and `sf:header` and `sf:footer`
-  regions where their header and footer go. The generator owns everything between the markers and
+  regions where their header and footer go (services.html also has an `sf:paths` region, filled
+  with the managed-services and plan-picks block). The generator owns everything between the markers and
   rewrites it on every run; edit the rest of each page by hand as before and keep the markers in
   place. Change the header and footer in the generator (`FRAME`, `site_header()`, `site_footer()`).
 - **Blog:** the generator also writes `tools/site-frame/{head,header,footer}.html` (`tools/` never

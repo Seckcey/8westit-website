@@ -24,6 +24,12 @@ Graph image (`assets/og/`), the content-hashed Trail campaign art
 `assets/westy/2026/`. The redesigned pages do not display the stale static
 Founding Crew count. `assets/founding.json` remains a legacy asset.
 
+`assets/fonts/` holds the self-hosted Inter variable font
+(`inter-latin-wght-normal-<sha256[:8]>.woff2`, served as `font/woff2` with a one-year immutable
+cache) and its licence, `OFL-Inter.txt`. Every page loads it through the root `site.css`, which is
+in `PUBLIC_PATHS` beside `styles.css`. Never overwrite the font file: a new font gets a new hashed
+name (see `README_DEPLOYMENT.md`, "Shared page frame").
+
 The seven app discovery pages use the reviewed, content-hashed logo copies in
 `assets/brand/apps/`. These are public marketing pages; application source,
 credentials, internal operations, and private repository contents are not part

@@ -60,10 +60,6 @@ body {
   overflow-x: hidden;
 }
 
-body.nav-open {
-  overflow: hidden;
-}
-
 img {
   display: block;
   max-width: 100%;
@@ -124,87 +120,6 @@ p {
 .site-header.is-scrolled {
   background: rgba(3, 16, 34, 0.92);
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
-}
-
-.nav-shell {
-  min-height: var(--header-height);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  flex: 0 0 auto;
-  text-decoration: none;
-}
-
-.brand img {
-  width: 220px;
-  height: auto;
-}
-
-.site-nav {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 18px;
-  font-size: 0.95rem;
-  font-weight: 700;
-}
-
-.site-nav a {
-  color: var(--muted-strong);
-  text-decoration: none;
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.site-nav a:hover,
-.site-nav a:focus {
-  color: var(--white);
-}
-
-.nav-cta {
-  padding: 11px 18px;
-  border-radius: 999px;
-  color: var(--navy-950) !important;
-  background: linear-gradient(135deg, var(--cyan-300), var(--blue-400));
-  box-shadow: 0 12px 30px rgba(45, 140, 255, 0.26);
-}
-
-.nav-toggle {
-  display: none;
-  width: 46px;
-  height: 46px;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.075);
-  cursor: pointer;
-}
-
-.nav-toggle span {
-  display: block;
-  width: 21px;
-  height: 2px;
-  margin: 5px auto;
-  background: var(--white);
-  border-radius: 999px;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-.nav-toggle[aria-expanded="true"] span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-
-.nav-toggle[aria-expanded="true"] span:nth-child(2) {
-  opacity: 0;
-}
-
-.nav-toggle[aria-expanded="true"] span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
 }
 
 .hero {
@@ -599,38 +514,6 @@ h3 {
   border-top: 1px solid var(--border);
 }
 
-.footer-grid {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 26px;
-}
-
-.footer-grid img {
-  width: 210px;
-  height: auto;
-}
-
-.footer-grid p {
-  margin: 0;
-  text-align: right;
-}
-
-.footer-grid p + p {
-  margin-top: 6px;
-}
-
-.footer-grid a {
-  color: var(--muted-strong);
-  text-decoration: none;
-}
-
-.footer-grid a:hover,
-.footer-grid a:focus {
-  color: var(--white);
-  text-decoration: underline;
-}
-
 /* Corporate homepage ---------------------------------------------------- */
 
 .business-hero h1 {
@@ -882,14 +765,6 @@ h3 {
 }
 
 @media (max-width: 1080px) {
-  .site-nav {
-    gap: 12px;
-    font-size: 0.9rem;
-  }
-
-  .brand img {
-    width: 190px;
-  }
 
   .hero-grid,
   .split-grid,
@@ -940,53 +815,6 @@ h3 {
 
   .site-header {
     min-height: var(--header-height);
-  }
-
-  .nav-shell {
-    min-height: var(--header-height);
-  }
-
-  .brand img {
-    width: 174px;
-  }
-
-  .nav-toggle {
-    display: block;
-  }
-
-  .site-nav {
-    position: fixed;
-    top: var(--header-height);
-    left: 16px;
-    right: 16px;
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    background: rgba(3, 16, 34, 0.96);
-    box-shadow: var(--shadow);
-  }
-
-  .site-nav.is-open {
-    display: flex;
-  }
-
-  .site-nav a {
-    padding: 14px 16px;
-    border-radius: 14px;
-  }
-
-  .site-nav a:hover,
-  .site-nav a:focus {
-    background: rgba(255, 255, 255, 0.08);
-  }
-
-  .nav-cta {
-    margin-top: 8px;
-    text-align: center;
   }
 
   .section-pad {
@@ -1040,15 +868,6 @@ h3 {
     width: 42px;
     height: 42px;
   }
-
-  .footer-grid {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .footer-grid p {
-    text-align: left;
-  }
 }
 
 @media (max-width: 520px) {
@@ -1095,32 +914,9 @@ h3 {
   }
 }
 /* Phase 7 support portal nav styling */
-.site-nav .nav-login {
-  padding: 9px 15px;
-  border: 1px solid rgba(125, 220, 255, 0.42);
-  border-radius: 999px;
-  color: var(--white);
-  background: rgba(125, 220, 255, 0.09);
-  box-shadow: 0 10px 24px rgba(45, 140, 255, 0.12);
-}
-
-.site-nav .nav-login:hover,
-.site-nav .nav-login:focus {
-  color: var(--white);
-  border-color: rgba(125, 220, 255, 0.82);
-  background: rgba(125, 220, 255, 0.16);
-  box-shadow: 0 14px 30px rgba(45, 140, 255, 0.2);
-}
 
 .milepost-actions {
   margin-top: 28px;
-}
-
-@media (max-width: 820px) {
-  .site-nav .nav-login {
-    text-align: center;
-    margin-top: 8px;
-  }
 }
 /* End Phase 7 support portal nav styling */
 
@@ -3117,18 +2913,6 @@ h3 {
    unrelated product, service, or blog surfaces.
    ========================================================================== */
 
-.site-nav .nav-trail-link[aria-current="page"] {
-  color: var(--white);
-  box-shadow: inset 0 -2px 0 var(--cyan-300);
-}
-
-.trail-mobile-play {
-  display: none;
-  color: var(--cyan-300);
-  font-weight: 900;
-  text-decoration: none;
-}
-
 .trail-home-section {
   position: relative;
   overflow: hidden;
@@ -3744,14 +3528,6 @@ h3 {
 }
 
 @media (max-width: 1180px) {
-  .trail-nav-enabled .site-nav {
-    gap: 12px;
-    font-size: 0.88rem;
-  }
-
-  .trail-nav-enabled .brand img {
-    width: 185px;
-  }
 
   .trail-home-grid {
     grid-template-columns: minmax(0, 0.78fr) minmax(520px, 1.22fr);
@@ -3776,55 +3552,6 @@ h3 {
 @media (max-width: 980px) {
   .trail-nav-enabled {
     --header-height: 76px;
-  }
-
-  .trail-nav-enabled .nav-toggle {
-    display: block;
-  }
-
-  .trail-nav-enabled .trail-mobile-play {
-    display: inline-flex;
-    margin-left: auto;
-  }
-
-  .trail-nav-enabled .site-nav {
-    position: fixed;
-    top: var(--header-height);
-    right: 16px;
-    left: 16px;
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    background: rgba(3, 16, 34, 0.98);
-    box-shadow: var(--shadow);
-  }
-
-  .trail-nav-enabled .site-nav.is-open {
-    display: flex;
-  }
-
-  .trail-nav-enabled .site-nav a {
-    padding: 13px 16px;
-    border-radius: 14px;
-  }
-
-  .trail-nav-enabled .site-nav a:hover,
-  .trail-nav-enabled .site-nav a:focus {
-    background: rgba(255, 255, 255, 0.08);
-  }
-
-  .trail-nav-enabled .site-nav .nav-login,
-  .trail-nav-enabled .site-nav .nav-cta {
-    margin-top: 8px;
-    text-align: center;
-  }
-
-  .trail-nav-enabled .site-nav .nav-trail-link[aria-current="page"] {
-    box-shadow: inset 3px 0 0 var(--cyan-300);
   }
 
   .trail-home-grid,
@@ -3975,9 +3702,6 @@ h3 {
 }
 
 @media (max-width: 420px) {
-  .trail-nav-enabled .brand img {
-    width: 150px;
-  }
 
   .trail-home-section.section-pad {
     padding-top: 66px;
