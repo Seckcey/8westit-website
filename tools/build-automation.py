@@ -41,6 +41,21 @@ def arrow():return '<svg class="au-icon" viewBox="0 0 24 24" fill="none" stroke=
 def mark():return f'<picture><source srcset="/{BRAND}" type="image/webp"><img src="/{FALLBACK}" alt="8 West IT, LLC" width="1726" height="594"></picture>'
 def image(path,alt='',cls='',width=1254,height=1254,eager=False):return f'<img class="{cls}" src="/{path}" alt="{esc(alt)}" width="{width}" height="{height}" loading="{"eager" if eager else "lazy"}" decoding="async">'
 def link(label,href,style='au-button',attrs=''):return f'<a class="{style}" href="{href}" {attrs}>{label}{arrow()}</a>'
+# Every exact-string edit states how many matches it expects, so a search string
+# that drifts out of step with its source stops the build instead of silently
+# changing nothing.
+def patch(source, old, new, n=1):
+    found = source.count(old)
+    if found != n: raise SystemExit(f'patch: expected {n} match(es) of {old[:70]!r}, found {found}')
+    return source.replace(old, new)
+def rsub(pattern, repl, source, n, flags=0):
+    result, found = re.subn(pattern, repl, source, flags=flags)
+    if found != n: raise SystemExit(f'rsub: expected {n} match(es) of {pattern[:70]!r}, found {found}')
+    return result
+def finalize(name, html):
+    if '@@' in html: raise SystemExit(f'{name}: unresolved @@ token')
+    if html.count('</head>') != 1: raise SystemExit(f'{name}: expected one </head>')
+    return html
 def central_template(name, road=''):
     values={'ARROW':arrow(), 'DARK':url('assets/brand/central/central-on-dark.png'),
       'LIGHT':url('assets/brand/central/central-on-light.png'), 'SQUARE':url('assets/brand/central/central-logo-square-20260923.png'),
@@ -61,8 +76,8 @@ def plenipo_template(name):
     values={'ARROW':arrow(), 'SQUARE':url('assets/brand/plenipo/plenipo-square-on-light.png'),
       'DARK':url('assets/brand/plenipo/plenipo-horizontal-on-dark.png'),
       'AUTOCSS':url('automation.css'), 'PLENIPOCSS':url('plenipo.css'), 'SCRIPT':url('script.js'),
-      'HEADER':header().replace('href="#contact"','href="/#contact"'),
-      'FOOTER':footer().replace('<a href="/services.html">Services</a>','<a href="/plenipo/">Plenipo</a><a href="/services.html">Services</a>')}
+      'HEADER':patch(header(),'href="#contact"','href="/#contact"'),
+      'FOOTER':patch(footer(),'<a href="/services.html">Services</a>','<a href="/plenipo/">Plenipo</a><a href="/services.html">Services</a>')}
     source=(SOURCE/name).read_text(encoding='utf-8')
     for key,value in values.items():source=source.replace('@@'+key+'@@',value)
     return source
@@ -85,8 +100,8 @@ def app_page(slug,app,apps):
       {'@type':'ListItem','position':2,'name':'8 West IT 365','item':BASE+PRODUCT},
       {'@type':'ListItem','position':3,'name':app['name'],'item':BASE+route}]}
     capabilities=''.join(f'<article><span class="ad-card-number">0{i}</span><h3>{esc(heading)}</h3><p>{esc(copy)}</p></article>' for i,(heading,copy) in enumerate(app['capabilities'],1))
-    header_html=header(True).replace('href="#contact"','href="/8-west-it-365/#contact"')
-    footer_html=footer().replace('<a href="/pricing.html">Pricing</a>','<a href="/8-west-it-365/#app-directory">Explore apps</a><a href="/pricing.html">Pricing</a>')
+    header_html=patch(header(True),'href="#contact"','href="/8-west-it-365/#contact"')
+    footer_html=patch(footer(),'<a href="/pricing.html">Pricing</a>','<a href="/8-west-it-365/#app-directory">Explore apps</a><a href="/pricing.html">Pricing</a>')
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="theme-color" content="#07172b"><link rel="canonical" href="{BASE}{route}">
 <link rel="icon" href="/assets/brand/corporate/8westit-square-20260907.png" type="image/png"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:site_name" content="8 West IT"><meta property="og:url" content="{BASE}{route}"><meta property="og:image" content="{image_url}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{image_url}">
@@ -104,7 +119,7 @@ def app_page(slug,app,apps):
 def faq_schema(faqs):return {'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':f['question'],'acceptedAnswer':{'@type':'Answer','text':f['answer']}} for f in faqs]}
 def faqs_html(faqs):return ''.join(f'<details><summary>{esc(f["question"])}<span aria-hidden="true"></span></summary><p>{esc(f["answer"])}</p></details>' for f in faqs)
 def software():return {'@context':'https://schema.org','@type':'SoftwareApplication','name':'8 West IT 365','slogan':'Work where life takes you.','applicationCategory':'BusinessApplication','operatingSystem':'Web','url':BASE+PRODUCT,'description':'Connected monitoring, support, billing, knowledge and identity for MSPs, with approval-based automation in a controlled internal pilot.','publisher':{'@type':'Organization','name':'8 West IT, LLC','url':BASE+'/'},'offers':{'@type':'AggregateOffer','priceCurrency':'USD','lowPrice':'39','highPrice':'119','offerCount':'4','unitText':'per technician per month'}}
-def shell(body,product,data):
+def shell(body,product,data,extra_head=''):
     title='8 West IT 365 | Connected MSP Tools & Controlled Automation' if product else 'Veteran-Owned IT Support in San Diego | 8 West IT'
     description=('Explore connected MSP tools, Westy AI and approval-based automation. Try interactive examples, understand the internal pilot, and plan your next step.' if product else 'Veteran-owned and based in San Diego / East County. IT support and AI computer care for small businesses and families across the United States, Canada and Mexico.')
     route=PRODUCT if product else '/'
@@ -113,6 +128,8 @@ def shell(body,product,data):
     manifest='/site-365.webmanifest' if product else '/site.webmanifest?v=20260907-branding'
     icon='/assets/brand/8w365/favicon-32x32.png?v=73d0cb4d' if product else '/assets/brand/corporate/8westit-square-20260907.png'
     extra_css=url('app-pages.css') if product else url('central.css')
+    header_html=header(True) if product else signup_header()
+    footer_html=footer() if product else customer_signin_links(patch(footer(),'<a href="/services.html">Services</a>','<a href="/plenipo/">Plenipo</a><a href="/services.html">Services</a>'))
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="theme-color" content="#07172b"><meta name="google-site-verification" content="W77Vf4sLzboqGHIn2HCyINqq4IM2fahChsLFxmsAo6I">
 <link rel="canonical" href="{BASE}{route}"><link rel="icon" href="{icon}" type="image/png"><link rel="apple-touch-icon" href="{icon}"><link rel="manifest" href="{manifest}">
@@ -120,7 +137,7 @@ def shell(body,product,data):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="{url('automation.css')}"><link rel="stylesheet" href="{extra_css}">
 <script type="application/ld+json">{js(schema)}</script>{f'<script type="application/ld+json">{js(faq_schema(data["faqs"]))}</script>' if product else ''}
-</head><body class="{'product-landing' if product else 'business-home'} westy-site automation-site">{header(product)}<main id="main" tabindex="-1">{body}</main>{footer()}
+{extra_head}</head><body class="{'product-landing' if product else 'business-home'} westy-site automation-site">{header_html}<main id="main" tabindex="-1">{body}</main>{footer_html}
 <script src="{url('script.js')}" defer></script><script src="{url('westy.js')}" defer></script><script src="/analytics.js" defer></script>{f'<script src="{url("automation-data.js")}" defer></script>' if product else ''}<script src="{url('automation.js')}" defer></script></body></html>\n'''
 def contact(product=False):
     form=(SOURCE/('walkthrough-form.html' if product else 'consultation-form.html')).read_text(encoding='utf-8')
@@ -129,11 +146,12 @@ def home(data,road):
     services=[('support','Everyday IT support','A calmer working day.','A clear place to ask for help, visibility into your systems, and a team that follows through.','Explore managed IT','/services.html'),('microsoft','Microsoft 365','Keep your people connected.','Email, Teams, SharePoint and OneDrive, configured around the way your people work. Our team reviews access and changes with you.','Explore Microsoft 365 support','/services.html#microsoft-365'),('security','Security & recovery','Prepare for the unexpected.','Practical account and device protection, backup planning, and recovery conversations grounded in your business needs.','Explore security support','/services.html#security')]
     tabs=''.join(f'<button role="tab" type="button" id="fit-{key}" data-fit="{key}" aria-controls="fit-panel-{key}" aria-selected="{str(i==0).lower()}">{name}</button>' for i,(key,name,*_) in enumerate(services))
     panels=''.join(f'<div role="tabpanel" data-fit-panel id="fit-panel-{key}" aria-labelledby="fit-{key}"><h3>{headline}</h3><p>{copy}</p>{link(label,dest,"au-text-link")}</div>' for key,name,headline,copy,label,dest in services)
-    return f'''<section class="au-hero au-home-hero"><img class="au-scene" src="/{road}" alt="" width="1915" height="821" fetchpriority="high"><div class="au-shell au-home-hero-layout"><div><h1>Your business moves.<br>Your IT should keep up.</h1><p class="au-lead">Managed IT, Microsoft 365, and security, powered by connected tools and Westy AI. Expert support for businesses worldwide.</p><div class="au-actions">{link('Find your IT fit','#services')}{link('See how we help','#how','au-button au-outline-light')}</div></div><div class="au-home-art">{image(WAVE,'Westy welcoming your team','au-hero-mascot',eager=True)}<div class="au-service-orbit" aria-label="Illustrative service journey"><span>Monitor</span><span>Review</span><span>Resolve</span><small>Illustrative service journey</small></div></div></div></section>
-<section class="au-section" id="services"><div class="au-shell" data-service-fit><h2>What would you like to simplify?</h2><div class="au-tabs au-fit-tabs" role="tablist" aria-label="Choose a service">{tabs}</div><div class="au-fit-layout"><div>{panels}</div><div class="au-fit-choice"><span>Your selection</span><strong data-fit-selection>Everyday IT support</strong><p>We’ll help you shape a support plan around your team.</p></div></div><noscript><p>All three service areas are shown above.</p></noscript></div></section>
+    band=f'<section class="signup-band"><div class="au-shell"><div><h2>Find your everyday peace of mind.</h2><p>7 days free. Payment method required. First bill on day 8 unless canceled.</p></div>{link("Free Trial","/start-here/")}</div></section>'
+    return f'''<section class="au-hero au-home-hero"><img class="au-scene" src="/{road}" alt="" width="1915" height="821" fetchpriority="high"><div class="au-shell au-home-hero-layout"><div><p class="au-hero-note">Veteran-owned · Based in San Diego / East County · Serving North America</p><h1>Life keeps moving.<br>Let’s care for your PCs.</h1><p class="au-lead">Westy is our AI computer-care assistant. It helps you understand PC problems and take steps to keep your computers updated, secure and running. For small businesses and families across the United States, Canada and Mexico.</p><div class="au-actions">{link('Free Trial','/start-here/')}{link('Compare plans','#packages','au-button au-outline-light')}</div><p class="au-hero-note">Payment method required. First bill on day 8 unless canceled.</p></div><div class="au-home-art">{image(WAVE,'Westy welcoming your business and family','au-hero-mascot',eager=True)}<div class="au-service-orbit" aria-label="Illustrative service journey"><span>Monitor</span><span>Review</span><span>Resolve</span><small>Illustrative service journey</small></div></div></div></section>
+{customer_template('customer-packages.html')}{customer_template('customer-faq.html')}<section class="au-section" id="services"><div class="au-shell" data-service-fit><p class="signup-eyebrow">Separate managed business services</p><h2>Need a human support team?</h2><p>Managed IT, Microsoft 365 administration and security services are arranged separately from Small Business Essentials and FamilyCare.</p><div class="au-tabs au-fit-tabs" role="tablist" aria-label="Choose a service">{tabs}</div><div class="au-fit-layout"><div>{panels}</div><div class="au-fit-choice"><span>Your selection</span><strong data-fit-selection>Everyday IT support</strong><p>We’ll help you shape a support plan around your team.</p></div></div><noscript><p>All three service areas are shown above.</p></noscript></div></section>
 <section class="au-accountability" id="how"><div class="au-shell"><div><h2>Automation with people accountable.</h2><p>Connected monitoring brings the issue into view. Our team reviews the next step and follows the result.</p><ol class="au-three-steps"><li><span>1</span><div><h3>See the issue</h3><p>Gather alerts and useful context.</p></div></li><li><span>2</span><div><h3>Review the next step</h3><p>Make changes with the right authority.</p></div></li><li><span>3</span><div><h3>Track the outcome</h3><p>Confirm what improved and what needs a person.</p></div></li></ol></div>{image(POINT,'Westy introducing the support process','au-process-mascot')}</div></section>
 <section id="platform" class="wy-bridge au-bridge"><div class="au-shell"><div><h2>Run an MSP? Meet 8 West IT 365.</h2><p>Running an MSP? Meet the suite built inside ours.</p><p class="product-name home-365-name au-sr-only" aria-label="8 West IT 365">8 West IT <span>365</span></p></div>{link('Explore 8 West IT 365',PRODUCT,'wy-text-link au-text-link')}<img src="/assets/brand/8w365/8w365-symbol-dark.svg?v=ff837dc0" alt="A coastal woody wagon with a surfboard" width="300" height="103" loading="lazy"></div></section>
-{contact()}'''
+{plenipo_template('plenipo-feature.html')}{band}{contact()}'''
 def workflow(data):
     tabs=''.join(f'<button type="button" role="tab" id="workflow-tab-{key}" data-workflow-scenario="{key}" aria-selected="{str(i==0).lower()}" aria-controls="workflow-panel">{esc(value["label"])}</button>' for i,(key,value) in enumerate(data['scenarios'].items()))
     first=data['scenarios']['device']['steps'][0]
@@ -162,16 +180,15 @@ def product(data,road,apps):
 {trail}{plans}
 <section class="au-section au-faq" id="answers"><div class="au-shell"><div><h2>Start with a walkthrough.</h2><p>See how the suite fits your team, then choose a plan.</p><div class="au-actions">{link('Book a walkthrough','#contact')}{link('View current pricing','/pricing.html','au-text-link')}</div></div><div>{faqs_html(data['faqs'])}</div></div></section>{contact(True)}'''
 def signup_header():
-    return (header().replace('Talk to our team','Free Trial')
-        .replace('href="#contact"','href="/start-here/"')
-        .replace('<a href="/#services">Services</a>','<a href="/pricing.html#customer-plans">Plans & pricing</a>')
-        .replace('<a href="/#how">How it works</a>','<a href="https://safeharbor.8westit.com/portal/">Customer sign in</a>')
-        .replace('<a href="/central/">Central</a>',''))
+    source=patch(header(),'Talk to our team','Free Trial')
+    source=patch(source,'href="#contact"','href="/start-here/"')
+    source=patch(source,'<a href="/#services">Services</a>','<a href="/pricing.html#customer-plans">Plans & pricing</a>')
+    return patch(source,'<a href="/#how">How it works</a>','<a href="https://safeharbor.8westit.com/portal/">Customer sign in</a>')
 
-def customer_signin_links(source):
-    return source.replace('<a href="https://id.8westit.com/">Sign in</a>',
+def customer_signin_links(source,n=1):
+    return patch(source,'<a href="https://id.8westit.com/">Sign in</a>',
         '<a href="https://safeharbor.8westit.com/portal/">Customer sign in</a>'
-        '<a href="https://id.8westit.com/">MSP sign in</a>')
+        '<a href="https://id.8westit.com/">MSP sign in</a>',n)
 
 def customer_template(name):
     body=(SOURCE/name).read_text(encoding='utf-8')
@@ -205,30 +222,13 @@ def build():
     outputs={'automation-data.js':'/* Reviewed public sample content; no live customer data. */\nwindow.EightWestDemoData = '+js({'scenarios':data['scenarios']})+';\n'}
     GENERATED_BYTES['automation-data.js']=outputs['automation-data.js'].encode('utf-8')
     road=next((ROOT/'assets/automation').glob('coastal-road-*.webp')).relative_to(ROOT).as_posix()
-    outputs['index.html']=shell(home(data,road),False,data)
+    outputs['index.html']=shell(home(data,road),False,data,f'<link rel="stylesheet" href="{url("plenipo.css")}"><link rel="stylesheet" href="{url("signup.css")}">')
     outputs['8-west-it-365/index.html']=shell(product(data,road,apps),True,data)
     # Overwrite the old public page even on deployments seeded from a prior release.
     # Historical Central templates/assets remain internal source history.
     outputs['central/index.html']=(SOURCE/'retired-page.html').read_text(encoding='utf-8')
     outputs['plenipo/index.html']=plenipo_template('plenipo-page.html')
     for slug,app in apps.items():outputs[slug+'/index.html']=app_page(slug,app,apps)
-    outputs['index.html']=outputs['index.html'].replace('</head>',f'<link rel="stylesheet" href="{url("plenipo.css")}"></head>')
-    outputs['index.html']=outputs['index.html'].replace('<section class="au-contact au-section" id="contact">',plenipo_template('plenipo-feature.html')+'<section class="au-contact au-section" id="contact">')
-    outputs['index.html']=outputs['index.html'].replace('<a href="/services.html">Services</a>','<a href="/plenipo/">Plenipo</a><a href="/services.html">Services</a>')
-    outputs['index.html']=outputs['index.html'].replace(header(),signup_header())
-    outputs['index.html']=outputs['index.html'].replace(link('Find your IT fit','#services'),link('Free Trial','/start-here/'))
-    outputs['index.html']=outputs['index.html'].replace('Your business moves.<br>Your IT should keep up.','Life keeps moving.<br>Let’s care for your PCs.')
-    outputs['index.html']=outputs['index.html'].replace('<h1>Life keeps moving.', '<p class="au-hero-note">Veteran-owned · Based in San Diego / East County · Serving North America</p><h1>Life keeps moving.')
-    outputs['index.html']=outputs['index.html'].replace('Managed IT, Microsoft 365, and security, powered by connected tools and Westy AI. Expert support for businesses worldwide.','Westy is our AI computer-care assistant. It helps you understand PC problems and take steps to keep your computers updated, secure and running. For small businesses and families across the United States, Canada and Mexico.')
-    outputs['index.html']=outputs['index.html'].replace(link('See how we help','#how','au-button au-outline-light'),link('Compare plans','#packages','au-button au-outline-light'))
-    outputs['index.html']=outputs['index.html'].replace(link('Compare plans','#packages','au-button au-outline-light')+'</div>',link('Compare plans','#packages','au-button au-outline-light')+'</div><p class="au-hero-note">Payment method required. First bill on day 8 unless canceled.</p>')
-    outputs['index.html']=outputs['index.html'].replace('Westy welcoming your team','Westy welcoming your business and family')
-    outputs['index.html']=outputs['index.html'].replace('<section class="au-section" id="services">',customer_template('customer-packages.html')+customer_template('customer-faq.html')+'<section class="au-section" id="services">')
-    outputs['index.html']=outputs['index.html'].replace('<h2>What would you like to simplify?</h2>','<p class="signup-eyebrow">Separate managed business services</p><h2>Need a human support team?</h2><p>Managed IT, Microsoft 365 administration and security services are arranged separately from Small Business Essentials and FamilyCare.</p>')
-    outputs['index.html']=outputs['index.html'].replace('</head>',f'<link rel="stylesheet" href="{url("signup.css")}"></head>')
-    band=f'<section class="signup-band"><div class="au-shell"><div><h2>Find your everyday peace of mind.</h2><p>7 days free. Payment method required. First bill on day 8 unless canceled.</p></div>{link("Free Trial","/start-here/")}</div></section>'
-    outputs['index.html']=outputs['index.html'].replace('<section class="au-contact au-section" id="contact">',band+'<section class="au-contact au-section" id="contact">')
-    outputs['index.html']=customer_signin_links(outputs['index.html'])
     outputs['start-here/index.html']=signup_page('free-trial.html','/start-here/','Free Trial for Small Businesses & Families','Compare Small Business Essentials and FamilyCare. Seven free days, payment method at signup, first billing on day 8 unless canceled.')
     outputs['business-signup/index.html']=signup_page('business-trial.html','/business-signup/','Small Business Essentials Free Trial','AI computer care and licensed Windows protection. $29 per paid employee per month, minimum 3. Seven free days; payment method required.')
     outputs['family-signup/index.html']=signup_page('family-signup.html','/family-signup/','FamilyCare Free Trial','AI computer care and licensed Windows protection for your family. $39/month for 2 PCs or $69 for 5; extra PCs $15/month. Seven free days.')
@@ -238,21 +238,19 @@ def build():
         if schema.get('@type')=='SoftwareApplication':schema=software()
         elif schema.get('@type')=='FAQPage':schema=faq_schema(data['faqs'])
         return '<script type="application/ld+json">'+js(schema)+'</script>'
-    pricing=re.sub(r'<script type="application/ld\+json">(.*?)</script>',refresh_schema,pricing,flags=re.S)
-    pricing=re.sub(r'(<div class="wy-shell wy-faq-shell">\s*<h2>.*?</h2>).*?(</div>\s*</section>)',lambda m:m[1]+faqs_html(data['faqs'])+m[2],pricing,flags=re.S)
-    pricing=pricing.replace('Meet Westy','See it work').replace('</head>','<link rel="stylesheet" href="/automation-theme.css?v=20260918">\n</head>')
-    pricing=pricing.replace('class="product-pricing westy-site"','class="product-pricing westy-site automation-supporting"')
-    pricing=pricing.replace(f'<img src="/{FALLBACK}" alt="8 West IT, LLC" width="1726" height="594">',mark())
-    pricing=pricing.replace('</head>',f'<link rel="stylesheet" href="{url("automation.css")}"><link rel="stylesheet" href="{url("signup.css")}"></head>')
-    pricing=pricing.replace('<main id="main">','<main id="main"><div class="automation-site"><section class="signup-intro" id="customer-plans"><div class="au-shell"><p class="signup-eyebrow">Small businesses & families</p><h1>Pick your people.<br>We’ll help care for their PCs.</h1><p>Simple monthly plans. Seven days free. Payment method required; first billing on day 8 unless canceled.</p></div></section>'+customer_template('customer-packages.html')+customer_template('customer-faq.html')+'</div>')
-    pricing=pricing.replace('<h1>You pay per tech.<br>The computers are free.</h1>','<h2>MSP plans: you pay per tech.<br>The computers are free.</h2>')
-    pricing=pricing.replace('<section class="wy-pricing-intro">','<section class="wy-pricing-intro" id="msp-plans">')
-    pricing=pricing.replace('<a href="/pricing.html">Pricing</a>','<a href="/pricing.html#customer-plans">Customer plans</a><a href="#msp-plans">MSP plans</a>')
-    pricing=pricing.replace('<a class="wy-button" href="https://id.8westit.com/signup.php?plan=founding">Get started</a>','<a class="wy-button" href="/start-here/">Free Trial</a>')
-    pricing=re.sub(r'<title>.*?</title>','<title>Small Business, FamilyCare & MSP Pricing | 8 West IT</title>',pricing)
-    pricing=re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*',r'\g<1>Compare Small Business Essentials from $87/month, FamilyCare from $39/month, and separate MSP plans. Customer plans include seven free days with a payment method at signup.',pricing)
-    pricing=re.sub(r'(<meta property="og:title" content=")[^"]*',r'\g<1>Small Business, FamilyCare & MSP Pricing | 8 West IT',pricing)
-    outputs['pricing.html']=customer_signin_links(pricing)
+    pricing=rsub(r'<script type="application/ld\+json">(.*?)</script>',refresh_schema,pricing,2,flags=re.S)
+    pricing=rsub(r'(<div class="wy-shell wy-faq-shell">\s*<h2>.*?</h2>).*?(</div>\s*</section>)',lambda m:m[1]+faqs_html(data['faqs'])+m[2],pricing,1,flags=re.S)
+    pricing=patch(pricing,f'<img src="/{FALLBACK}" alt="8 West IT, LLC" width="1726" height="594">',mark(),2)
+    pricing=patch(pricing,'</head>',f'<link rel="stylesheet" href="{url("automation.css")}"><link rel="stylesheet" href="{url("signup.css")}"></head>')
+    pricing=patch(pricing,'<main id="main">','<main id="main"><div class="automation-site"><section class="signup-intro" id="customer-plans"><div class="au-shell"><p class="signup-eyebrow">Small businesses & families</p><h1>Pick your people.<br>We’ll help care for their PCs.</h1><p>Simple monthly plans. Seven days free. Payment method required; first billing on day 8 unless canceled.</p></div></section>'+customer_template('customer-packages.html')+customer_template('customer-faq.html')+'</div>')
+    pricing=patch(pricing,'<a href="/pricing.html">Pricing</a>','<a href="/pricing.html#customer-plans">Customer plans</a><a href="#msp-plans">MSP plans</a>')
+    pricing=patch(pricing,'<a class="wy-button" href="https://id.8westit.com/signup.php?plan=founding">Get started</a>','<a class="wy-button" href="/start-here/">Free Trial</a>')
+    pricing=rsub(r'<title>.*?</title>','<title>Small Business, FamilyCare & MSP Pricing | 8 West IT</title>',pricing,1)
+    pricing=rsub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*',r'\g<1>Compare Small Business Essentials from $87/month, FamilyCare from $39/month, and separate MSP plans. Customer plans include seven free days with a payment method at signup.',pricing,2)
+    pricing=rsub(r'(<meta property="og:title" content=")[^"]*',r'\g<1>Small Business, FamilyCare & MSP Pricing | 8 West IT',pricing,1)
+    outputs['pricing.html']=customer_signin_links(pricing,2)
+    for name,html in outputs.items():
+        if name.endswith('.html'):outputs[name]=finalize(name,html)
     return outputs
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check',action='store_true');args=parser.parse_args()
