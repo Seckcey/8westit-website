@@ -6,14 +6,10 @@ The site is served from the shared EC2 server (`milepost-ec2` SSH alias, Apache)
 
 ## Deployment Manifest
 
-**Planned v2.0 customer launch candidate:** do not publish the Free Trial/FamilyCare pages
-until the matching ID offer selection, payment-method collection, seven-day trial,
-renewal/cancellation disclosure and licensed service delivery pass the agreed
-launch gates. [Customer launch notes](docs/CUSTOMER_TRIAL_LAUNCH.md) distinguish
-the ID-owned prospective URLs from implemented and deployed functionality.
-Source or website CI success alone does not release this hold.
-The hold is enforced: `deploy/deploy.sh` refuses any commit that contains
-`deploy/PUBLICATION_HOLD`. Delete that file in the pull request that launches the trial.
+**Free Trial and FamilyCare pages:** public. The owner lifted the publication hold on 2026-11-01. The
+open launch items are listed in the [customer launch notes](docs/CUSTOMER_TRIAL_LAUNCH.md).
+`deploy/deploy.sh` still refuses any commit that contains `deploy/PUBLICATION_HOLD`, so adding that file
+again stops website deploys.
 
 The upload list is `PUBLIC_PATHS` in `deploy/deploy.sh`; nothing outside it ever ships.
 `DEPLOYMENT_MANIFEST.md` explains it and lists what must never be uploaded.

@@ -1,6 +1,28 @@
 # Planned v2.0 customer trial website candidate — October 13, 2026
 
-Status: website source and preview only; public launch is held. This change does
+**Status, November 1, 2026:** the owner lifted the publication hold. The trial pages
+were already public before that: a check that day found them live and in the sitemap,
+with ID offers and Checkout switched on and the live Stripe prices in place. So lifting
+the hold released the redesign and page fixes, not the trial itself.
+
+The gates below are not all met. Open on that date, from reading the code:
+
+- No real card has gone through signup, trial, day-8 charge and cancel.
+- Licensed protection is staff-run per customer and per PC, with no staff alert, no
+  customer-visible status, and no licence release on cancel.
+- ID shows relative trial terms only, not the exact dates and cancellation instructions
+  these pages promise.
+- MSP plans say "Cancel anytime" with no self-serve route, and no live Stripe billing
+  portal is configured.
+- Cancelling while past due can leave an open invoice that may still be charged.
+- 8 West sends no trial-ending or failed-payment email, and customers can't update a
+  card ahead of time.
+- Westy is not tied to trial or payment.
+
+The rest of this document is the original candidate record. Its statements about the
+hold and about what was deployed describe that time.
+
+Original status: website source and preview only; public launch is held. This change does
 not deploy the website, change ID, create a subscription, collect payment,
 activate protection or restart the archived Central application.
 
