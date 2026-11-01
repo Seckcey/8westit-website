@@ -21,10 +21,17 @@ Companion implementation or public "v2.0 live" badge.
 ## Customer-facing changes
 
 - Free Trial replaces Start Here on the homepage and customer navigation. The
-  existing `/start-here/` URL is retained for inbound links.
-- Home and pricing introduce Small Business Essentials and FamilyCare. Package
-  choices lead to `/business-signup/` or `/family-signup/`, then the matching
-  ID-owned offer selection. No website account or payment form is introduced.
+  existing `/start-here/` URL is retained for inbound links, and it opens on the
+  plan choice itself: both plans, their prices and the short trial terms in the
+  first screen, then the cards, the steps, the questions and a closing band.
+- The home hero offers both plans directly ("Choose business", "Choose family"),
+  with the prices and the short trial terms beside them. On home, /start-here/
+  and the business and family pages, the header's Free Trial jumps to that page's
+  own plan choice instead of reloading or leaving the page.
+- Home and pricing introduce Small Business Essentials and FamilyCare. Every
+  plan choice (hero picks, cards and closing bands) leads to `/business-signup/`
+  or `/family-signup/`, then the matching ID-owned offer selection. No website
+  account or payment form is introduced.
 - Central is removed from public marketing navigation and the sitemap. Its former
   public route redirects to the homepage, with a generated noindex retirement
   notice replacing the old page in copied releases. Historical internal source,

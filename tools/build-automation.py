@@ -11,7 +11,6 @@ PRODUCT='/8-west-it-365/'
 BRAND='assets/automation/8westit-horizontal-f22937cb.webp'
 FALLBACK='assets/brand/corporate/8westit-horizontal-transparent-20260909.png'
 WAVE='assets/westy/2026/westy-wave-36ed85f0.webp'
-POINT='assets/westy/2026/westy-point-6d558d36.webp'
 APPROVE='assets/westy/2026/westy-approve-79b2e78d.webp'
 LOGOS={
  'devices':'milepost-horizontal-55d7fef2.webp','support':'safeharbor-horizontal-8ecf2249.webp',
@@ -46,6 +45,8 @@ TRAIL_GAME='https://8wt.8westit.com/?utm_id=8w365-ft-2026-09&amp;utm_source=8wes
 WALKTHROUGH='<span class="sf-cta-pre">Book a </span><span class="sf-cta-main">walkthrough</span>'
 IDLINE='<div class="sf-idline"><span>Veteran-owned</span> · <span>Based in San Diego / East County</span> · <span>Serving North America</span></div>'
 IDLINE_MSP=IDLINE.replace(' · <span>Serving North America</span>','')
+# Approved short terms (audit 4.5), shown beside every pick group and Start button.
+TERMS_LINE='<div class="sf-terms-line">7 days free. Payment method required. First bill on day 8 unless canceled.</div>'
 SIGNIN_LINKS=[(PORTAL,'Customer sign in'),(ID_SIGNIN,'MSP sign in')]
 # route: link set, CTA label, CTA href, CTA drawn as an outline (the first screen has its own gold
 # choice), and whether the footer carries site-footer (analytics source "footer", only where it did).
@@ -179,6 +180,20 @@ def site_footer(route):
 </nav>
 <small class="sf-copy">© <span data-year>2026</span> 8 West IT, LLC</small>
 </div></footer>'''
+def picks(prefix,layout='rows',light=False):
+    """The two plan picks. They lead only to /business-signup/ and /family-signup/ (the link contract);
+    the price line describes each link, and the whole tile is clickable."""
+    cls='sf-picks'+(' sf-picks--split' if layout=='split' else '')+(' sf-picks--light' if light else '')
+    # The price line reads "$29 per paid employee / month · minimum 3 ($87/month)"; the part after the dot is
+    # drawn as its own quieter line. On phones the button shows "Choose" and keeps " business" for its name.
+    tiles=[('business','Small business','<strong>$29</strong> per paid employee / month','minimum 3 ($87/month)','/business-signup/','business'),
+      ('family','Family','<strong>$39</strong> per household / month','2 supported Windows&nbsp;PCs&nbsp;· $69 for 5','/family-signup/','family')]
+    return f'<div class="{cls}" role="group" aria-label="Choose a plan">'+''.join(
+      f'<div class="sf-pick"><span class="sf-pick__aud">{aud}</span><span class="sf-pick__price" id="{prefix}-{key}-price">{price}<span class="sf-pick__sep"> · </span><span class="sf-pick__note">{note}</span></span>'
+      f'<a class="sf-btn sf-pick__go" href="{href}" aria-describedby="{prefix}-{key}-price">Choose<span class="sf-pick__what"> {what}</span></a></div>' for key,aud,price,note,href,what in tiles)+'</div>'
+def band():
+    return (f'<section class="signup-band"><div class="au-shell"><div><h2>Find your everyday peace of mind.</h2>{TERMS_LINE}</div>'
+      f'<div class="au-actions">{link("Choose business","/business-signup/")}{link("Choose family","/family-signup/")}</div></div></section>')
 def plenipo_template(name):
     values={'ARROW':arrow(), 'SQUARE':url('assets/brand/plenipo/plenipo-square-on-light.png'),
       'DARK':url('assets/brand/plenipo/plenipo-horizontal-on-dark.png'),
@@ -246,12 +261,12 @@ def home(data,road):
     services=[('support','Everyday IT support','A calmer working day.','A clear place to ask for help, visibility into your systems, and a team that follows through.','Explore managed IT','/services.html'),('microsoft','Microsoft 365','Keep your people connected.','Email, Teams, SharePoint and OneDrive, configured around the way your people work. Our team reviews access and changes with you.','Explore Microsoft 365 support','/services.html#microsoft-365'),('security','Security & recovery','Prepare for the unexpected.','Practical account and device protection, backup planning, and recovery conversations grounded in your business needs.','Explore security support','/services.html#security')]
     tabs=''.join(f'<button role="tab" type="button" id="fit-{key}" data-fit="{key}" aria-controls="fit-panel-{key}" aria-selected="{str(i==0).lower()}">{name}</button>' for i,(key,name,*_) in enumerate(services))
     panels=''.join(f'<div role="tabpanel" data-fit-panel id="fit-panel-{key}" aria-labelledby="fit-{key}"><h3>{headline}</h3><p>{copy}</p>{link(label,dest,"au-text-link")}</div>' for key,name,headline,copy,label,dest in services)
-    band=f'<section class="signup-band"><div class="au-shell"><div><h2>Find your everyday peace of mind.</h2><p>7 days free. Payment method required. First bill on day 8 unless canceled.</p></div>{link("Free Trial","/start-here/")}</div></section>'
-    return f'''<section class="au-hero au-home-hero"><img class="au-scene" src="/{road}" alt="" width="1915" height="821" fetchpriority="high"><div class="au-shell au-home-hero-layout"><div><p class="au-hero-note">Veteran-owned · Based in San Diego / East County · Serving North America</p><h1>Life keeps moving.<br>Let’s care for your PCs.</h1><p class="au-lead">Westy is our AI computer-care assistant. It helps you understand PC problems and take steps to keep your computers updated, secure and running. For small businesses and families across the United States, Canada and Mexico.</p><div class="au-actions">{link('Free Trial','/start-here/')}{link('Compare plans','#packages','au-button au-outline-light')}</div><p class="au-hero-note">Payment method required. First bill on day 8 unless canceled.</p></div><div class="au-home-art">{image(WAVE,'Westy welcoming your business and family','au-hero-mascot',eager=True)}<div class="au-service-orbit" aria-label="Illustrative service journey"><span>Monitor</span><span>Review</span><span>Resolve</span><small>Illustrative service journey</small></div></div></div></section>
-{customer_template('customer-packages.html')}{customer_template('customer-faq.html')}<section class="au-section" id="services"><div class="au-shell" data-service-fit><p class="signup-eyebrow">Separate managed business services</p><h2>Need a human support team?</h2><p>Managed IT, Microsoft 365 administration and security services are arranged separately from Small Business Essentials and FamilyCare.</p><div class="au-tabs au-fit-tabs" role="tablist" aria-label="Choose a service">{tabs}</div><div class="au-fit-layout"><div>{panels}</div><div class="au-fit-choice"><span>Your selection</span><strong data-fit-selection>Everyday IT support</strong><p>We’ll help you shape a support plan around your team.</p></div></div><noscript><p>All three service areas are shown above.</p></noscript></div></section>
-<section class="au-accountability" id="how"><div class="au-shell"><div><h2>Automation with people accountable.</h2><p>Connected monitoring brings the issue into view. Our team reviews the next step and follows the result.</p><ol class="au-three-steps"><li><span>1</span><div><h3>See the issue</h3><p>Gather alerts and useful context.</p></div></li><li><span>2</span><div><h3>Review the next step</h3><p>Make changes with the right authority.</p></div></li><li><span>3</span><div><h3>Track the outcome</h3><p>Confirm what improved and what needs a person.</p></div></li></ol></div>{image(POINT,'Westy introducing the support process','au-process-mascot')}</div></section>
+    # The plan choice, its prices and the terms sit in the first screen; the cards, steps, questions and a
+    # closing band follow, then the other audiences (managed services, MSPs, Plenipo) and the contact form.
+    return f'''<section class="au-hero au-home-hero"><img class="au-scene" src="/{road}" alt="" width="1915" height="821" fetchpriority="high"><div class="au-shell au-home-hero-layout"><div class="sf-home-copy">{IDLINE}<h1>Life keeps moving.<br>Let’s care for your PCs.</h1><p class="au-lead">Westy is our AI computer-care assistant. It helps you understand PC problems and take steps to keep your computers updated, secure and running. For small businesses and families across the United States, Canada and Mexico.</p>{picks('home','split')}{TERMS_LINE}{link('Compare plans','#packages','au-text-link au-light sf-more')}</div><div class="au-home-art">{image(WAVE,'Westy welcoming your business and family','au-hero-mascot',eager=True)}</div></div></section>
+{customer_template('customer-packages.html','home')}{customer_template('customer-steps.html','home')}{customer_template('customer-faq.html','home')}{band()}<section class="au-section" id="services"><div class="au-shell" data-service-fit><p class="signup-eyebrow">Separate managed business services</p><h2>Need a human support team?</h2><p>Managed IT, Microsoft 365 administration and security services are arranged separately from Small Business Essentials and FamilyCare.</p><div class="au-tabs au-fit-tabs" role="tablist" aria-label="Choose a service">{tabs}</div><div class="au-fit-layout au-fit-layout--single"><div>{panels}</div></div><noscript><p>All three service areas are shown above.</p></noscript></div></section>
 <section id="platform" class="wy-bridge au-bridge"><div class="au-shell"><div><h2>Run an MSP? Meet 8 West IT 365.</h2><p>Running an MSP? Meet the suite built inside ours.</p><p class="product-name home-365-name au-sr-only" aria-label="8 West IT 365">8 West IT <span>365</span></p></div>{link('Explore 8 West IT 365',PRODUCT,'wy-text-link au-text-link')}<img src="/assets/brand/8w365/8w365-symbol-dark.svg?v=ff837dc0" alt="A coastal woody wagon with a surfboard" width="300" height="103" loading="lazy"></div></section>
-{plenipo_template('plenipo-feature.html')}{band}{contact()}'''
+{plenipo_template('plenipo-feature.html')}{contact()}'''
 def workflow(data):
     tabs=''.join(f'<button type="button" role="tab" id="workflow-tab-{key}" data-workflow-scenario="{key}" aria-selected="{str(i==0).lower()}" aria-controls="workflow-panel">{esc(value["label"])}</button>' for i,(key,value) in enumerate(data['scenarios'].items()))
     first=data['scenarios']['device']['steps'][0]
@@ -279,10 +294,16 @@ def product(data,road,apps):
 <section class="au-proof au-section" id="proof"><div class="au-shell"><div><h2>Built by the MSP that uses it.</h2><p>8 West IT is the managed service provider behind 8 West IT 365. We use the live tools in our own operation.</p><p>Our own managed service business goes first. We verify each customer connection before calling it ready for that workflow.</p><p><strong>Frank Gonzalez</strong> · Founder, 8 West IT</p></div><div><p class="product-name" aria-label="8 West IT 365">8 West IT <span>365</span></p><p class="wy-tagline">Work where life takes you.</p><p>For MSPs and IT support businesses worldwide.</p></div></div></section>
 {trail}{plans}
 <section class="au-section au-faq" id="answers"><div class="au-shell"><div><h2>Start with a walkthrough.</h2><p>See how the suite fits your team, then choose a plan.</p><div class="au-actions">{link('Book a walkthrough','#contact')}{link('View current pricing','/pricing.html','au-text-link')}</div></div><div>{faqs_html(data['faqs'])}</div></div></section>{contact(True)}'''
-def customer_template(name):
+HOME_PACKAGES_HEADING='<div class="trial-heading"><p class="signup-eyebrow">One less thing to worry about</p><h2 id="packages-title">Computer care for work.<br>And for the people at home.</h2><p>Westy AI computer care and licensed Windows protection, with a plan that fits your business or household.</p></div>'
+def customer_template(name,page='start'):
+    """Fill a customer-flow template. page is 'home', 'start' (/start-here/ and the plan pages) or 'pricing'."""
     body=(SOURCE/name).read_text(encoding='utf-8')
-    for token,template in [('PACKAGES','customer-packages.html'),('FAQ','customer-faq.html')]:
-        body=body.replace('@@'+token+'@@',(SOURCE/template).read_text(encoding='utf-8'))
+    for token,template in [('PACKAGES','customer-packages.html'),('FAQ','customer-faq.html'),('STEPS','customer-steps.html')]:
+        body=body.replace('@@'+token+'@@',(SOURCE/template).read_text(encoding='utf-8').strip())
+    values={'PICKS_HERO':picks('hero'),'TERMS_LINE':TERMS_LINE,'IDLINE':IDLINE,'BAND':band(),
+      'PACKAGES_ID':'customer-plans' if page=='pricing' else 'packages',
+      'PACKAGES_HEADING':HOME_PACKAGES_HEADING if page=='home' else '<h2 class="au-sr-only" id="packages-title">Choose your plan</h2>'}
+    for token,value in values.items():body=body.replace('@@'+token+'@@',value)
     # ID-owned Release 2 contract, 2026-10-13. Family/trial publication is held
     # until these exact selections are implemented and verified in ID.
     # Query values select a plan only; ID owns price, dates, payment and access.
@@ -336,7 +357,7 @@ def build():
     pricing=patch(pricing,'@@SITE_HEADER@@',site_header('/pricing.html'))
     pricing=patch(pricing,'@@SITE_FOOTER@@',site_footer('/pricing.html'))
     pricing=patch(pricing,'</head>',f'<link rel="stylesheet" href="{url("automation.css")}"><link rel="stylesheet" href="{url("signup.css")}"></head>')
-    pricing=patch(pricing,'<main id="main">','<main id="main"><div class="automation-site"><section class="signup-intro" id="customer-plans"><div class="au-shell"><p class="signup-eyebrow">Small businesses & families</p><h1>Pick your people.<br>We’ll help care for their PCs.</h1><p>Simple monthly plans. Seven days free. Payment method required; first billing on day 8 unless canceled.</p></div></section>'+customer_template('customer-packages.html')+customer_template('customer-faq.html')+'</div>')
+    pricing=patch(pricing,'<main id="main">','<main id="main"><div class="automation-site">'+customer_template('pricing-customer.html','pricing')+'</div>')
     pricing=rsub(r'<title>.*?</title>','<title>Small Business, FamilyCare & MSP Pricing | 8 West IT</title>',pricing,1)
     pricing=rsub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*',r'\g<1>Compare Small Business Essentials from $87/month, FamilyCare from $39/month, and separate MSP plans. Customer plans include seven free days with a payment method at signup.',pricing,2)
     pricing=rsub(r'(<meta property="og:title" content=")[^"]*',r'\g<1>Small Business, FamilyCare & MSP Pricing | 8 West IT',pricing,1)

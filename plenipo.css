@@ -1,6 +1,6 @@
 /* Plenipo follows the corporate site's shell, type, buttons and spacing. */
 .plenipo-feature { padding: 64px 0; background: #f2f7fd; border-top: 1px solid var(--au-line); }
-.plenipo-feature-layout { display: grid; grid-template-columns: 230px minmax(0, 640px); justify-content: center; align-items: center; gap: 64px; }
+.plenipo-feature-layout { display: grid; grid-template-columns: 230px minmax(0, 640px); justify-content: start; align-items: center; gap: 64px; }
 .plenipo-tile { display: block; background: #fff; border: 1px solid #dce6f1; border-radius: 12px; padding: 18px; }
 .plenipo-tile img { display: block; width: 100%; height: auto; }
 .plenipo-eyebrow { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #245db8; }
