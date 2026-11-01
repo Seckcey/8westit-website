@@ -20,6 +20,41 @@
   let googleTagRequested = false;
   let eventsAttached = false;
   let consentPrompt = null;
+  let consentOpener = null;
+  let consentObserver = null;
+
+  // While the fixed prompt is open, reserve its height at the bottom of the page so it never
+  // covers the last content or a focused control. A static prompt (short screens) needs none.
+  function reserveConsentSpace() {
+    if (!consentPrompt) return;
+    const root = document.documentElement;
+    const fixed = window.getComputedStyle(consentPrompt).position === "fixed";
+    root.classList.toggle("consent-open", fixed);
+    root.style.setProperty("--consent-reserve", fixed ? Math.ceil(consentPrompt.getBoundingClientRect().height) + "px" : "0px");
+  }
+
+  // Browsers scroll a newly focused control into view, but some leave a control that was already on
+  // screen (or a text field whose caret line shows) partly or fully under the fixed prompt. Once the
+  // browser has scrolled (checked again once a smooth scroll has settled), lift the focused control
+  // clear of the prompt (WCAG 2.4.11).
+  function keepFocusClear(event) {
+    const target = event.target;
+    window.requestAnimationFrame(function () { liftClearOfPrompt(target); });
+    window.setTimeout(function () { liftClearOfPrompt(target); }, 450);
+  }
+
+  function liftClearOfPrompt(target) {
+    if (!consentPrompt || !target || target === document.body || consentPrompt.contains(target)) return;
+    if (document.activeElement !== target) return;
+    if (window.getComputedStyle(consentPrompt).position !== "fixed") return;
+    const rect = target.getBoundingClientRect();
+    const promptTop = consentPrompt.getBoundingClientRect().top;
+    if (rect.height === 0 || rect.bottom + 8 <= promptTop) return;
+    const header = document.querySelector("[data-header]");
+    const headerBottom = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+    const lift = Math.min(Math.ceil(rect.bottom + 8 - promptTop), Math.floor(rect.top - headerBottom - 8));
+    if (lift > 0) window.scrollBy(0, lift);
+  }
 
   const PAGE_CONTEXTS = {
     home: {
@@ -435,8 +470,22 @@
 
   function closeConsentPrompt() {
     if (!consentPrompt) return;
+    const hadFocus = consentPrompt.contains(document.activeElement);
+    if (consentObserver) consentObserver.disconnect();
+    window.removeEventListener("resize", reserveConsentSpace);
+    document.removeEventListener("focusin", keepFocusClear);
     consentPrompt.remove();
     consentPrompt = null;
+    consentObserver = null;
+    document.documentElement.classList.remove("consent-open");
+    document.documentElement.style.removeProperty("--consent-reserve");
+    if (hadFocus) {
+      const main = document.getElementById("main");
+      const target = consentOpener && document.body.contains(consentOpener) ? consentOpener : main;
+      if (target === main && main && !main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+      if (target) target.focus({ preventScroll: true });
+    }
+    consentOpener = null;
   }
 
   function applyConsentChoice(value) {
@@ -460,22 +509,22 @@
     closeConsentPrompt();
   }
 
-  function showConsentPrompt(focusPrompt) {
+  function showConsentPrompt(focusPrompt, opener) {
     if (consentPrompt) {
+      if (opener) consentOpener = opener;
       if (focusPrompt) consentPrompt.focus();
       return;
     }
 
     const panel = makeElement("section", "analytics-consent");
-    panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-modal", "false");
+    panel.setAttribute("role", "region");
     panel.setAttribute("aria-labelledby", "analytics-consent-title");
     panel.setAttribute("aria-describedby", "analytics-consent-copy");
     panel.setAttribute("tabindex", "-1");
 
     const body = makeElement("div", "analytics-consent__body");
     const copy = makeElement("div", "analytics-consent__copy");
-    const title = makeElement("h2", "analytics-consent__title", "Your analytics choice");
+    const title = makeElement("p", "analytics-consent__title", "Your analytics choice");
     title.id = "analytics-consent-title";
     const explanation = makeElement(
       "p",
@@ -506,8 +555,21 @@
     body.appendChild(copy);
     body.appendChild(actions);
     panel.appendChild(body);
-    document.body.appendChild(panel);
+    // In the DOM after the skip link (or after the control that opened it), so the Tab order runs
+    // skip link, prompt, header; it is drawn as a fixed bar at the bottom.
+    consentOpener = opener || null;
+    const skip = document.querySelector("body > .skip-link");
+    if (consentOpener) consentOpener.insertAdjacentElement("afterend", panel);
+    else if (skip) skip.insertAdjacentElement("afterend", panel);
+    else document.body.insertBefore(panel, document.body.firstChild);
     consentPrompt = panel;
+    reserveConsentSpace();
+    if ("ResizeObserver" in window) {
+      consentObserver = new ResizeObserver(reserveConsentSpace);
+      consentObserver.observe(panel);
+    }
+    window.addEventListener("resize", reserveConsentSpace, { passive: true });
+    document.addEventListener("focusin", keepFocusClear);
 
     if (focusPrompt) panel.focus();
   }
@@ -516,7 +578,7 @@
     const controls = document.querySelectorAll("[data-analytics-preferences]");
     controls.forEach(function (control) {
       control.addEventListener("click", function () {
-        showConsentPrompt(true);
+        showConsentPrompt(true, control);
       });
     });
   }

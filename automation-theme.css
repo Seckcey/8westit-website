@@ -58,10 +58,6 @@ body:not(.westy-site) .blog-hero .hero-lede {
 }
 body:not(.westy-site) .contact-card { border: 1px solid var(--auto-line); box-shadow: 0 18px 40px rgba(6,25,54,.10); }
 body:not(.westy-site) :focus-visible { outline: 3px solid var(--sf-focus, var(--auto-cyan)); outline-offset: 3px; }
-/* The consent panel is navy-backed and must retain light copy after the page
-   variables are retuned for supporting pages' white sections. */
-body:not(.westy-site) .analytics-consent__copy p { color: #b8c8db; }
-body:not(.westy-site) .analytics-consent__link { color: #7ddcff; }
 
 /* A single useful bridge keeps the SMB and MSP audiences distinct. */
 .automation-workflow-link { color: var(--auto-navy); font-weight: 700; text-decoration-color: var(--auto-cyan); text-decoration-thickness: 2px; text-underline-offset: 4px; }

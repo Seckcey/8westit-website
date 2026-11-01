@@ -1833,28 +1833,6 @@
     font-size:14px
   }
 }
-.westy-site .analytics-consent {
-  color:#eaf3ff
-}
-.westy-site .analytics-consent h2 {
-  font-size:21px;
-  line-height:1.2;
-  color:#fff
-}
-.westy-site .analytics-consent p {
-  color:#d0e0f1;
-  font-size:13px
-}
-.westy-site .analytics-consent .button {
-  font-size:13px;
-  min-height:44px
-}
-.westy-site .analytics-consent__body {
-  gap:22px
-}
-.westy-site .analytics-consent__link {
-  font-size:12px
-}
 @media(prefers-reduced-motion:reduce) {
   html {
     scroll-behavior:auto

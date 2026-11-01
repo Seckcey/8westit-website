@@ -156,9 +156,6 @@
 .au-note, .automation-site p.au-note { font-size: .75rem; width: 100%; }
 .automation-site .au-result { background: #eaf5f2; border-left: 3px solid #36988f; padding: 16px; font-size: .9rem; margin: 22px 0 0; }
 .au-result:empty { display: none; }
-.automation-site .analytics-consent__title { color: #f4f8ff; font-size: 1.15rem; letter-spacing: -.02em; }
-.automation-site .analytics-consent__copy p { color: #d2deeb; font-size: .88rem; }
-.automation-site .analytics-consent .button { font-family: inherit; }
 .au-readiness { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 28px; }
 .au-readiness p { font-size: .76rem; }
 .au-readiness strong { display: block; color: #324e62; margin-bottom: 4px; font-size: .8rem; }
