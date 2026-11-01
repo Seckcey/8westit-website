@@ -364,6 +364,7 @@ h3 {
 
 .hero-logo {
   width: min(100%, 360px);
+  height: auto;
   margin: 0 auto 28px;
 }
 
@@ -1159,6 +1160,7 @@ h3 {
 
 .blog-feature-panel img {
   width: min(100%, 260px);
+  height: auto;
   margin-bottom: 24px;
 }
 
@@ -1220,12 +1222,20 @@ h3 {
   width: 100%;
   min-height: 50px;
   padding: 0 16px;
-  color: var(--text);
-  border: 1px solid var(--border);
+  color: #10233f;
+  border: 1px solid #6b8091;
   border-radius: 15px;
-  background: rgba(3, 16, 34, 0.52);
+  background: #fff;
   font: inherit;
   outline: none;
+}
+
+.blog-search input::placeholder {
+  color: #5b6b80;
+}
+
+.blog-search input:focus-visible {
+  outline: 3px solid var(--sf-focus);
 }
 
 .blog-search input:focus {
@@ -1239,6 +1249,7 @@ h3 {
 
 .blog-filter-button {
   min-height: 40px;
+  border: 1px solid #6b8091;
   cursor: pointer;
   font: inherit;
 }

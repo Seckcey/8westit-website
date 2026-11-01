@@ -191,6 +191,14 @@ def picks(prefix,layout='rows',light=False):
     return f'<div class="{cls}" role="group" aria-label="Choose a plan">'+''.join(
       f'<div class="sf-pick"><span class="sf-pick__aud">{aud}</span><span class="sf-pick__price" id="{prefix}-{key}-price">{price}<span class="sf-pick__sep"> · </span><span class="sf-pick__note">{note}</span></span>'
       f'<a class="sf-btn sf-pick__go" href="{href}" aria-describedby="{prefix}-{key}-price">Choose<span class="sf-pick__what"> {what}</span></a></div>' for key,aud,price,note,href,what in tiles)+'</div>'
+def services_paths():
+    """services.html: managed services and the AI computer-care plans side by side, after the hero."""
+    return ('<section class="sf-paths sf-on-light section-pad" aria-labelledby="paths-title"><div class="container">'
+      '<h2 id="paths-title">Two ways to work with 8 West IT</h2><div class="sf-paths__grid">'
+      '<div><h3>Managed IT team (arranged separately)</h3><p>Managed IT, Microsoft 365 administration and security services are arranged separately from Small Business Essentials and FamilyCare.</p>'
+      '<a class="button button-secondary" href="/services.html#contact">Get in touch</a></div>'
+      '<div><h3>AI computer-care plans</h3><p>These plans include AI computer care, not a human helpdesk or Microsoft 365 licenses.</p>'
+      f'{picks("svc","rows",light=True)}{TERMS_LINE}</div></div></div></section>')
 def next_steps(kind):
     """What happens after Start, in the approved order: account on 8 West ID, then review, then payment."""
     choose='Choose your employee count' if kind=='business' else 'Choose any extra PCs'
@@ -377,6 +385,7 @@ def build():
     for name,route in FRAME_PAGES.items():
         page=splice((ROOT/name).read_text(encoding='utf-8'),'head',FRAME_HEAD)
         page=splice(page,'header',site_header(route))
+        if name=='services.html':page=splice(page,'paths',services_paths())
         outputs[name]=splice(page,'footer',site_footer(route))
     # The blog tool reads these partials (tools/ never ships).
     outputs['tools/site-frame/head.html']=FRAME_HEAD+'\n'
