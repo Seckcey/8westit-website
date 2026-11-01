@@ -3645,6 +3645,14 @@ h3 {
   line-height: 1.5;
 }
 
+.trail-closing {
+  text-align: center;
+}
+
+.trail-closing .hero-actions {
+  justify-content: center;
+}
+
 .trail-workflow-section {
   padding-top: 42px;
 }

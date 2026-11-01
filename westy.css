@@ -49,7 +49,7 @@
   scroll-margin-top:0
 }
 .wy-shell {
-  width:min(100% - 112px,1280px);
+  width:min(100% - 2*var(--sf-gutter,40px),1180px);
   margin-inline:auto
 }
 .wy-section {
@@ -122,7 +122,7 @@
   text-underline-offset:4px
 }
 .wy-fine-print {
-  font-size:12px;
+  font-size:13px;
   line-height:1.6;
   color:#536075!important
 }
@@ -1030,7 +1030,7 @@
   margin-right:2px
 }
 .wy-price-unit {
-  font-size:12px;
+  font-size:13px;
   margin:6px 0 17px;
   color:#576174!important
 }
@@ -1083,7 +1083,7 @@
   margin-bottom:8px
 }
 .wy-pricing-intro {
-  padding:70px 0;
+  padding:40px 0;
   background:#04152e;
   color:white;
   text-align:center
@@ -1100,6 +1100,16 @@
 }
 .product-pricing .wy-pricing-layout {
   grid-template-columns:160px 1fr
+}
+/* Pricing's MSP grid: an empty column mirrors Westy's so the four plans centre on the 1180px shell. */
+@media(min-width:1151px) {
+  .product-pricing .wy-pricing-layout {
+    grid-template-columns:160px minmax(0,1fr) 160px
+  }
+}
+.product-pricing .wy-plan ul {
+  margin:16px 0 0;
+  min-height:0
 }
 .product-pricing .wy-plan-fit {
   min-height:44px;
@@ -1169,9 +1179,6 @@
   }
 }
 @media(max-width:1150px) {
-  .wy-shell {
-    width:calc(100% - 72px)
-  }
   .wy-header .site-nav {
     gap:17px
   }
@@ -1227,9 +1234,6 @@
   }
 }
 @media(max-width:900px) {
-  .wy-shell {
-    width:calc(100% - 48px)
-  }
   .wy-header .site-nav {
     gap:13px;
     font-size:12px
@@ -1385,9 +1389,6 @@
   .wy-header .site-nav .wy-button {
     margin-top:5px;
     font-size:15px
-  }
-  .wy-shell {
-    width:calc(100% - 48px)
   }
   .westy-site section[id] {
     scroll-margin-top:0
@@ -1768,14 +1769,14 @@
   .wy-price-unit {
     grid-column:2;
     grid-row:3;
-    font-size:10px;
+    font-size:13px;
     text-align:right;
     margin:0
   }
   .wy-plan-fit {
     grid-column:1;
     grid-row:2 / span 2;
-    font-size:12px;
+    font-size:13px;
     min-height:0;
     margin:0;
     max-width:160px
@@ -1798,7 +1799,7 @@
   }
   .wy-pricing .wy-fine-print {
     text-align:left;
-    font-size:11px
+    font-size:13px
   }
   .wy-pricing-link {
     justify-content:flex-start
@@ -1818,7 +1819,7 @@
     font-size:14px
   }
   .wy-pricing-intro {
-    padding:45px 0
+    padding:32px 0
   }
   .wy-pricing-intro h1 {
     font-size:43px

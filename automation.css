@@ -89,12 +89,12 @@
 .automation-site .wy-form { margin: 0; padding: 0; background: transparent; box-shadow: none; }
 .automation-site .wy-field { margin-bottom: 18px; }
 .automation-site label { display: block; font-size: .88rem; font-weight: 600; }
-.automation-site input:not([type=checkbox]), .automation-site textarea, .automation-site select { display: block; width: 100%; border: 1px solid #a7b9c7; border-radius: 5px; padding: 12px 14px; color: var(--au-ink); background: #fff; margin-top: 7px; }
+.automation-site input:not([type=checkbox]), .automation-site textarea, .automation-site select { display: block; width: 100%; border: 1px solid #6b8091; border-radius: 5px; padding: 12px 14px; color: var(--au-ink); background: #fff; margin-top: 7px; }
 .automation-site textarea { resize: vertical; }
 .automation-site .wy-honeypot { position: absolute; left: -9999px; height: 1px; width: 1px; overflow: hidden; }
 .automation-site .wy-form-status { margin: 15px 0; font-size: .92rem; }
 .automation-site .wy-form-status:empty { margin: 0; }
-.automation-site .wy-fine-print { font-size: .76rem; line-height: 1.65; margin: 16px 0 0; }
+.automation-site .wy-fine-print { font-size: .8125rem; line-height: 1.65; margin: 16px 0 0; }
 .automation-site .wy-form .wy-button { width: 100%; }
 .au-footer { background: var(--au-navy); color: #d8e0e8; padding: 38px 0; }
 .au-footer > .au-shell { display: flex; gap: 26px; flex-wrap: wrap; align-items: center; }
@@ -108,14 +108,14 @@
 .au-preview { position: relative; padding: 15px 35px 35px 0; min-width: 0; }
 .au-preview-frame { background: #0b2138e8; border: 1px solid #7f9bab66; border-radius: 12px; padding: 30px; box-shadow: 0 20px 70px #0005; }
 .au-preview-frame > strong { font-size: 1rem; font-weight: 600; }
-.au-preview-frame > p { font-size: .77rem; color: #bacad8; margin: 5px 0 24px; }
+.au-preview-frame > p { font-size: .8125rem; color: #bacad8; margin: 5px 0 24px; }
 .au-preview-frame ol { list-style: none; margin: 0; padding: 0; }
 .au-preview-frame li { display: flex; align-items: center; gap: 14px; padding: 14px 12px; border-top: 1px solid #ffffff26; }
 .au-preview-frame li > span { display: grid; place-items: center; border: 1px solid #526d81; border-radius: 50%; width: 30px; height: 30px; font-size: .8rem; }
 .au-preview-frame li strong { display: block; font-size: .92rem; font-weight: 600; }
-.au-preview-frame li small { color: #c0cbd7; font-size: .74rem; }
+.au-preview-frame li small { color: #c0cbd7; font-size: .8125rem; }
 .au-preview-frame li.au-preview-active { background: #1a404b; border: 1px solid #489494; border-radius: 6px; }
-.au-preview-frame .au-text-link { font-size: .76rem; margin: 18px 0 0 12px; }
+.au-preview-frame .au-text-link { font-size: .8125rem; margin: 18px 0 0 12px; }
 .au-preview-mascot { position: absolute; right: -47px; bottom: -15px; width: 218px; height: 218px; object-fit: contain; filter: drop-shadow(0 10px 10px #0004); }
 .au-section-intro { max-width: 760px; }
 .au-section-intro p { font-size: 1.05rem; }
@@ -176,13 +176,13 @@
 .au-calculator .au-plain { color: #c8d8e5; }
 .au-calculator > .au-shell { display: grid; grid-template-columns: 1.5fr 1fr; gap: 95px; align-items: center; }
 .au-calculator-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 30px 0 6px; }
-.au-calculator-inputs label { display: flex; flex-direction: column; justify-content: flex-end; font-size: .78rem; }
+.au-calculator-inputs label { display: flex; flex-direction: column; justify-content: flex-end; font-size: .8125rem; }
 .au-calculator-inputs input { font-size: 1.15rem; padding: 12px; }
 .au-calculator-result { border-left: 1px solid #c6d7dc; padding: 24px 0 24px 42px; }
 .au-calculator-result output { display: block; font-size: clamp(1.65rem, 2.6vw, 2.7rem); font-weight: 700; letter-spacing: -.05em; }
 .au-calculator-result p { font-size: .88rem; margin-top: 5px; }
 .au-calculator-result strong { display: block; font-size: .9rem; font-weight: 500; margin-bottom: 20px; }
-.au-calculator-result small { display: block; font-size: .76rem; max-width: 240px; }
+.au-calculator-result small { display: block; font-size: .8125rem; max-width: 240px; }
 .au-proof > .au-shell { display: grid; grid-template-columns: 1.3fr 1fr; gap: 100px; align-items: center; }
 .au-proof p { font-size: .94rem; }
 .au-proof .product-name { font-family: Righteous, sans-serif; font-size: 2.5rem; color: var(--au-ink); }
@@ -198,9 +198,11 @@
 .automation-site .wy-plan h3 { font-size: 1.1rem; margin-bottom: 26px; }
 .automation-site .wy-plan p.wy-price { font-size: 3.25rem; font-weight: 600; letter-spacing: -.05em; line-height: 1; color: var(--au-ink); margin: 0; }
 .automation-site .wy-price span { font-size: 1.4rem; vertical-align: top; position: relative; top: 7px; margin-right: 3px; }
-.automation-site .wy-price-unit { font-size: .78rem; margin: 10px 0 22px; }
+.automation-site .wy-price-unit { font-size: .8125rem; margin: 10px 0 22px; }
 .automation-site .wy-plan-fit { font-size: .82rem; min-height: 3.3em; }
-.automation-site .wy-plan .wy-button { padding: 12px 20px; font-size: .86rem; }
+.automation-site .wy-plan .wy-button { padding: 12px 20px; font-size: .875rem; }
+.automation-site .wy-plan ul { margin: 16px 0 0; padding-left: 18px; font-size: .875rem; line-height: 1.6; }
+.au-progress li > span { color: #536478; }
 .automation-site .wy-pricing-foot { display: flex; gap: 10px; font-size: .88rem; align-items: center; margin: 30px 0 12px; }
 .au-faq { border-top: 1px solid var(--au-line); }
 .au-faq > .au-shell { display: grid; grid-template-columns: .9fr 1.1fr; gap: 95px; }
@@ -260,9 +262,9 @@
   .au-product-hero-layout { min-height: 550px; }
   .au-preview-frame { padding: 20px 16px; }
   .au-preview-frame li { padding-inline: 0; gap: 10px; }
-  .au-preview-frame li small { font-size: .67rem; }
+  .au-preview-frame li small { font-size: .8125rem; }
   .au-preview-mascot { right: -20px; bottom: -40px; width: 145px; height: 145px; }
-  .au-preview-frame .au-text-link { font-size: .67rem; margin-left: 0; }
+  .au-preview-frame .au-text-link { font-size: .8125rem; margin-left: 0; }
   .au-bridge > .au-shell { flex-wrap: wrap; }
   .au-bridge .au-text-link { margin-left: 0; }
   .au-bridge img { margin-left: auto; }
@@ -276,7 +278,7 @@
   .au-calculator > .au-shell { grid-template-columns: 1.3fr 1fr; }
   .au-calculator-result { padding-left: 26px; }
   .au-calculator-inputs { gap: 12px; }
-  .au-calculator-inputs label { font-size: .71rem; }
+  .au-calculator-inputs label { font-size: .8125rem; }
   .automation-site .wy-trail > .wy-shell { gap: 35px; grid-template-columns: 1fr 290px; }
   .automation-site .wy-trail img { height: 190px; }
   .automation-site .wy-plans { grid-template-columns: repeat(2, 1fr); }
@@ -355,6 +357,18 @@
   .automation-site .wy-plan-fit { font-size: .75rem; }
   .automation-site .wy-pricing-foot { font-size: .77rem; }
   .au-footer nav { font-size: .76rem; }
+}
+/* 365's plans read one per row on phones, like pricing's MSP cards. */
+@media (max-width: 520px) {
+  .automation-site .wy-plans { grid-template-columns: 1fr; }
+  .automation-site .wy-plan, .automation-site .wy-plan:nth-child(2) { display: grid; grid-template-columns: 1fr auto; align-items: start; column-gap: 16px; padding: 22px 20px; border-right: none; border-bottom: 1px solid var(--au-line); }
+  .automation-site .wy-plan:last-child { border-bottom: none; }
+  .automation-site .wy-plan h3 { grid-column: 1; grid-row: 1; margin: 0 0 6px; }
+  .automation-site .wy-plan p.wy-price { grid-column: 2; grid-row: 1 / span 2; font-size: 2.5rem; text-align: right; }
+  .automation-site .wy-price-unit { grid-column: 2; grid-row: 3; margin: 2px 0 0; text-align: right; }
+  .automation-site .wy-plan-fit { grid-column: 1; grid-row: 2 / span 2; min-height: 0; margin: 0; }
+  .automation-site .wy-plan .wy-button { grid-column: 1 / -1; margin-top: 16px; }
+  .automation-site .wy-plan ul { grid-column: 1 / -1; }
 }
 @media (max-width: 360px) {
   .automation-site .brand img { width: 117px; }

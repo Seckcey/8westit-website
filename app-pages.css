@@ -11,7 +11,7 @@
 .ad-lead { color: #cfdbeb !important; line-height: 1.72; max-width: 610px; }
 .ad-hero-note { color: #aebfd4 !important; font-size: .85rem; margin-top: 22px !important; }
 .ad-logo-panel { display: grid; place-items: center; min-height: 265px; padding: 32px; border: 1px solid #dbe6f4; border-radius: 16px; background: #fff; box-shadow: 0 22px 45px #0004; }
-.ad-logo-panel img { display: block; width: 100%; max-height: 245px; object-fit: contain; }
+.ad-logo-panel img { display: block; width: 100%; height: auto; max-height: 245px; object-fit: contain; }
 .ad-section-heading { max-width: 700px; }
 .ad-section-heading p:last-child { line-height: 1.7; }
 .ad-capabilities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 36px; }
