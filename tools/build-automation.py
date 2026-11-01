@@ -191,6 +191,13 @@ def picks(prefix,layout='rows',light=False):
     return f'<div class="{cls}" role="group" aria-label="Choose a plan">'+''.join(
       f'<div class="sf-pick"><span class="sf-pick__aud">{aud}</span><span class="sf-pick__price" id="{prefix}-{key}-price">{price}<span class="sf-pick__sep"> · </span><span class="sf-pick__note">{note}</span></span>'
       f'<a class="sf-btn sf-pick__go" href="{href}" aria-describedby="{prefix}-{key}-price">Choose<span class="sf-pick__what"> {what}</span></a></div>' for key,aud,price,note,href,what in tiles)+'</div>'
+def next_steps(kind):
+    """What happens after Start, in the approved order: account on 8 West ID, then review, then payment."""
+    choose='Choose your employee count' if kind=='business' else 'Choose any extra PCs'
+    return ('<div class="sf-next"><h3>What happens next</h3><ol role="list">'
+      '<li>You continue on 8 West ID (id.8westit.com) and create your account with an email code and a password.</li>'
+      f'<li>{choose}, then review your price, billing dates and cancellation steps.</li>'
+      '<li>Add a payment method to start your 7 free days. First bill on day 8 unless canceled.</li></ol></div>')
 def band():
     return (f'<section class="signup-band"><div class="au-shell"><div><h2>Find your everyday peace of mind.</h2>{TERMS_LINE}</div>'
       f'<div class="au-actions">{link("Choose business","/business-signup/")}{link("Choose family","/family-signup/")}</div></div></section>')
@@ -301,6 +308,7 @@ def customer_template(name,page='start'):
     for token,template in [('PACKAGES','customer-packages.html'),('FAQ','customer-faq.html'),('STEPS','customer-steps.html')]:
         body=body.replace('@@'+token+'@@',(SOURCE/template).read_text(encoding='utf-8').strip())
     values={'PICKS_HERO':picks('hero'),'TERMS_LINE':TERMS_LINE,'IDLINE':IDLINE,'BAND':band(),
+      'NEXT_BUSINESS':next_steps('business'),'NEXT_FAMILY':next_steps('family'),
       'PACKAGES_ID':'customer-plans' if page=='pricing' else 'packages',
       'PACKAGES_HEADING':HOME_PACKAGES_HEADING if page=='home' else '<h2 class="au-sr-only" id="packages-title">Choose your plan</h2>'}
     for token,value in values.items():body=body.replace('@@'+token+'@@',value)
@@ -345,7 +353,7 @@ def build():
     for slug,app in apps.items():outputs[slug+'/index.html']=app_page(slug,app,apps)
     outputs['start-here/index.html']=signup_page('free-trial.html','/start-here/','Free Trial for Small Businesses & Families','Compare Small Business Essentials and FamilyCare. Seven free days, payment method at signup, first billing on day 8 unless canceled.')
     outputs['business-signup/index.html']=signup_page('business-trial.html','/business-signup/','Small Business Essentials Free Trial','AI computer care and licensed Windows protection. $29 per paid employee per month, minimum 3. Seven free days; payment method required.')
-    outputs['family-signup/index.html']=signup_page('family-signup.html','/family-signup/','FamilyCare Free Trial','AI computer care and licensed Windows protection for your family. $39/month for 2 PCs or $69 for 5; extra PCs $15/month. Seven free days.')
+    outputs['family-signup/index.html']=signup_page('family-signup.html','/family-signup/','FamilyCare Free Trial','AI computer care and licensed Windows protection for your family. $39/month for 2 PCs or $69 for 5; extra PCs $15/month. Seven free days; payment method required.')
     pricing=(SOURCE/'pricing-page.html').read_text(encoding='utf-8')
     def refresh_schema(match):
         schema=json.loads(match[1])
