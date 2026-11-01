@@ -333,7 +333,7 @@
       return;
     }
 
-    if (href === "/pricing.html" || href === "pricing.html" || href === "#pricing") {
+    if (href === "/pricing.html" || href === "pricing.html" || href === "#pricing" || href === "/8-west-it-365/#pricing" || href === "/pricing.html#msp-plans") {
       trackEvent("pricing_link_clicked", { source_area: area });
       return;
     }

@@ -347,56 +347,11 @@ function markdownToHtml(markdown) {
 }
 
 function renderSiteHeader() {
-  return `
-  <header class="site-header" data-header>
-    <div class="container nav-shell">
-      <a class="brand" href="/" aria-label="8 West IT home">
-        <picture><source srcset="/assets/automation/8westit-horizontal-f22937cb.webp" type="image/webp"><img src="/assets/brand/corporate/8westit-horizontal-transparent-20260909.png" alt="8 West IT, LLC" width="1726" height="594"></picture>
-      </a>
-
-      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-nav-toggle>
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav class="site-nav" aria-label="Primary navigation" data-nav>
-        <a href="/services.html">Services</a>
-        <a href="/service-area.html">Service area</a>
-        <a href="/8-west-it-365/">8 West IT 365</a>
-        <a href="/blog/">Blog</a>
-        <a class="nav-cta" href="/#contact">Get IT support</a>
-      </nav>
-    </div>
-  </header>`;
+  return '\n  ' + frame('header.html');
 }
 
 function renderSiteFooter() {
-  return `
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <picture><source srcset="/assets/automation/8westit-horizontal-f22937cb.webp" type="image/webp"><img src="/assets/brand/corporate/8westit-horizontal-transparent-20260909.png" alt="8 West IT, LLC" width="1726" height="594"></picture>
-
-      <div>
-        <p>&copy; <span data-year></span> 8 West IT, LLC. All rights reserved.</p>
-        <p>
-          <a href="/services.html">Services</a>
-          <span aria-hidden="true"> · </span>
-          <a href="/service-area.html">Service area</a>
-          <span aria-hidden="true"> · </span>
-          <a href="/8-west-it-365/">8 West IT 365</a>
-          <span aria-hidden="true"> · </span>
-          <a href="/pricing.html">365 pricing</a>
-          <span aria-hidden="true"> · </span>
-          <a href="/blog/">Blog</a>
-          <span aria-hidden="true"> · </span>
-          <a href="https://id.8westit.com" rel="noopener">Sign in</a>
-          <span aria-hidden="true"> · </span>
-          <a href="/privacy.html">Privacy</a>
-        </p>
-      </div>
-    </div>
-  </footer>`;
+  return '\n  ' + frame('footer.html');
 }
 
 function renderLayout({ title, description, canonicalPath, ogType = 'website', body, schema = null, extraScripts = '' }) {

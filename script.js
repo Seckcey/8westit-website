@@ -33,7 +33,11 @@ if (navToggle && nav) {
   document.addEventListener('click', (event) => {
     if (!nav.contains(event.target) && !navToggle.contains(event.target)) setNavOpen(false);
   });
-  window.matchMedia('(min-width: 901px)').addEventListener('change', () => setNavOpen(false));
+  nav.addEventListener('focusout', (event) => {
+    const next = event.relatedTarget;
+    if (nav.classList.contains('is-open') && next && !nav.contains(next) && !navToggle.contains(next)) setNavOpen(false);
+  });
+  window.matchMedia('(min-width: 1101px)').addEventListener('change', () => setNavOpen(false));
   header?.classList.add('nav-ready');
 }
 

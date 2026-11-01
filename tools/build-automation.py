@@ -31,11 +31,40 @@ APP_ASSET_SIZES={'8-west-id':(512,512),'milepost':(1802,487),
 # page's <head>, so /site.css is always the last stylesheet.
 FONT='assets/fonts/inter-latin-wght-normal-3100e775.woff2'
 FRAME_HEAD='<link rel="preload" href="/'+FONT+'" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/site.css">'
-# Hand-written pages whose <!-- sf:region --> markers the generator fills, with their chrome type.
-FRAME_PAGES={'services.html':'customer','service-area.html':'customer','privacy.html':'customer',
- '404.html':'customer','signin.html':'msp','trail/index.html':'msp'}
+# Hand-written pages whose <!-- sf:region --> markers the generator fills, with their FRAME route.
+FRAME_PAGES={'services.html':'/services.html','service-area.html':'/service-area.html','privacy.html':'/privacy.html',
+ '404.html':'/404.html','signin.html':'/signin.html','trail/index.html':'/trail/'}
 BLOG_PAGES=['blog/index.html','blog/posts/*/index.html']
 GENERATED_BYTES={}
+# The one header and footer of every page but the retired Central notice. site_header() and
+# site_footer() read these; no page patches their output afterwards.
+SKIP='<a class="skip-link" href="#main">Skip to content</a>'
+PORTAL='https://safeharbor.8westit.com/portal/'
+ID_SIGNIN='https://id.8westit.com/'
+FOUNDING='https://id.8westit.com/signup.php?plan=founding'
+TRAIL_GAME='https://8wt.8westit.com/?utm_id=8w365-ft-2026-09&amp;utm_source=8westit&amp;utm_medium=website&amp;utm_campaign=founding_trail_sep_2026&amp;utm_source_platform=8westit&amp;utm_content=trail_mobile_nav'
+WALKTHROUGH='<span class="sf-cta-pre">Book a </span><span class="sf-cta-main">walkthrough</span>'
+IDLINE='<div class="sf-idline"><span>Veteran-owned</span> · <span>Based in San Diego / East County</span> · <span>Serving North America</span></div>'
+IDLINE_MSP=IDLINE.replace(' · <span>Serving North America</span>','')
+SIGNIN_LINKS=[(PORTAL,'Customer sign in'),(ID_SIGNIN,'MSP sign in')]
+# route: link set, CTA label, CTA href, CTA drawn as an outline (the first screen has its own gold
+# choice), and whether the footer carries site-footer (analytics source "footer", only where it did).
+FRAME={
+ '/':('customer','Free Trial','#packages',True,False),
+ '/start-here/':('customer','Free Trial','#packages',True,False),
+ '/business-signup/':('customer','Free Trial','#start',True,False),
+ '/family-signup/':('customer','Free Trial','#plans',True,False),
+ '/pricing.html':('pricing','Free Trial','#customer-plans',True,True),
+ '/services.html':('customer','Free Trial','/start-here/',False,True),
+ '/service-area.html':('customer','Free Trial','/start-here/',False,True),
+ '/privacy.html':('customer','Free Trial','/start-here/',False,True),
+ '/404.html':('customer','Free Trial','/start-here/',False,True),
+ 'blog':('customer','Free Trial','/start-here/',False,True),
+ '/plenipo/':('customer','Free Trial','/start-here/',False,False),
+ PRODUCT:('msp',WALKTHROUGH,'#contact',False,False),
+ 'app':('msp',WALKTHROUGH,PRODUCT+'#contact',False,False),
+ '/trail/':('msp','Get started',FOUNDING,False,True),
+ '/signin.html':('msp','Get started',FOUNDING,False,True)}
 
 def esc(value):return escape(str(value),quote=True)
 def js(value):return json.dumps(value,ensure_ascii=False).replace('<',r'\u003c')
@@ -46,7 +75,7 @@ def url(path):
     digest=hashlib.sha256(content).hexdigest()[:8]
     return '/'+path+'?v='+digest
 def arrow():return '<svg class="au-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>'
-def mark():return f'<picture><source srcset="/{BRAND}" type="image/webp"><img src="/{FALLBACK}" alt="8 West IT, LLC" width="1726" height="594"></picture>'
+def mark(attrs=''):return f'<picture><source srcset="/{BRAND}" type="image/webp"><img src="/{FALLBACK}" alt="8 West IT, LLC" width="1726" height="594"{attrs}></picture>'
 def image(path,alt='',cls='',width=1254,height=1254,eager=False):return f'<img class="{cls}" src="/{path}" alt="{esc(alt)}" width="{width}" height="{height}" loading="{"eager" if eager else "lazy"}" decoding="async">'
 def link(label,href,style='au-button',attrs=''):return f'<a class="{style}" href="{href}" {attrs}>{label}{arrow()}</a>'
 # Every exact-string edit states how many matches it expects, so a search string
@@ -86,6 +115,11 @@ def finalize(name, html):
     styles = re.findall(r'<link\b[^>]*\brel=["\']?stylesheet\b[^>]*>|<style\b', head)
     if not styles or styles[-1] != '<link rel="stylesheet" href="/site.css">':
         raise SystemExit(f'{name}: /site.css must be the last stylesheet before </head>')
+    if html.count('class="site-header sf-header"') != 1: raise SystemExit(f'{name}: expected the shared header once')
+    if html.count('<footer class="sf-footer') != 1: raise SystemExit(f'{name}: expected the shared footer once')
+    footer = html.split('<footer class="sf-footer')[1].split('</footer>')[0]
+    for label in ('Customer sign in', 'MSP sign in'):
+        if f'>{label}</a>' not in footer: raise SystemExit(f'{name}: the footer has lost "{label}"')
     return html
 def central_template(name, road=''):
     values={'ARROW':arrow(), 'DARK':url('assets/brand/central/central-on-dark.png'),
@@ -96,19 +130,60 @@ def central_template(name, road=''):
     source=(SOURCE/name).read_text(encoding='utf-8')
     for key,value in values.items(): source=source.replace('@@'+key+'@@',value)
     return source
-def header(product=False):
-    links=([(PRODUCT+'#westy','See it work'),(PRODUCT+'#apps','The suite'),('/pricing.html','Pricing'),('https://id.8westit.com/','Sign in')] if product else [('/#services','Services'),('/#how','How it works'),(PRODUCT,'For MSPs')])
-    return f'''<a class="skip-link" href="#main">Skip to content</a><header class="site-header au-header" data-header><div class="au-shell au-nav">
-<a class="brand" href="/" aria-label="8 West IT home">{mark()}</a>{'<a class="au-product-name" href="/8-west-it-365/">8 West IT 365</a>' if product else ''}
-<button class="nav-toggle" type="button" data-nav-toggle aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
-<nav class="site-nav" id="primary-nav" data-nav aria-label="Primary navigation">{''.join(f'<a href="{href}">{label}</a>' for href,label in links)}{link('Book a walkthrough' if product else 'Talk to our team','#contact')}</nav></div></header>'''
-def footer():return f'''<footer class="au-footer"><div class="au-shell"><a class="brand" href="/" aria-label="8 West IT home">{mark()}</a><nav aria-label="Footer navigation"><a href="/services.html">Services</a><a href="/service-area.html">Service area</a><a href="/8-west-it-365/">8 West IT 365</a><a href="/pricing.html">Pricing</a><a href="/blog/">Blog</a><a href="/privacy.html">Privacy</a><a href="https://id.8westit.com/">Sign in</a></nav><small>© <span data-year>2026</span> 8 West IT, LLC</small></div></footer>'''
+def nav_links(route,link_set):
+    if link_set=='customer':return [('/pricing.html#customer-plans','Plans &amp; pricing'),('/services.html','Services'),('/blog/','Blog'),(PRODUCT,'For MSPs'),*SIGNIN_LINKS]
+    if link_set=='pricing':return [('#customer-plans','Customer plans'),('#msp-plans','MSP plans'),(PRODUCT,'For MSPs'),*SIGNIN_LINKS]
+    pricing='#pricing' if route==PRODUCT else PRODUCT+'#pricing'
+    game=[(TRAIL_GAME,'Play the Trail<span class="sf-sr"> (opens in a new tab)</span>')] if route=='/trail/' else []
+    return [(PRODUCT+'#westy','See it work'),(PRODUCT+'#apps','The suite'),(pricing,'Pricing'),*game,(ID_SIGNIN,'MSP sign in')]
+def nav_item(route,href,label):
+    if href==route:return f'<span aria-current="page">{label}</span>'
+    # On 365 the row's "See plans" is this link at 1100px and below, so only one shows at any width.
+    dup=' class="sf-dup"' if route==PRODUCT and href=='#pricing' else ''
+    new_tab=' target="_blank" rel="noopener noreferrer"' if href==TRAIL_GAME else ''
+    return f'<a{dup} href="{href}"{new_tab}>{label}</a>'
+def site_header(route):
+    link_set,label,href,outline,_=FRAME[route]
+    product=f'<a class="sf-product" href="{PRODUCT}">8 West IT 365</a>' if link_set=='msp' else ''
+    style='sf-btn sf-btn--line sf-cta' if outline else 'sf-btn sf-cta'
+    # The CTA is doubled so the DOM order matches the visual order: in the menu on desktop, beside the
+    # toggle at 1100px and below. 365 alone has a different row CTA from its desktop walkthrough.
+    row=f'<a class="{style} sf-cta--row" href="{href}">{label}</a>'
+    menu=f'<a class="{style} sf-dup" href="{href}">{label}</a>'
+    if route==PRODUCT:
+        product='<span class="sf-product" aria-current="page">8 West IT 365</span>'
+        row='<a class="sf-btn sf-btn--line sf-cta sf-cta--row" href="#pricing">See plans</a>'
+        menu=f'<a class="{style}" href="{href}">{label}</a>'
+    links=''.join(nav_item(route,*item) for item in nav_links(route,link_set))
+    return f'''<header class="site-header sf-header" data-header><div class="sf-shell sf-bar">
+<a class="sf-brand" href="/" aria-label="8 West IT home">{mark()}</a>{product}
+{row}
+<button class="sf-toggle" type="button" data-nav-toggle aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+<nav class="sf-nav" id="primary-nav" data-nav aria-label="Primary navigation">{links}{menu}</nav>
+</div></header>'''
+def site_footer(route):
+    link_set,*_,analytics_footer=FRAME[route]
+    groups=[('Computer care',[('/start-here/','Free Trial'),('/pricing.html','Plans &amp; pricing')]),
+      ('For MSPs',[(PRODUCT,'8 West IT 365'),(PRODUCT+'#pricing','MSP plans'),*([(PRODUCT+'#app-directory','Explore apps')] if route=='app' else [])]),
+      ('Company',[('/services.html','Services'),('/service-area.html','Service area'),('/blog/','Blog'),('/privacy.html','Privacy'),*([('/plenipo/','Plenipo')] if route in ('/','/plenipo/') else [])]),
+      ('Sign in',SIGNIN_LINKS)]
+    if link_set=='msp':groups=groups[1:]
+    def anchor(href,label):return f'<a href="{href}" aria-current="page">{label}</a>' if href==route else f'<a href="{href}">{label}</a>'
+    nav='\n'.join(f'<div><h2 class="sf-foot-h">{title}</h2>{"".join(anchor(*item) for item in links)}</div>' for title,links in groups)
+    logo=mark(' loading="lazy" decoding="async"')
+    return f'''<footer class="sf-footer{' site-footer' if analytics_footer else ''}"><div class="sf-shell sf-foot">
+<div class="sf-foot-id"><a class="sf-brand" href="/" aria-label="8 West IT home">{logo}</a>
+{IDLINE_MSP if link_set=='msp' else IDLINE}</div>
+<nav class="sf-foot-nav" aria-label="Footer navigation">
+{nav}
+</nav>
+<small class="sf-copy">© <span data-year>2026</span> 8 West IT, LLC</small>
+</div></footer>'''
 def plenipo_template(name):
     values={'ARROW':arrow(), 'SQUARE':url('assets/brand/plenipo/plenipo-square-on-light.png'),
       'DARK':url('assets/brand/plenipo/plenipo-horizontal-on-dark.png'),
       'AUTOCSS':url('automation.css'), 'PLENIPOCSS':url('plenipo.css'), 'SCRIPT':url('script.js'),
-      'HEADER':patch(header(),'href="#contact"','href="/#contact"'),
-      'FOOTER':patch(footer(),'<a href="/services.html">Services</a>','<a href="/plenipo/">Plenipo</a><a href="/services.html">Services</a>')}
+      'HEADER':SKIP+site_header('/plenipo/'),'FOOTER':site_footer('/plenipo/')}
     source=(SOURCE/name).read_text(encoding='utf-8')
     for key,value in values.items():source=source.replace('@@'+key+'@@',value)
     return source
@@ -131,21 +206,19 @@ def app_page(slug,app,apps):
       {'@type':'ListItem','position':2,'name':'8 West IT 365','item':BASE+PRODUCT},
       {'@type':'ListItem','position':3,'name':app['name'],'item':BASE+route}]}
     capabilities=''.join(f'<article><span class="ad-card-number">0{i}</span><h3>{esc(heading)}</h3><p>{esc(copy)}</p></article>' for i,(heading,copy) in enumerate(app['capabilities'],1))
-    header_html=patch(header(True),'href="#contact"','href="/8-west-it-365/#contact"')
-    footer_html=patch(footer(),'<a href="/pricing.html">Pricing</a>','<a href="/8-west-it-365/#app-directory">Explore apps</a><a href="/pricing.html">Pricing</a>')
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="theme-color" content="#07172b"><link rel="canonical" href="{BASE}{route}">
 <link rel="icon" href="/assets/brand/corporate/8westit-square-20260907.png" type="image/png"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:site_name" content="8 West IT"><meta property="og:url" content="{BASE}{route}"><meta property="og:image" content="{image_url}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{image_url}">
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="{url('automation.css')}"><link rel="stylesheet" href="{url('app-pages.css')}">
 <script type="application/ld+json">{js(schema)}</script><script type="application/ld+json">{js(breadcrumb)}</script></head>
-<body class="automation-site app-discovery">{header_html}<main id="main" tabindex="-1">
+<body class="automation-site app-discovery">{SKIP}{site_header('app')}<main id="main" tabindex="-1">
 <nav class="au-shell ad-breadcrumb" aria-label="Breadcrumb"><a href="/">8 West IT</a><span aria-hidden="true">/</span><a href="/8-west-it-365/">8 West IT 365</a><span aria-hidden="true">/</span><span aria-current="page">{esc(app['name'])}</span></nav>
 <section class="ad-hero"><div class="au-shell ad-hero-layout"><div><p class="ad-eyebrow">8 West IT 365 · {esc(app['label'])}</p><h1>{esc(app['name'])}</h1><p class="ad-tagline">{esc(app['headline'])}</p><p class="ad-lead">{esc(app['summary'])}</p><div class="au-actions"><a class="au-button" href="#capabilities">Explore {esc(app['name'])} {arrow()}</a><a class="au-button au-outline-light" href="/8-west-it-365/#contact">Book a walkthrough {arrow()}</a></div><p class="ad-hero-note">Public product information · App access requires an authorized account</p></div><div class="ad-logo-panel"><img src="{app_asset(slug)}" alt="{esc(app['name'])} logo" width="{logo_width}" height="{logo_height}" fetchpriority="high" decoding="async"></div></div></section>
 <section class="ad-intro au-section" id="capabilities"><div class="au-shell"><div class="ad-section-heading"><p class="ad-eyebrow">What it does</p><h2>Useful work, with a clear owner.</h2><p>{esc(description)}</p></div><div class="ad-capabilities">{capabilities}</div></div></section>
 <section class="ad-status au-section"><div class="au-shell ad-status-layout"><div><p class="ad-eyebrow">Current boundary</p><h2>Where {esc(app['name'])} stands.</h2><p>{esc(app['boundary'])}</p></div><div class="ad-availability"><h3>Access and rollout</h3><p>{esc(app['availability'])}</p><a href="{esc(app['access_url'])}" target="_blank" rel="noopener noreferrer">{esc(app['access_label'])} <span class="ad-external" aria-hidden="true">↗</span><span class="au-sr-only"> (opens in a new tab)</span></a><small>For people who already have access. This link opens the application, not a public signup.</small></div></div></section>
 {app_directory(apps)}
 <section class="ad-closing"><div class="au-shell"><p class="ad-eyebrow">For MSPs and IT support teams</p><h2>See how the apps fit your work.</h2><p>Talk with 8 West IT about your team, current access, and which workflows are ready for you.</p><a class="au-button" href="/8-west-it-365/#contact">Book a walkthrough {arrow()}</a></div></section>
-</main>{footer_html}<script src="{url('script.js')}" defer></script><script src="/analytics.js" defer></script></body></html>\n'''
+</main>{site_footer('app')}<script src="{url('script.js')}" defer></script><script src="/analytics.js" defer></script></body></html>\n'''
 def faq_schema(faqs):return {'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':f['question'],'acceptedAnswer':{'@type':'Answer','text':f['answer']}} for f in faqs]}
 def faqs_html(faqs):return ''.join(f'<details><summary>{esc(f["question"])}<span aria-hidden="true"></span></summary><p>{esc(f["answer"])}</p></details>' for f in faqs)
 def software():return {'@context':'https://schema.org','@type':'SoftwareApplication','name':'8 West IT 365','slogan':'Work where life takes you.','applicationCategory':'BusinessApplication','operatingSystem':'Web','url':BASE+PRODUCT,'description':'Connected monitoring, support, billing, knowledge and identity for MSPs, with approval-based automation in a controlled internal pilot.','publisher':{'@type':'Organization','name':'8 West IT, LLC','url':BASE+'/'},'offers':{'@type':'AggregateOffer','priceCurrency':'USD','lowPrice':'39','highPrice':'119','offerCount':'4','unitText':'per technician per month'}}
@@ -158,15 +231,13 @@ def shell(body,product,data,extra_head=''):
     manifest='/site-365.webmanifest' if product else '/site.webmanifest?v=20260907-branding'
     icon='/assets/brand/8w365/favicon-32x32.png?v=73d0cb4d' if product else '/assets/brand/corporate/8westit-square-20260907.png'
     extra_css=url('app-pages.css') if product else url('central.css')
-    header_html=header(True) if product else signup_header()
-    footer_html=footer() if product else customer_signin_links(patch(footer(),'<a href="/services.html">Services</a>','<a href="/plenipo/">Plenipo</a><a href="/services.html">Services</a>'))
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="theme-color" content="#07172b"><meta name="google-site-verification" content="W77Vf4sLzboqGHIn2HCyINqq4IM2fahChsLFxmsAo6I">
 <link rel="canonical" href="{BASE}{route}"><link rel="icon" href="{icon}" type="image/png"><link rel="apple-touch-icon" href="{icon}"><link rel="manifest" href="{manifest}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:site_name" content="{'8 West IT 365' if product else '8 West IT, LLC'}"><meta property="og:url" content="{BASE}{route}"><meta property="og:image" content="{BASE}{url(og)}"><meta property="og:image:width" content="{1200 if product else 1254}"><meta property="og:image:height" content="{630 if product else 1254}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}{url(og)}">
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="{url('automation.css')}"><link rel="stylesheet" href="{extra_css}">
 <script type="application/ld+json">{js(schema)}</script>{f'<script type="application/ld+json">{js(faq_schema(data["faqs"]))}</script>' if product else ''}
-{extra_head}</head><body class="{'product-landing' if product else 'business-home'} westy-site automation-site">{header_html}<main id="main" tabindex="-1">{body}</main>{footer_html}
+{extra_head}</head><body class="{'product-landing' if product else 'business-home'} westy-site automation-site">{SKIP}{site_header(route)}<main id="main" tabindex="-1">{body}</main>{site_footer(route)}
 <script src="{url('script.js')}" defer></script><script src="{url('westy.js')}" defer></script><script src="/analytics.js" defer></script>{f'<script src="{url("automation-data.js")}" defer></script>' if product else ''}<script src="{url('automation.js')}" defer></script></body></html>\n'''
 def contact(product=False):
     form=(SOURCE/('walkthrough-form.html' if product else 'consultation-form.html')).read_text(encoding='utf-8')
@@ -208,17 +279,6 @@ def product(data,road,apps):
 <section class="au-proof au-section" id="proof"><div class="au-shell"><div><h2>Built by the MSP that uses it.</h2><p>8 West IT is the managed service provider behind 8 West IT 365. We use the live tools in our own operation.</p><p>Our own managed service business goes first. We verify each customer connection before calling it ready for that workflow.</p><p><strong>Frank Gonzalez</strong> · Founder, 8 West IT</p></div><div><p class="product-name" aria-label="8 West IT 365">8 West IT <span>365</span></p><p class="wy-tagline">Work where life takes you.</p><p>For MSPs and IT support businesses worldwide.</p></div></div></section>
 {trail}{plans}
 <section class="au-section au-faq" id="answers"><div class="au-shell"><div><h2>Start with a walkthrough.</h2><p>See how the suite fits your team, then choose a plan.</p><div class="au-actions">{link('Book a walkthrough','#contact')}{link('View current pricing','/pricing.html','au-text-link')}</div></div><div>{faqs_html(data['faqs'])}</div></div></section>{contact(True)}'''
-def signup_header():
-    source=patch(header(),'Talk to our team','Free Trial')
-    source=patch(source,'href="#contact"','href="/start-here/"')
-    source=patch(source,'<a href="/#services">Services</a>','<a href="/pricing.html#customer-plans">Plans & pricing</a>')
-    return patch(source,'<a href="/#how">How it works</a>','<a href="https://safeharbor.8westit.com/portal/">Customer sign in</a>')
-
-def customer_signin_links(source,n=1):
-    return patch(source,'<a href="https://id.8westit.com/">Sign in</a>',
-        '<a href="https://safeharbor.8westit.com/portal/">Customer sign in</a>'
-        '<a href="https://id.8westit.com/">MSP sign in</a>',n)
-
 def customer_template(name):
     body=(SOURCE/name).read_text(encoding='utf-8')
     for token,template in [('PACKAGES','customer-packages.html'),('FAQ','customer-faq.html')]:
@@ -241,11 +301,13 @@ def signup_page(template, route, title, description):
 <title>{esc(title)} | 8 West IT</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{BASE}{route}">
 <meta property="og:title" content="{esc(title)} | 8 West IT"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE}{route}">
 <link rel="icon" href="/assets/brand/corporate/8westit-square-20260907.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="{url('automation.css')}"><link rel="stylesheet" href="{url('signup.css')}"></head>
-<body class="automation-site signup-page">{signup_header()}<main id="main" tabindex="-1">{body}</main>{customer_signin_links(footer())}
+<body class="automation-site signup-page">{SKIP}{site_header(route)}<main id="main" tabindex="-1">{body}</main>{site_footer(route)}
 <script src="{url('script.js')}" defer></script><script src="/analytics.js" defer></script></body></html>
 '''
 
-def stale_blog():return [p for pattern in BLOG_PAGES for p in sorted(ROOT.glob(pattern)) if FRAME_HEAD not in p.read_text(encoding='utf-8')]
+def stale_blog():
+    chrome=(FRAME_HEAD,site_header('blog'),site_footer('blog'))
+    return [p for pattern in BLOG_PAGES for p in sorted(ROOT.glob(pattern)) if not all(part in p.read_text(encoding='utf-8') for part in chrome)]
 def build():
     check_font()
     data=json.loads((SOURCE/'content.json').read_text(encoding='utf-8'))
@@ -271,19 +333,23 @@ def build():
         return '<script type="application/ld+json">'+js(schema)+'</script>'
     pricing=rsub(r'<script type="application/ld\+json">(.*?)</script>',refresh_schema,pricing,2,flags=re.S)
     pricing=rsub(r'(<div class="wy-shell wy-faq-shell">\s*<h2>.*?</h2>).*?(</div>\s*</section>)',lambda m:m[1]+faqs_html(data['faqs'])+m[2],pricing,1,flags=re.S)
-    pricing=patch(pricing,f'<img src="/{FALLBACK}" alt="8 West IT, LLC" width="1726" height="594">',mark(),2)
+    pricing=patch(pricing,'@@SITE_HEADER@@',site_header('/pricing.html'))
+    pricing=patch(pricing,'@@SITE_FOOTER@@',site_footer('/pricing.html'))
     pricing=patch(pricing,'</head>',f'<link rel="stylesheet" href="{url("automation.css")}"><link rel="stylesheet" href="{url("signup.css")}"></head>')
     pricing=patch(pricing,'<main id="main">','<main id="main"><div class="automation-site"><section class="signup-intro" id="customer-plans"><div class="au-shell"><p class="signup-eyebrow">Small businesses & families</p><h1>Pick your people.<br>We’ll help care for their PCs.</h1><p>Simple monthly plans. Seven days free. Payment method required; first billing on day 8 unless canceled.</p></div></section>'+customer_template('customer-packages.html')+customer_template('customer-faq.html')+'</div>')
-    pricing=patch(pricing,'<a href="/pricing.html">Pricing</a>','<a href="/pricing.html#customer-plans">Customer plans</a><a href="#msp-plans">MSP plans</a>')
-    pricing=patch(pricing,'<a class="wy-button" href="https://id.8westit.com/signup.php?plan=founding">Get started</a>','<a class="wy-button" href="/start-here/">Free Trial</a>')
     pricing=rsub(r'<title>.*?</title>','<title>Small Business, FamilyCare & MSP Pricing | 8 West IT</title>',pricing,1)
     pricing=rsub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*',r'\g<1>Compare Small Business Essentials from $87/month, FamilyCare from $39/month, and separate MSP plans. Customer plans include seven free days with a payment method at signup.',pricing,2)
     pricing=rsub(r'(<meta property="og:title" content=")[^"]*',r'\g<1>Small Business, FamilyCare & MSP Pricing | 8 West IT',pricing,1)
-    outputs['pricing.html']=customer_signin_links(pricing,2)
+    outputs['pricing.html']=pricing
     # Hand-written pages stay hand-written; only their sf: regions are generated.
-    for name in FRAME_PAGES:outputs[name]=splice((ROOT/name).read_text(encoding='utf-8'),'head',FRAME_HEAD)
-    # The blog tool reads this partial (tools/ never ships).
+    for name,route in FRAME_PAGES.items():
+        page=splice((ROOT/name).read_text(encoding='utf-8'),'head',FRAME_HEAD)
+        page=splice(page,'header',site_header(route))
+        outputs[name]=splice(page,'footer',site_footer(route))
+    # The blog tool reads these partials (tools/ never ships).
     outputs['tools/site-frame/head.html']=FRAME_HEAD+'\n'
+    outputs['tools/site-frame/header.html']=site_header('blog')+'\n'
+    outputs['tools/site-frame/footer.html']=site_footer('blog')+'\n'
     for name,html in outputs.items():
         if name.endswith('.html'):outputs[name]=finalize(name,html)
     return outputs
