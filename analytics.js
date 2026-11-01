@@ -41,6 +41,13 @@
     const target = event.target;
     window.requestAnimationFrame(function () { liftClearOfPrompt(target); });
     window.setTimeout(function () { liftClearOfPrompt(target); }, 450);
+    // A long smooth scroll (e.g. Tab wrapping to the top) can outlast that; re-check when it ends. The listener
+    // lives only briefly, so a later scroll by the visitor is never overridden.
+    if ("onscrollend" in window) {
+      const onScrollEnd = function () { liftClearOfPrompt(target); };
+      window.addEventListener("scrollend", onScrollEnd, { once: true });
+      window.setTimeout(function () { window.removeEventListener("scrollend", onScrollEnd); }, 1500);
+    }
   }
 
   function liftClearOfPrompt(target) {
