@@ -15,7 +15,7 @@
  --sf-eyebrow-dark:#f5c569;--sf-eyebrow-light:#8a5a12;--sf-teal:#0b7773;--sf-link:#164c77;--sf-field:#6b8091;
  --sf-focus-light:#164c77;--sf-focus-dark:#f5c569;--sf-focus-gold:#071b2c;--sf-focus:var(--sf-focus-light);
  --sf-font:"Inter","Inter Fallback",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
- --sf-h1:clamp(1.875rem,1.25rem + 2.6vw,3.5rem);--sf-h2:clamp(1.625rem,1.2rem + 1.6vw,2.5rem);--sf-h3:1.25rem;
+ --sf-h1:clamp(1.875rem,1.25rem + 2.6vw,3.5rem);--sf-h2:clamp(1.5rem,1.1rem + 1.6vw,2.5rem);--sf-h3:1.25rem;
  --sf-lead:clamp(1rem,.95rem + .25vw,1.125rem);--sf-small:.875rem;--sf-fine:.8125rem;
  --sf-s1:4px;--sf-s2:8px;--sf-s3:12px;--sf-s4:16px;--sf-s5:24px;--sf-s6:32px;--sf-s7:48px;--sf-s8:64px;--sf-section:clamp(48px,6vw,88px);
  --sf-shell:1180px;--sf-gutter:40px;--sf-header-h:80px;--sf-radius:8px;--sf-radius-card:16px;--sf-tap:44px;
@@ -37,7 +37,7 @@ body,.automation-site,.westy-site{font-family:var(--sf-font)}
 .sf-shell{width:min(var(--sf-shell),calc(100% - 2*var(--sf-gutter)));margin-inline:auto}
 .sf-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 :focus-visible{outline:3px solid var(--sf-focus);outline-offset:3px}
-:is(.skip-link,.site-header,.site-footer,.sf-footer,.analytics-consent,.signup-intro,.au-hero,.au-calculator,.ad-hero,.ad-closing,.plenipo-hero,.plenipo-closing,.hero,.signin-hero,.blog-post-hero,.wy-pricing-intro,.wy-contact-dark,.trail-page){--sf-focus:var(--sf-focus-dark)}
+:is(.skip-link,.site-header,.site-footer,.sf-footer,.ad-breadcrumb,.plenipo-breadcrumb,.analytics-consent,.signup-intro,.au-hero,.au-calculator,.ad-hero,.ad-closing,.plenipo-hero,.plenipo-closing,.hero,.signin-hero,.blog-post-hero,.wy-pricing-intro,.wy-contact-dark,.trail-page){--sf-focus:var(--sf-focus-dark)}
 :is(.signup-band,.trail-landing-panel){--sf-focus:var(--sf-focus-gold)}
 :is(.sf-start,.sf-paths,.trial-package,.contact-card,.blog-post-body){--sf-focus:var(--sf-focus-light)}
 .sf-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--sf-tap);padding:10px 18px;border:1px solid transparent;border-radius:var(--sf-radius);background:var(--sf-gold);color:var(--sf-navy);font:700 var(--sf-small)/1.2 var(--sf-font);text-decoration:none;white-space:nowrap;cursor:pointer}
@@ -61,7 +61,11 @@ body:not(.westy-site) .button-primary{background:var(--sf-gold);color:var(--sf-n
 .sf-cta{gap:0}.sf-cta-pre{white-space:pre}
 .sf-cta--row,.sf-toggle{display:none}
 .sf-toggle{place-content:center;gap:4px;width:var(--sf-tap);height:var(--sf-tap);padding:0;border:1px solid #ffffff73;border-radius:var(--sf-radius);background:transparent;cursor:pointer}
-.sf-toggle span{display:block;width:20px;height:2px;background:#fff}
+.sf-toggle span{display:block;width:20px;height:2px;background:#fff;transition:transform .2s,opacity .2s}
+/* The open menu: the toggle becomes a close mark, and the header casts a shadow over the page. */
+.sf-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}.sf-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}.sf-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.sf-header:has(.sf-nav.is-open){box-shadow:0 16px 32px #00000059}
+@media (prefers-reduced-motion:reduce){.sf-toggle span{transition:none}}
 /* The row CTA's margins hold the top row at header height when the menu opens below it. The open menu scrolls, so it clips: it keeps room for a focus ring inside its box. */
 @media (max-width:1100px){
  .sf-bar{column-gap:10px}.sf-header .sf-brand img{width:154px}
@@ -83,17 +87,23 @@ body:not(.westy-site) .button-primary{background:var(--sf-gold);color:var(--sf-n
 @media (forced-colors:active){.sf-toggle span{background:ButtonText;forced-color-adjust:none}}
 html{scroll-padding-top:calc(var(--sf-header-h) + 16px)}
 /* Shared footer. No <p> appears in the chrome, so p{color:var(--muted)} cannot reach it. */
-.sf-footer{margin:0;padding:48px 0 32px;border:0;background:var(--sf-navy);color:var(--sf-on-navy-2);font:400 var(--sf-small)/1.5 var(--sf-font)}
+.sf-footer{margin:0;padding:48px 0 32px;border:0;border-top:1px solid #ffffff1f;background:var(--sf-navy);color:var(--sf-on-navy-2);font:400 var(--sf-small)/1.5 var(--sf-font)}
 .sf-foot{display:grid;grid-template-columns:minmax(200px,1fr) 3fr;gap:32px 48px;align-items:start}
 .sf-footer .sf-brand img{display:block;width:182px;height:auto;border-radius:0}
-.sf-foot-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.sf-foot-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px}
 .sf-footer .sf-foot-h{margin:0 0 8px;color:var(--sf-eyebrow-dark);font:800 var(--sf-fine)/1.3 var(--sf-font);letter-spacing:.08em;text-transform:uppercase}
 .sf-foot-nav a{display:flex;align-items:center;width:fit-content;min-height:32px;color:var(--sf-on-navy);text-decoration:none}
 .sf-foot-nav a:hover{color:#fff;text-decoration:underline}
 .sf-footer .sf-copy{grid-column:1/-1;display:block;padding-top:16px;border-top:1px solid #ffffff26;font-size:var(--sf-fine)}
-@media (max-width:900px){.sf-foot{grid-template-columns:1fr}.sf-foot-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.sf-foot{grid-template-columns:1fr}}
 /* The identity line, used by the footer and the page heroes. */
-.sf-idline{margin-top:12px;font-size:var(--sf-fine);line-height:1.5;color:var(--sf-on-navy-2)}.sf-idline span{white-space:nowrap}
+.sf-idline{margin-top:12px;font-size:var(--sf-fine);line-height:1.5;color:var(--sf-on-navy-2)}
+/* Lists joined by " · " (identity line, eyebrows, claims). An item moves to the next line whole (it wraps inside
+   only if it is wider than the line); each separator travels with the item after it and is clipped when that item
+   starts a line, so no line starts or ends with a dot. */
+.sf-parts{display:flex;flex-wrap:wrap;margin-left:-.9em;clip-path:inset(-.5em -.5em -.5em .9em)}
+.sf-parts>span{position:relative;padding-left:.9em}
+.sf-parts .sf-sep{position:absolute;left:.22em}
 /* Analytics prompt: a flush bottom bar, static on short screens. analytics.js reserves its height
    (--consent-reserve) while it is open, so it never covers the page's last content or a focused control. */
 .analytics-consent{position:fixed;z-index:9998;left:0;right:0;bottom:0;margin:0;max-height:calc(100vh - var(--sf-header-h));max-height:calc(100dvh - var(--sf-header-h));overflow-y:auto;overscroll-behavior:contain;padding:12px var(--sf-gutter) calc(12px + env(safe-area-inset-bottom,0px));background:var(--sf-navy);color:var(--sf-on-navy);border-top:2px solid var(--sf-gold);box-shadow:0 -6px 20px #00000033;font:400 var(--sf-fine)/1.45 var(--sf-font)}
@@ -104,21 +114,21 @@ html{scroll-padding-top:calc(var(--sf-header-h) + 16px)}
 .analytics-consent .analytics-consent__link{margin-left:.4em;color:var(--sf-eyebrow-dark);font-weight:700}
 /* Equal columns sized to the longer label, so Decline and Allow stay identical and on one line. */
 .analytics-consent .analytics-consent__actions{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
-.analytics-consent .analytics-consent__actions .button{width:auto;min-width:132px;white-space:nowrap;min-height:var(--sf-tap);padding:0 16px;border:1px solid #ffffffb3;border-radius:var(--sf-radius);background:transparent;color:#fff;font:700 var(--sf-small)/1.2 var(--sf-font);box-shadow:none;transform:none;cursor:pointer}
-.analytics-consent .analytics-consent__actions .button:hover{background:#ffffff1a}
-@media (max-width:700px){.analytics-consent .analytics-consent__body{grid-template-columns:1fr}.analytics-consent .analytics-consent__actions .button{min-width:0;white-space:normal}}
+.analytics-consent .analytics-consent__actions .button:is(.button-primary,.button-secondary){width:auto;min-width:132px;white-space:nowrap;min-height:var(--sf-tap);padding:0 16px;border:1px solid #ffffffb3;border-radius:var(--sf-radius);background:transparent;color:#fff;font:700 var(--sf-small)/1.2 var(--sf-font);box-shadow:none;transform:none;cursor:pointer}
+.analytics-consent .analytics-consent__actions .button:is(.button-primary,.button-secondary):hover{background:#ffffff1a}
+@media (max-width:700px){.analytics-consent .analytics-consent__body{grid-template-columns:1fr}.analytics-consent .analytics-consent__actions .button:is(.button-primary,.button-secondary){min-width:0;white-space:normal}}
 @media (max-height:500px){.analytics-consent{position:static;max-height:none;box-shadow:none;border-top:0;border-bottom:2px solid var(--sf-gold)}}
 html.consent-open{scroll-padding-bottom:calc(var(--consent-reserve) + 8px)}
 html.consent-open body{padding-bottom:var(--consent-reserve)}
 /* Plan picks: two tiles, each a whole-tile link to its plan page. The price line describes the link. */
-.sf-picks{container:picks/inline-size;display:grid;gap:10px;max-width:520px;margin-top:24px}.sf-picks--split{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;gap:12px}
+.sf-picks{container:picks/inline-size;display:grid;grid-auto-rows:1fr;gap:10px;max-width:520px;margin-top:24px}.sf-picks--split{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;gap:12px}
 .sf-pick{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"aud go" "price go";gap:2px 16px;align-items:center;padding:12px 16px;border:1px solid #ffffff59;border-radius:12px;background:#ffffff0f;color:var(--sf-on-navy);transition:border-color .15s,background-color .15s}
-.sf-picks--split .sf-pick{grid-template-columns:1fr;grid-template-areas:"aud" "price" "go";align-content:start}
+.sf-picks--split .sf-pick{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;grid-template-areas:"aud" "price" "go"}
 .sf-pick__aud{grid-area:aud;color:var(--sf-eyebrow-dark);font:800 var(--sf-fine)/1.3 var(--sf-font);letter-spacing:.08em;text-transform:uppercase}
 .sf-pick__price{grid-area:price;font-size:var(--sf-small);line-height:1.45;text-wrap:balance}.sf-pick__price strong{color:#fff;font-size:1.25rem;letter-spacing:-.01em}
 .sf-pick__note{display:block;color:var(--sf-on-navy-2);font-size:var(--sf-fine)}.sf-pick__note::first-letter{text-transform:uppercase}
 .sf-pick__sep{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.sf-pick__go{grid-area:go;min-width:11.5em;gap:0}.sf-pick__what{white-space:pre}.sf-picks--split .sf-pick__go{justify-self:start;margin-top:10px}
+.sf-pick__go{grid-area:go;min-width:11.5em;gap:0}.sf-pick__what{white-space:pre}.sf-picks--split .sf-pick__go{justify-self:start;align-self:end;margin-top:10px}
 .sf-pick__go::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .sf-pick:hover{border-color:var(--sf-gold);background:#ffffff17}.sf-pick:has(.sf-pick__go:focus-visible){outline:3px solid var(--sf-focus);outline-offset:3px}
 @supports selector(:has(*)){.sf-pick .sf-pick__go:focus-visible{outline:none}}
@@ -133,13 +143,43 @@ html.consent-open body{padding-bottom:var(--consent-reserve)}
 .sf-terms-line{margin-top:12px;font:600 var(--sf-small)/1.45 var(--sf-font);color:var(--sf-on-navy);text-wrap:pretty}
 .sf-on-light :is(.sf-terms-line,.sf-idline){color:var(--sf-muted)}.signup-band .sf-terms-line{color:var(--sf-navy)}
 /* Services: two ways to work with 8 West IT (managed services, or the AI computer-care plans). */
-.sf-paths{background:#fff}.sf-paths :is(h2,h3){color:var(--sf-ink)}body:not(.westy-site) .sf-paths h2{margin:0 0 28px;font-size:var(--sf-h2);line-height:1.15;letter-spacing:-.03em}
-.sf-paths__grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.sf-paths__grid>div{padding:28px;border:1px solid var(--sf-line);border-radius:var(--sf-radius-card);background:var(--sf-paper)}
+.sf-paths{background:var(--sf-paper)}.sf-paths :is(h2,h3){color:var(--sf-ink)}body:not(.westy-site) .sf-paths h2{margin:0 0 28px;font-size:var(--sf-h2);line-height:1.15;letter-spacing:-.03em}
+.sf-paths__grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.sf-paths__grid>div{padding:28px;border:1px solid var(--sf-line);border-radius:var(--sf-radius-card);background:#fff}
+.sf-paths .sf-picks--light .sf-pick{background:var(--sf-paper)}
+@media (min-width:651px){.sf-paths .button{width:auto}}
 .sf-paths__grid h3{margin:0 0 10px;font-size:var(--sf-h3)}.sf-paths__grid p{margin:0 0 18px;color:var(--sf-muted)}
 .sf-paths .sf-picks{margin-top:0}
 body:not(.westy-site) .sf-paths .button-secondary{color:var(--sf-ink);border-color:#53647b;background:transparent}
 @media (max-width:820px){.sf-paths__grid{grid-template-columns:1fr}}
 @media (max-width:650px){.sf-paths__grid>div{padding:16px}}
+@media (max-width:480px){.sf-paths__grid>div{padding-inline:12px}}
 /* Home's hidden "8 West IT 365" label must not pull in the Righteous font (W-70). */
 .au-bridge .product-name{font-family:inherit}
+/* Pricing's MSP half joins the shared system and matches 365's plan table: one navy, the shared heading scale,
+   left alignment, white and paper surfaces, no side mascot, and no plan singled out (365 highlights none). */
+.product-pricing .wy-pricing-intro{background:var(--sf-navy);text-align:left}
+.product-pricing .wy-pricing-intro h2{font-weight:700}
+.product-pricing .wy-pricing-intro .wy-text-link{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.product-pricing :is(.wy-pricing,.wy-faq,.wy-contact) h2{font-size:var(--sf-h2);font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.product-pricing .wy-pricing{background:#fff}
+.product-pricing .wy-pricing h2,.product-pricing .wy-faq h2{text-align:left}
+.product-pricing .wy-pricing h2{margin-bottom:0}
+.product-pricing .wy-price-character{display:none}
+.product-pricing .wy-pricing-layout{display:block}
+.product-pricing .wy-plan,.product-pricing .wy-plan:first-child{background:#fff}
+.product-pricing .wy-plan .wy-price{color:var(--sf-ink)}
+.product-pricing .wy-pricing-foot{justify-content:flex-start}
+.product-pricing .wy-pricing .wy-fine-print{text-align:left}
+.product-pricing .wy-faq{background:var(--sf-paper)}
+.product-pricing .wy-contact-dark{background:var(--sf-navy)}
+@media (min-width:701px){
+ .product-pricing .wy-plans{margin-top:40px;border-color:#cdd9e1;border-radius:var(--sf-radius)}
+ .product-pricing .wy-plan{align-items:flex-start;text-align:left;padding:28px 25px}
+ .product-pricing .wy-plan+.wy-plan{border-left-color:#d8e3e9}
+ .product-pricing .wy-plan h3{min-height:0;font-size:1.1rem;margin-bottom:26px}
+ .product-pricing .wy-plan .wy-price{font-size:3.25rem;font-weight:600}
+ .product-pricing .wy-plan .wy-button{width:auto;padding:12px 20px;font-size:.875rem}
+ .product-pricing .wy-plan-fit{min-height:3.3em}}
+@media (max-width:700px){.product-pricing .wy-plan{border-color:var(--sf-line)}}
+@media (min-width:701px) and (max-width:900px){.product-pricing .wy-plans{grid-template-columns:repeat(2,minmax(0,1fr))}.product-pricing .wy-plan:nth-child(3){border-left:0}.product-pricing .wy-plan:nth-child(n+3){border-top:1px solid #d8e3e9}}

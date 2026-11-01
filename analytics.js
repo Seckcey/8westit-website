@@ -555,12 +555,12 @@
     body.appendChild(copy);
     body.appendChild(actions);
     panel.appendChild(body);
-    // In the DOM after the skip link (or after the control that opened it), so the Tab order runs
-    // skip link, prompt, header; it is drawn as a fixed bar at the bottom.
+    // Always a direct child of body, right after the skip link, so the Tab order runs skip link, prompt,
+    // header, and no transformed or clipped ancestor can move the fixed bar. The control that opened it
+    // (privacy.html) is remembered only to return focus there.
     consentOpener = opener || null;
     const skip = document.querySelector("body > .skip-link");
-    if (consentOpener) consentOpener.insertAdjacentElement("afterend", panel);
-    else if (skip) skip.insertAdjacentElement("afterend", panel);
+    if (skip) skip.insertAdjacentElement("afterend", panel);
     else document.body.insertBefore(panel, document.body.firstChild);
     consentPrompt = panel;
     reserveConsentSpace();

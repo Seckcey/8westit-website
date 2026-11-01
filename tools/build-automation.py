@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Build the two reviewed conversion pages and local demonstration data."""
+"""Build 8westit.com's generated pages and local demonstration data.
+
+Writes home, /start-here/, the business and family plan pages, pricing, 8 West IT 365, the app pages,
+Plenipo and the retired /central/ notice; fills the generated sf: regions of the hand-written pages; and
+writes the shared frame partials the blog tool copies. --check verifies everything is current."""
 from pathlib import Path
 from html import escape
 import argparse, hashlib, json, re
+from collections import namedtuple
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'tools/automation'
@@ -43,29 +48,39 @@ ID_SIGNIN='https://id.8westit.com/'
 FOUNDING='https://id.8westit.com/signup.php?plan=founding'
 TRAIL_GAME='https://8wt.8westit.com/?utm_id=8w365-ft-2026-09&amp;utm_source=8westit&amp;utm_medium=website&amp;utm_campaign=founding_trail_sep_2026&amp;utm_source_platform=8westit&amp;utm_content=trail_mobile_nav'
 WALKTHROUGH='<span class="sf-cta-pre">Book a </span><span class="sf-cta-main">walkthrough</span>'
-IDLINE='<div class="sf-idline"><span>Veteran-owned</span> · <span>Based in San Diego / East County</span> · <span>Serving North America</span></div>'
-IDLINE_MSP=IDLINE.replace(' · <span>Serving North America</span>','')
+def parts(items):
+    """Items joined by " · " that wrap cleanly (site.css .sf-parts): no item breaks inside, and the
+    separator travels with the item after it and is clipped when that item starts a line."""
+    return ('<span class="sf-parts"><span>'+items[0]+'</span>'
+      +''.join(f' <span><span class="sf-sep">· </span>{item}</span>' for item in items[1:])+'</span>')
+IDLINE_PARTS=['Veteran-owned','Based in San Diego / East County','Serving North America']
+IDLINE='<div class="sf-idline">'+parts(IDLINE_PARTS)+'</div>'
+# The MSP product serves MSPs worldwide, so its pages drop "Serving North America".
+IDLINE_MSP='<div class="sf-idline">'+parts(IDLINE_PARTS[:2])+'</div>'
 # Approved short terms (audit 4.5), shown beside every pick group and Start button.
-TERMS_LINE='<div class="sf-terms-line">7 days free. Payment method required. First bill on day 8 unless canceled.</div>'
+TERMS_LINE='<div class="sf-terms-line">7 days free. Payment method required. First bill on day&nbsp;8 unless canceled.</div>'
 SIGNIN_LINKS=[(PORTAL,'Customer sign in'),(ID_SIGNIN,'MSP sign in')]
-# route: link set, CTA label, CTA href, CTA drawn as an outline (the first screen has its own gold
-# choice), and whether the footer carries site-footer (analytics source "footer", only where it did).
+# One row per route: the header's link set, its CTA (label and href, drawn as an outline when the page's first
+# screen has its own gold action, so one gold action leads each screen), and whether the footer carries
+# site-footer (analytics source "footer", only where it did before the redesign).
+Frame=namedtuple('Frame','links cta href outline analytics_footer')
 FRAME={
- '/':('customer','Free Trial','#packages',True,False),
- '/start-here/':('customer','Free Trial','#packages',True,False),
- '/business-signup/':('customer','Free Trial','#start',True,False),
- '/family-signup/':('customer','Free Trial','#plans',True,False),
- '/pricing.html':('pricing','Free Trial','#customer-plans',True,True),
- '/services.html':('customer','Free Trial','/start-here/',False,True),
- '/service-area.html':('customer','Free Trial','/start-here/',False,True),
- '/privacy.html':('customer','Free Trial','/start-here/',False,True),
- '/404.html':('customer','Free Trial','/start-here/',False,True),
- 'blog':('customer','Free Trial','/start-here/',False,True),
- '/plenipo/':('customer','Free Trial','/start-here/',False,False),
- PRODUCT:('msp',WALKTHROUGH,'#contact',False,False),
- 'app':('msp',WALKTHROUGH,PRODUCT+'#contact',False,False),
- '/trail/':('msp','Get started',FOUNDING,False,True),
- '/signin.html':('msp','Get started',FOUNDING,False,True)}
+ '/':Frame('customer','Free Trial','#packages',True,False),
+ '/start-here/':Frame('customer','Free Trial','#packages',True,False),
+ '/business-signup/':Frame('customer','Free Trial','#start',True,False),
+ '/family-signup/':Frame('customer','Free Trial','#plans',True,False),
+ '/pricing.html':Frame('pricing','Free Trial','#customer-plans',True,True),
+ '/services.html':Frame('customer','Free Trial','/start-here/',True,True),
+ '/service-area.html':Frame('customer','Free Trial','/start-here/',True,True),
+ '/privacy.html':Frame('customer','Free Trial','/start-here/',True,True),
+ '/404.html':Frame('customer','Free Trial','/start-here/',True,True),
+ 'blog':Frame('customer','Free Trial','/start-here/',True,True),
+ '/plenipo/':Frame('customer','Free Trial','/start-here/',True,False),
+ # 365 keeps the gold walkthrough on desktop (SPEC 1.6, owner question Q3); its phone row shows "See plans".
+ PRODUCT:Frame('msp',WALKTHROUGH,'#contact',False,False),
+ 'app':Frame('msp',WALKTHROUGH,PRODUCT+'#contact',True,False),
+ '/trail/':Frame('msp','Get started',FOUNDING,True,True),
+ '/signin.html':Frame('msp','Get started',FOUNDING,False,True)}
 
 def esc(value):return escape(str(value),quote=True)
 def js(value):return json.dumps(value,ensure_ascii=False).replace('<',r'\u003c')
@@ -90,10 +105,10 @@ def rsub(pattern, repl, source, n, flags=0):
     result, found = re.subn(pattern, repl, source, flags=flags)
     if found != n: raise SystemExit(f'rsub: expected {n} match(es) of {pattern[:70]!r}, found {found}')
     return result
-def splice(text, region, content):
+def splice(text, region, content, name=''):
     start, end = f'<!-- sf:{region} -->', f'<!-- /sf:{region} -->'
     if text.count(start) != 1 or text.count(end) != 1 or text.index(start) > text.index(end):
-        raise SystemExit(f'splice: expected exactly one {start}...{end} region')
+        raise SystemExit(f'splice: {name or "page"} needs exactly one {start}...{end} region')
     before, rest = text.split(start)
     return before + start + content + end + rest.split(end)[1]
 def check_font():
@@ -103,7 +118,7 @@ def check_font():
     if not font.name.endswith(f'-{digest}.woff2'): raise SystemExit(f'font: {FONT} must carry its sha256[:8] ({digest}) in its name')
     if '/'+FONT not in (ROOT/'site.css').read_text(encoding='utf-8'): raise SystemExit(f'font: site.css does not load /{FONT}')
 def finalize(name, html):
-    if '@@' in html: raise SystemExit(f'{name}: unresolved @@ token')
+    if '@@' in html: raise SystemExit(f'{name}: unresolved token {(re.search(r"@@[A-Z0-9_]*@@", html) or re.search("@@.{0,20}", html))[0]}')
     # The site-frame partials are fragments for the blog tool, not pages.
     if name.startswith('tools/site-frame/'): return html
     if html.count('</head>') != 1: raise SystemExit(f'{name}: expected one </head>')
@@ -118,6 +133,8 @@ def finalize(name, html):
         raise SystemExit(f'{name}: /site.css must be the last stylesheet before </head>')
     if html.count('class="site-header sf-header"') != 1: raise SystemExit(f'{name}: expected the shared header once')
     if html.count('<footer class="sf-footer') != 1: raise SystemExit(f'{name}: expected the shared footer once')
+    # ...and no leftover old header or footer beside it (e.g. outside the sf: markers of a hand-written page).
+    if html.count('data-header') != 1 or html.count('<footer') != 1: raise SystemExit(f'{name}: a second header or footer is on the page')
     footer = html.split('<footer class="sf-footer')[1].split('</footer>')[0]
     for label in ('Customer sign in', 'MSP sign in'):
         if f'>{label}</a>' not in footer: raise SystemExit(f'{name}: the footer has lost "{label}"')
@@ -187,7 +204,7 @@ def picks(prefix,layout='rows',light=False):
     # The price line reads "$29 per paid employee / month · minimum 3 ($87/month)"; the part after the dot is
     # drawn as its own quieter line. On phones the button shows "Choose" and keeps " business" for its name.
     tiles=[('business','Small business','<strong>$29</strong> per paid employee / month','minimum 3 ($87/month)','/business-signup/','business'),
-      ('family','Family','<strong>$39</strong> per household / month','2 supported Windows&nbsp;PCs&nbsp;· $69 for 5','/family-signup/','family')]
+      ('family','Family','<strong>$39</strong> per household / month',parts(['2 supported Windows PCs','$69 for 5']),'/family-signup/','family')]
     return f'<div class="{cls}" role="group" aria-label="Choose a plan">'+''.join(
       f'<div class="sf-pick"><span class="sf-pick__aud">{aud}</span><span class="sf-pick__price" id="{prefix}-{key}-price">{price}<span class="sf-pick__sep"> · </span><span class="sf-pick__note">{note}</span></span>'
       f'<a class="sf-btn sf-pick__go" href="{href}" aria-describedby="{prefix}-{key}-price">Choose<span class="sf-pick__what"> {what}</span></a></div>' for key,aud,price,note,href,what in tiles)+'</div>'
@@ -196,7 +213,7 @@ def services_paths():
     return ('<section class="sf-paths sf-on-light section-pad" aria-labelledby="paths-title"><div class="container">'
       '<h2 id="paths-title">Two ways to work with 8 West IT</h2><div class="sf-paths__grid">'
       '<div><h3>Managed IT team (arranged separately)</h3><p>Managed IT, Microsoft 365 administration and security services are arranged separately from Small Business Essentials and FamilyCare.</p>'
-      '<a class="button button-secondary" href="/services.html#contact">Get in touch</a></div>'
+      '<a class="button button-secondary" href="#contact">Get in touch</a></div>'
       '<div><h3>AI computer-care plans</h3><p>These plans include AI computer care, not a human helpdesk or Microsoft 365 licenses.</p>'
       f'{picks("svc","rows",light=True)}{TERMS_LINE}</div></div></div></section>')
 def next_steps(kind):
@@ -248,7 +265,7 @@ def app_page(slug,app,apps):
 <nav class="au-shell ad-breadcrumb" aria-label="Breadcrumb"><a href="/">8 West IT</a><span aria-hidden="true">/</span><a href="/8-west-it-365/">8 West IT 365</a><span aria-hidden="true">/</span><span aria-current="page">{esc(app['name'])}</span></nav>
 <section class="ad-hero"><div class="au-shell ad-hero-layout"><div><p class="ad-eyebrow">8 West IT 365 · {esc(app['label'])}</p><h1>{esc(app['name'])}</h1><p class="ad-tagline">{esc(app['headline'])}</p><p class="ad-lead">{esc(app['summary'])}</p><div class="au-actions"><a class="au-button" href="#capabilities">Explore {esc(app['name'])} {arrow()}</a><a class="au-button au-outline-light" href="/8-west-it-365/#contact">Book a walkthrough {arrow()}</a></div><p class="ad-hero-note">Public product information · App access requires an authorized account</p></div><div class="ad-logo-panel">{logo_html}</div></div></section>
 <section class="ad-intro au-section" id="capabilities"><div class="au-shell"><div class="ad-section-heading"><p class="ad-eyebrow">What it does</p><h2>Useful work, with a clear owner.</h2><p>{esc(description)}</p></div><div class="ad-capabilities">{capabilities}</div></div></section>
-<section class="ad-status au-section"><div class="au-shell ad-status-layout"><div><p class="ad-eyebrow">Current boundary</p><h2>Where {esc(app['name'])} stands.</h2><p>{esc(app['boundary'])}</p></div><div class="ad-availability"><h3>Access and rollout</h3><p>{esc(app['availability'])}</p><a href="{esc(app['access_url'])}" target="_blank" rel="noopener noreferrer">{esc(app['access_label'])} <span class="ad-external" aria-hidden="true">↗</span><span class="au-sr-only"> (opens in a new tab)</span></a><small>For people who already have access. This link opens the application, not a public signup.</small></div></div></section>
+<section class="ad-status au-section"><div class="au-shell ad-status-layout"><div><p class="ad-eyebrow">Current boundary</p><h2>Where {esc(app['name'])}&nbsp;stands.</h2><p>{esc(app['boundary'])}</p></div><div class="ad-availability"><h3>Access and rollout</h3><p>{esc(app['availability'])}</p><a href="{esc(app['access_url'])}" target="_blank" rel="noopener noreferrer">{esc(app['access_label'])} <span class="ad-external" aria-hidden="true">↗</span><span class="au-sr-only"> (opens in a new tab)</span></a><small>For people who already have access. This link opens the application, not a public signup.</small></div></div></section>
 {app_directory(apps)}
 <section class="ad-closing"><div class="au-shell"><p class="ad-eyebrow">For MSPs and IT support teams</p><h2>See how the apps fit your work.</h2><p>Talk with 8 West IT about your team, current access, and which workflows are ready for you.</p><a class="au-button" href="/8-west-it-365/#contact">Book a walkthrough {arrow()}</a></div></section>
 </main>{site_footer('app')}<script src="{url('script.js')}" defer></script><script src="/analytics.js" defer></script></body></html>\n'''
@@ -308,7 +325,7 @@ def calculator():return '''<section class="au-calculator" id="time-estimate"><di
 def product(data,road,apps):
     trail=(SOURCE/'trail.html').read_text(encoding='utf-8')
     plans=(SOURCE/'plans.html').read_text(encoding='utf-8')
-    return f'''<section class="au-hero au-product-hero"><img class="au-scene" src="/{road}" alt="" width="1915" height="821" fetchpriority="high"><div class="au-shell au-product-hero-layout"><div><h1>Run your MSP.<br>Let the busywork&nbsp;go.</h1><p class="au-lead">{esc(data['heroDescription'])}</p><div class="au-actions">{link('See plans and pricing','#pricing')}{link('Book a walkthrough','#contact','au-button au-outline-light')}{link('Try the workflow','#westy','au-text-link au-light')}</div><div class="sf-terms-line">Per-technician plans · Unlimited computers · No technician minimum · No setup fee</div><p class="au-hero-note">Westy drafts. You decide.</p></div><div class="au-preview"><div class="au-preview-frame"><strong>Illustrative workflow</strong><p>Sample device investigation</p><ol><li><span>1</span><div><strong>Detect</strong><small>A signal needs attention.</small></div></li><li><span>2</span><div><strong>Investigate</strong><small>Gather relevant context.</small></div></li><li class="au-preview-active"><span>3</span><div><strong>Review next step</strong><small>A decision stays with you.</small></div></li></ol>{link('Explore each step','#westy','au-text-link au-light')}</div>{image(WAVE,'Westy alongside an illustrative workflow','au-preview-mascot',eager=True)}</div></div></section>
+    return f'''<section class="au-hero au-product-hero"><img class="au-scene" src="/{road}" alt="" width="1915" height="821" fetchpriority="high"><div class="au-shell au-product-hero-layout"><div><h1>Run your MSP.<br>Let the busywork&nbsp;go.</h1><p class="au-lead">{esc(data['heroDescription'])}</p><div class="au-actions">{link('See plans and pricing','#pricing')}{link('Book a walkthrough','#contact','au-button au-outline-light')}{link('Try the workflow','#westy','au-text-link au-light')}</div><div class="sf-terms-line">{parts(['Per-technician plans','Unlimited computers','No technician minimum','No setup fee'])}</div><p class="au-hero-note">Westy drafts. You decide.</p></div><div class="au-preview"><div class="au-preview-frame"><strong>Illustrative workflow</strong><p>Sample device investigation</p><ol><li><span>1</span><div><strong>Detect</strong><small>A signal needs attention.</small></div></li><li><span>2</span><div><strong>Investigate</strong><small>Gather relevant context.</small></div></li><li class="au-preview-active"><span>3</span><div><strong>Review next step</strong><small>A decision stays with you.</small></div></li></ol>{link('Explore each step','#westy','au-text-link au-light')}</div>{image(WAVE,'Westy alongside an illustrative workflow','au-preview-mascot',eager=True)}</div></div></section>
 {workflow(data)}{suite(data)}{plans}{app_directory(apps)}{calculator()}
 <section class="au-proof au-section" id="proof"><div class="au-shell"><div><h2>Built by the MSP that uses it.</h2><p>8 West IT is the managed service provider behind 8 West IT 365. We use the live tools in our own operation.</p><p>Our own managed service business goes first. We verify each customer connection before calling it ready for that workflow.</p><p><strong>Frank Gonzalez</strong> · Founder, 8 West IT</p></div><div><p class="product-name" aria-label="8 West IT 365">8 West IT <span>365</span></p><p class="wy-tagline">Work where life takes you.</p><p>For MSPs and IT support businesses worldwide.</p></div></div></section>
 <section class="au-section au-faq" id="answers"><div class="au-shell"><div><h2>Questions before you start?</h2><p>See how the suite fits your team, then choose a plan.</p><div class="au-actions">{link('Book a walkthrough','#contact')}{link('View current pricing','#pricing','au-text-link')}</div></div><div>{faqs_html(data['faqs'])}</div></div></section>{contact(True)}
@@ -384,10 +401,10 @@ def build():
     outputs['pricing.html']=pricing
     # Hand-written pages stay hand-written; only their sf: regions are generated.
     for name,route in FRAME_PAGES.items():
-        page=splice((ROOT/name).read_text(encoding='utf-8'),'head',FRAME_HEAD)
-        page=splice(page,'header',site_header(route))
-        if name=='services.html':page=splice(page,'paths',services_paths())
-        outputs[name]=splice(page,'footer',site_footer(route))
+        page=splice((ROOT/name).read_text(encoding='utf-8'),'head',FRAME_HEAD,name)
+        page=splice(page,'header',site_header(route),name)
+        if name=='services.html':page=splice(page,'paths',services_paths(),name)
+        outputs[name]=splice(page,'footer',site_footer(route),name)
     # The blog tool reads these partials (tools/ never ships).
     outputs['tools/site-frame/head.html']=FRAME_HEAD+'\n'
     outputs['tools/site-frame/header.html']=site_header('blog')+'\n'
@@ -401,11 +418,12 @@ def main():
     changed=[p for p,s in outputs.items() if not (ROOT/p).exists() or (ROOT/p).read_text(encoding='utf-8')!=s]
     if args.check:
         if changed:raise SystemExit('Generated automation files are stale: '+', '.join(changed))
-        if stale_blog():raise SystemExit('blog chrome is stale: run the blog tool')
+        stale=stale_blog()
+        if stale:raise SystemExit('blog chrome is stale: run the blog tool ('+', '.join(p.relative_to(ROOT).as_posix() for p in stale)+')')
         print('Automation pages and demo data are current.');return
     for name,source in outputs.items():
         (ROOT/name).parent.mkdir(parents=True,exist_ok=True)
         (ROOT/name).write_text(source,encoding='utf-8',newline='\n')
-    print('Built IT homepage, IT 365 platform, pricing FAQ, and local demo data.')
+    print(f'Built {sum(n.endswith(".html") for n in outputs)} pages and partials, and the local demo data.')
     if stale_blog():print('blog chrome is stale: run the blog tool')
 if __name__=='__main__':main()

@@ -41,7 +41,7 @@ The upload list is `PUBLIC_PATHS` in `deploy/deploy.sh`; nothing outside it ever
 - **Hand-written pages** (services, service-area, privacy, 404, signin and `trail/index.html`)
   carry `<!-- sf:head --><!-- /sf:head -->` just before `</head>`, and `sf:header` and `sf:footer`
   regions where their header and footer go (services.html also has an `sf:paths` region, filled
-  with the managed-services and plan-picks block). The generator owns everything between the markers and
+  with the managed-services and plan-picks block from `services_paths()`). The generator owns everything between the markers and
   rewrites it on every run; edit the rest of each page by hand as before and keep the markers in
   place. Change the header and footer in the generator (`FRAME`, `site_header()`, `site_footer()`).
 - **Blog:** the generator also writes `tools/site-frame/{head,header,footer}.html` (`tools/` never

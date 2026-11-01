@@ -12,7 +12,7 @@
 .automation-site p { color: var(--au-muted); margin: 0 0 1.1em; }
 .automation-site h1, .automation-site h2, .automation-site h3 { color: inherit; font-family: inherit; font-weight: 700; letter-spacing: -.035em; line-height: 1.17; margin: 0 0 .6em; }
 .automation-site h1 { font-size: clamp(2.7rem, 4.2vw, 4.4rem); }
-.automation-site h2 { font-size: clamp(1.85rem, 2.65vw, 2.75rem); }
+.automation-site h2 { font-size: var(--sf-h2, clamp(1.85rem, 2.65vw, 2.75rem)); }
 .automation-site h3 { font-size: 1.4rem; }
 .automation-site a { text-underline-offset: 4px; }
 .automation-site button, .automation-site input, .automation-site select, .automation-site textarea { font: inherit; }
@@ -196,7 +196,7 @@
   .au-product-hero-layout { grid-template-columns: 1.05fr 1fr; }
   .au-preview { padding-right: 25px; }
   .au-preview-frame { padding: 22px; }
-  .au-preview-mascot { right: -30px; width: 170px; height: 170px; }
+  .au-preview-mascot { right: -12px; width: 170px; height: 170px; }
   .au-fit-layout, .au-contact-layout, .au-suite-panel, .au-calculator > .au-shell, .au-proof > .au-shell, .au-faq > .au-shell { gap: 55px; }
   .au-bridge img { width: 120px; }
   .au-bridge > .au-shell { gap: 20px; }
@@ -218,7 +218,10 @@
   .au-preview-frame { padding: 20px 16px; }
   .au-preview-frame li { padding-inline: 0; gap: 10px; }
   .au-preview-frame li small { font-size: .8125rem; }
-  .au-preview-mascot { right: -20px; bottom: -40px; width: 145px; height: 145px; }
+  /* Tablet and phone: the hero stacks, and Westy stands below the preview card instead of on it. */
+  .au-product-hero-layout { grid-template-columns: 1fr; min-height: 0; gap: 32px; }
+  .au-preview { max-width: 560px; width: 100%; margin: 0; padding: 0 0 132px; }
+  .au-preview-mascot { right: 0; bottom: 0; width: 132px; height: 132px; }
   .au-preview-frame .au-text-link { font-size: .8125rem; margin-left: 0; }
   .au-bridge > .au-shell { flex-wrap: wrap; }
   .au-bridge .au-text-link { margin-left: 0; }
@@ -260,11 +263,9 @@
   .au-bridge { padding-block: 38px; }
   .au-bridge img { width: 110px; }
   .au-bridge .au-text-link { font-size: .85rem; }
-  .au-preview { max-width: 400px; width: calc(100% - 15px); margin: 16px auto 28px; padding: 0 28px 15px 0; }
-  .au-preview-frame { padding: 25px; }
-  .au-preview-frame li small { font-size: .73rem; }
-  .au-preview-mascot { width: 165px; height: 165px; right: -20px; bottom: -38px; }
-  .au-preview-frame .au-text-link { font-size: .72rem; }
+  .au-preview { max-width: none; padding-bottom: 112px; }
+  .au-preview-frame { padding: 22px; }
+  .au-preview-mascot { width: 120px; height: 120px; }
   .au-scenario-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 14px; }
   .au-scenario-tabs button { text-align: left; font-size: .81rem; }
   .automation-site .au-scenario-intro { min-height: 0; font-size: .84rem; }
@@ -324,3 +325,5 @@
   html { scroll-behavior: auto; }
   .automation-site *, .automation-site *::before, .automation-site *::after { transition: none !important; animation: none !important; }
 }
+/* 365: the plans and the app directory share white, so the directory drops its top padding. */
+.product-landing #pricing + #app-directory { padding-top: 0; }

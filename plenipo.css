@@ -1,15 +1,16 @@
 /* Plenipo follows the corporate site's shell, type, buttons and spacing. */
-.plenipo-feature { padding: 64px 0; background: #f2f7fd; border-top: 1px solid var(--au-line); }
+.plenipo-feature { padding: 64px 0; background: #fff; }
 .plenipo-feature-layout { display: grid; grid-template-columns: 230px minmax(0, 640px); justify-content: start; align-items: center; gap: 64px; }
 .plenipo-tile { display: block; background: #fff; border: 1px solid #dce6f1; border-radius: 12px; padding: 18px; }
 .plenipo-tile img { display: block; width: 100%; height: auto; }
-.plenipo-eyebrow { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #245db8; }
+.plenipo-eyebrow { font-size: .8125rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #536478; }
 .plenipo-feature p:not(.plenipo-eyebrow) { max-width: 620px; margin: 20px 0 26px; }
-.plenipo-breadcrumb { display: flex; gap: 14px; padding-block: 20px; font-size: .9rem; }
-.plenipo-hero { background: #07172b; color: #fff; padding: 72px 0; }
+.plenipo-breadcrumb { display: flex; gap: 14px; padding-block: 20px; font-size: .9rem; color: var(--sf-on-navy-2); background: var(--sf-navy); box-shadow: 0 0 0 100vmax var(--sf-navy); clip-path: inset(0 -100vmax); }
+.plenipo-breadcrumb a { color: var(--sf-on-navy); }
+.plenipo-hero { background: var(--sf-navy); color: #fff; padding: 72px 0; }
 .plenipo-hero-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
 .plenipo-hero h1 { font-size: clamp(2.7rem, 4.5vw, 4.2rem); line-height: 1.08; letter-spacing: -.04em; }
-.plenipo-hero .plenipo-eyebrow { color: #8cbcff; }
+.plenipo-hero .plenipo-eyebrow { color: var(--sf-eyebrow-dark); }
 .plenipo-hero .au-lead { color: #dbe7f6; margin-block: 24px; }
 .plenipo-hero-logo { width: 100%; height: auto; }
 .plenipo-hero .plenipo-access { color: #c1d0e2; font-size: .85rem; line-height: 1.65; margin-top: 24px; }

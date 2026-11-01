@@ -25,7 +25,7 @@ body:not(.westy-site) .hero,
 body:not(.westy-site) .signin-hero { background: var(--auto-navy); color: var(--auto-white); }
 body:not(.westy-site) .hero-lede,
 body:not(.westy-site) .hero-copy p:not(.eyebrow) { color: rgba(255,255,255,.82); }
-body:not(.westy-site) .eyebrow { color: var(--auto-cyan); letter-spacing: .12em; }
+body:not(.westy-site) .eyebrow { color: var(--sf-eyebrow-dark); letter-spacing: .08em; }
 body:not(.westy-site) .hero-card,
 body:not(.westy-site) .contact-card,
 body:not(.westy-site) .blog-feature-panel,
@@ -40,7 +40,7 @@ body:not(.westy-site) .blog-listing,
 body:not(.westy-site) .privacy-content { background: var(--auto-white); }
 body:not(.westy-site) .service-card,
 body:not(.westy-site) .timeline-item { border-color: var(--auto-line); border-radius: var(--auto-radius); }
-body:not(.westy-site) .service-card:hover { border-color: var(--auto-cyan); box-shadow: 0 12px 28px rgba(6,25,54,.08); }
+body:not(.westy-site) .service-card:hover { border-color: #6b8091; }
 body:not(.westy-site) .approach,
 body:not(.westy-site) .contact,
 body:not(.westy-site) .blog-post-body { background: var(--auto-bone); }
@@ -81,7 +81,7 @@ body:not(.westy-site) .contact-details a { color: #164c77; }
 body:not(.westy-site) .blog-post-hero { background: var(--auto-navy); }
 body:not(.westy-site) .blog-related { background: var(--auto-bone); }
 body:not(.westy-site) :is(.hero, .signin-hero, .site-footer, .blog-post-hero) { --muted: #aebed4; --muted-strong: #d5e2f5; --border: rgba(255,255,255,.16); }
-body:not(.westy-site) :is(.services, .approach, .contact, .blog-hero, .blog-listing, .blog-post-body, .blog-related) :is(.eyebrow, .blog-card-kicker) { color: #0b7773; }
+body:not(.westy-site) :is(.services, .approach, .contact, .blog-hero, .blog-listing, .blog-post-body, .blog-related) :is(.eyebrow, .blog-card-kicker) { color: #536478; }
 @media (max-width: 820px) {
   body:not(.westy-site) .trust-row span { flex: 0 0 auto; width: auto; }
   /* The decorative hero card added about 600px before the content on phones and tablets. */
@@ -91,3 +91,9 @@ body:not(.westy-site) :is(.services, .approach, .contact, .blog-hero, .blog-list
 /* Trail keeps its own dark page (it is left out of the body rule above), but
    its cream hero panel needs a dark focus ring. */
 .trail-page .trail-landing-panel :focus-visible { outline-color: #082a59; }
+/* Review pass: the legacy pages join the shared system. One eyebrow colour pair (gold on navy, slate on light,
+   above), flat cards with a hairline border, the header's gutters, centred button labels. */
+body:not(.westy-site) :is(.service-card, .contact-card, .timeline-item, .support-panel, .feature-panel) { box-shadow: none; border-color: var(--sf-line); border-radius: var(--sf-radius-card); }
+body:not(.westy-site) .contact-grid { align-items: start; }
+body:not(.westy-site):not(.automation-site) .container { width: min(100% - 2 * var(--sf-gutter), var(--container)); }
+body:not(.westy-site) .button { justify-content: center; text-align: center; }

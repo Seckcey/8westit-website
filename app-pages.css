@@ -1,13 +1,14 @@
 /* App discovery pages extend the corporate 8 West IT 365 layout. */
-.ad-breadcrumb { display: flex; flex-wrap: wrap; gap: 12px; padding-block: 18px; font-size: .88rem; }
-.ad-breadcrumb a { color: #285c91; }
-.ad-breadcrumb span:last-child { font-weight: 700; }
-.ad-eyebrow { color: #2661a3; font-size: .78rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
-.ad-hero { background: #07172b; color: #fff; padding: 72px 0 78px; }
+/* The breadcrumb sits on the hero navy (full bleed), so header, breadcrumb and hero read as one band. */
+.ad-breadcrumb { display: flex; flex-wrap: wrap; gap: 12px; padding-block: 18px; font-size: .88rem; color: var(--sf-on-navy-2); background: var(--sf-navy); box-shadow: 0 0 0 100vmax var(--sf-navy); clip-path: inset(0 -100vmax); }
+.ad-breadcrumb a { color: var(--sf-on-navy); }
+.ad-breadcrumb span:last-child { color: #fff; font-weight: 700; }
+.ad-eyebrow { color: #536478; font-size: .8125rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.ad-hero { background: var(--sf-navy); color: #fff; padding: 72px 0 78px; }
 .ad-hero-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 72px; align-items: center; }
-.ad-hero .ad-eyebrow, .ad-closing .ad-eyebrow { color: #8dbdff; }
+.ad-hero .ad-eyebrow, .ad-closing .ad-eyebrow { color: var(--sf-eyebrow-dark); }
 .ad-hero h1 { font-size: clamp(3.1rem, 6vw, 5.6rem); margin: 12px 0 10px; }
-.ad-tagline { color: #fff !important; font-size: clamp(1.3rem, 2.5vw, 1.9rem); line-height: 1.35; font-weight: 650; max-width: 620px; }
+.ad-tagline { text-wrap: balance; color: #fff !important; font-size: clamp(1.3rem, 2.5vw, 1.9rem); line-height: 1.35; font-weight: 650; max-width: 620px; }
 .ad-lead { color: #cfdbeb !important; line-height: 1.72; max-width: 610px; }
 .ad-hero-note { color: #aebfd4 !important; font-size: .85rem; margin-top: 22px !important; }
 .ad-logo-panel { display: grid; place-items: center; min-height: 265px; padding: 32px; border: 1px solid #dbe6f4; border-radius: 16px; background: #fff; box-shadow: 0 22px 45px #0004; }
@@ -34,7 +35,7 @@
 .ad-directory-card strong { font-size: 1rem; }
 .ad-directory-card span { grid-column: 1; color: #526b82; font-size: .85rem; }
 .ad-directory-card .au-icon { grid-column: 2; grid-row: 1 / 3; align-self: center; }
-.ad-closing { background: #07172b; color: #fff; text-align: center; padding: 66px 0; }
+.ad-closing { background: var(--sf-navy); color: #fff; text-align: center; padding: 66px 0; }
 .ad-closing p { color: #d4dfec; max-width: 650px; margin-inline: auto; }
 .ad-closing .au-button { margin-top: 14px; }
 @media (max-width: 900px) {

@@ -140,10 +140,9 @@ python -m unittest discover -s tests -p 'test_*.py'
 node scripts/validate-westalytics-surface.mjs
 ```
 
-Focused contract coverage checks plan-to-audience destinations, the exact ID query
-fields without browser price authority, approved terms, unresolved template tokens,
-MSP separation and family route delivery. Existing analytics, inquiry, branding,
-Central archive, product discovery and Trail tests remain required.
+The unit tests pin the signup link contract (the exact ID query fields, counts and order) and the
+analytics and consent rules. Copy, terms and unresolved template tokens are not covered by tests:
+the generator's `finalize()` stops on any `@@TOKEN@@`, and approved wording is a review item.
 
 Rendered verification serves an isolated copy of the candidate through `httpd:2.4` with the
 repository's `.htaccess` (only the force-HTTPS rule removed in that copy) and drives it with
