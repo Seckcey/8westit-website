@@ -21,10 +21,17 @@ Companion implementation or public "v2.0 live" badge.
 ## Customer-facing changes
 
 - Free Trial replaces Start Here on the homepage and customer navigation. The
-  existing `/start-here/` URL is retained for inbound links.
-- Home and pricing introduce Small Business Essentials and FamilyCare. Package
-  choices lead to `/business-signup/` or `/family-signup/`, then the matching
-  ID-owned offer selection. No website account or payment form is introduced.
+  existing `/start-here/` URL is retained for inbound links, and it opens on the
+  plan choice itself: both plans, their prices and the short trial terms in the
+  first screen, then the cards, the steps, the questions and a closing band.
+- The home hero offers both plans directly ("Choose business", "Choose family"),
+  with the prices and the short trial terms beside them. On home, /start-here/
+  and the business and family pages, the header's Free Trial jumps to that page's
+  own plan choice instead of reloading or leaving the page.
+- Home and pricing introduce Small Business Essentials and FamilyCare. Every
+  plan choice (hero picks, cards and closing bands) leads to `/business-signup/`
+  or `/family-signup/`, then the matching ID-owned offer selection. No website
+  account or payment form is introduced.
 - Central is removed from public marketing navigation and the sitemap. Its former
   public route redirects to the homepage, with a generated noindex retirement
   notice replacing the old page in copied releases. Historical internal source,
@@ -119,9 +126,10 @@ The original partial work and assignment stay with their existing owner.
 
 ## Generation and validation
 
-Edit `tools/automation/{free-trial,business-trial,family-signup,customer-packages,customer-faq}.html`,
-`tools/build-automation.py` and `signup.css`; regenerate instead of hand-editing
-the public pages. The new family route is included in the deployment manifest,
+Edit `tools/automation/{free-trial,business-trial,family-signup,customer-packages,customer-faq,customer-steps,pricing-customer}.html`,
+`tools/build-automation.py` (the picks, terms line, identity line, next steps and closing band
+are generator helpers, so every page shows the same strings), `signup.css` and the shared
+components in `site.css`; regenerate instead of hand-editing the public pages. The new family route is included in the deployment manifest,
 sitemap generator and static-page validator. Existing analytics consent/event
 contracts are unchanged.
 
@@ -132,16 +140,26 @@ python -m unittest discover -s tests -p 'test_*.py'
 node scripts/validate-westalytics-surface.mjs
 ```
 
-Focused contract coverage checks plan-to-audience destinations, the exact ID query
-fields without browser price authority, approved terms, unresolved template tokens,
-MSP separation and family route delivery. Existing analytics, inquiry, branding,
-Central archive, product discovery and Trail tests remain required.
+The unit tests pin the signup link contract (the exact ID query fields, counts and order) and the
+analytics and consent rules. Copy, terms and unresolved template tokens are not covered by tests:
+the generator's `finalize()` stops on any `@@TOKEN@@`, and approved wording is a review item.
 
-Rendered verification uses an isolated static copy on SSH Coastline through a
-temporary loopback tunnel. It exercises home → Free Trial → business/family,
-the family tier links, mobile menu, pricing navigation and FAQ expansion. It
-does not submit an ID signup or call a provider. Screenshots are review artifacts
-outside the repository. Stop the task preview and tunnel after use.
+Rendered verification serves an isolated copy of the candidate through `httpd:2.4` with the
+repository's `.htaccess` (only the force-HTTPS rule removed in that copy) and drives it with
+Playwright (Chromium; WebKit and Firefox for the header and analytics prompt). Abort every
+request that leaves the copy. With a fresh profile (analytics prompt open), check:
+
+1. The budget rule: at 390x844 and 1440x900 every first-screen pick, Start or "See plans"
+   control ends at least 40px above the prompt; at 375x667 both picks (or the first Start)
+   and the terms line are above it; no focused control is ever under it.
+2. The route: home and `/start-here/` picks → `/business-signup/` and `/family-signup/` →
+   the one business and two family ID links (2-PC first); the header's Free Trial jumps to the
+   page's own plan choice; pricing's four MSP links stay founding, crew, fleet, harbor.
+3. Phone, tablet and desktop screenshots of home, `/start-here/`, both plan pages and pricing,
+   the open phone menu, and the no-JavaScript menu.
+
+It does not submit an ID signup or call a provider. Screenshots are review artifacts outside
+the repository.
 
 ## Publication and handoff gates
 

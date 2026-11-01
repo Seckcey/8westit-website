@@ -33,7 +33,15 @@ if (navToggle && nav) {
   document.addEventListener('click', (event) => {
     if (!nav.contains(event.target) && !navToggle.contains(event.target)) setNavOpen(false);
   });
-  window.matchMedia('(min-width: 901px)').addEventListener('change', () => setNavOpen(false));
+  // Close the open menu when focus moves outside both the menu and its toggle (Tab past the last link, or
+  // Shift+Tab back from the toggle).
+  const closeOnFocusOut = (event) => {
+    const next = event.relatedTarget;
+    if (nav.classList.contains('is-open') && next && !nav.contains(next) && !navToggle.contains(next)) setNavOpen(false);
+  };
+  nav.addEventListener('focusout', closeOnFocusOut);
+  navToggle.addEventListener('focusout', closeOnFocusOut);
+  window.matchMedia('(min-width: 1101px)').addEventListener('change', () => setNavOpen(false));
   header?.classList.add('nav-ready');
 }
 

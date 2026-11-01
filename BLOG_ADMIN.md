@@ -137,7 +137,17 @@ array) plus every public post.
 from the sitemap the next time anybody publishes a blog post. `/pricing.html` is in
 there; `/platform.html` was removed when that page was retired.
 
-The same generator owns the navigation and footer on every blog page
-(`renderSiteHeader` / `renderSiteFooter` in the same file). Changing the site nav
-means changing it there too, or the blog drifts away from the rest of the site on
-the next generation.
+The header and footer on every blog page are not written here. `tools/build-automation.py`
+owns them (its `FRAME` table and `site_header()` / `site_footer()`) and writes
+`tools/site-frame/header.html` and `footer.html`, which `renderSiteHeader` /
+`renderSiteFooter` in `tools/blog-admin/lib/blog-core.js` copy into every blog page.
+To change the site nav, change the generator, run `python tools/build-automation.py`,
+then `Generate Static Site`. `python tools/build-automation.py --check` fails with
+"blog chrome is stale: run the blog tool" until the blog carries the current chrome.
+The same holds for `tools/site-frame/head.html` (the Inter preload and `/site.css`, which must
+stay the last stylesheet on every blog page).
+
+After a run made only to refresh the chrome, keep the commit to the chrome: the tool also
+rewrites `sitemap.xml` (it reformats the hand-compacted entries and bumps `lastmod`) and the
+timestamp in `blog/.generated-posts.json`. If no post changed, restore both with
+`git checkout -- sitemap.xml blog/.generated-posts.json` before committing.
