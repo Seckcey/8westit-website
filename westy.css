@@ -42,7 +42,7 @@
   cursor:pointer
 }
 .westy-site :focus-visible {
-  outline:3px solid #008db5;
+  outline:3px solid var(--sf-focus,#008db5);
   outline-offset:5px
 }
 .westy-site section[id] {

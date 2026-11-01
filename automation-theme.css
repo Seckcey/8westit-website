@@ -83,7 +83,7 @@ body:not(.westy-site) .site-footer { background: var(--auto-navy-deep); color: r
 body:not(.westy-site) .site-footer a { color: rgba(255,255,255,.9); }
 body:not(.westy-site) .site-footer a:hover,
 body:not(.westy-site) .site-footer a:focus-visible { color: var(--auto-gold); }
-body:not(.westy-site) :focus-visible { outline: 3px solid var(--auto-cyan); outline-offset: 3px; }
+body:not(.westy-site) :focus-visible { outline: 3px solid var(--sf-focus, var(--auto-cyan)); outline-offset: 3px; }
 /* The consent panel is navy-backed and must retain light copy after the page
    variables are retuned for supporting pages' white sections. */
 body:not(.westy-site) .analytics-consent__copy p { color: #b8c8db; }
@@ -109,12 +109,12 @@ body:not(.westy-site) .analytics-consent__link { color: #7ddcff; }
 
 /* styles.css was written for a dark page: it hard-codes white headings, card
    links and secondary buttons, while the body rule above retunes the muted
-   colours for white pages. Keep text dark on the white and bone sections,
-   give the navy containers their light muted copy back, and use a dark focus
-   ring on light sections. The blog search field turns white with a dark
-   border so its text no longer sits on a grey fill. The .button-secondary
-   rule above still styles the secondary buttons on navy, including the
-   analytics prompt's. */
+   colours for white pages. Keep text dark on the white and bone sections
+   and give the navy containers their light muted copy back (focus rings
+   take their colour from site.css's --sf-focus). The blog search field
+   turns white with a dark border so its text no longer sits on a grey fill.
+   The .button-secondary rule above still styles the secondary buttons on
+   navy, including the analytics prompt's. */
 body:not(.westy-site) :is(.services, .approach, .contact, .blog-listing, .blog-post-body, .blog-related) :is(h2, h3) { color: var(--auto-ink); }
 body:not(.westy-site) .blog-card h2 a { color: var(--auto-ink); }
 body:not(.westy-site) .blog-card h2 a:is(:hover, :focus-visible) { color: #164c77; }
@@ -128,7 +128,6 @@ body:not(.westy-site) .blog-search input { background: #fff; color: var(--auto-i
 body:not(.westy-site) .blog-search input::placeholder { color: #5b6b80; }
 body:not(.westy-site) :is(.hero, .signin-hero, .site-footer, .blog-post-hero) { --muted: #aebed4; --muted-strong: #d5e2f5; --border: rgba(255,255,255,.16); }
 body:not(.westy-site) :is(.services, .approach, .contact, .blog-hero, .blog-listing, .blog-post-body, .blog-related) :is(.eyebrow, .blog-card-kicker) { color: #0b7773; }
-body:not(.westy-site) :is(.services, .approach, .contact, .blog-hero, .blog-listing, .blog-post-body, .blog-related) :focus-visible { outline-color: #164c77; }
 @media (max-width: 820px) {
   body:not(.westy-site) .trust-row span { flex: 0 0 auto; width: auto; }
 }

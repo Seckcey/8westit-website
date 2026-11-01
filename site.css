@@ -1,0 +1,41 @@
+/* site.css: shared frame and visual system. Last stylesheet on every page.
+   Inter variable latin, @fontsource-variable/inter@5.3.0, SIL OFL 1.1 (/assets/fonts/OFL-Inter.txt).
+   inter-latin-wght-normal.woff2 sha256 3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62. */
+@font-face{font-family:"Inter";src:url("/assets/fonts/inter-latin-wght-normal-3100e775.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter Fallback";src:local("Arial");size-adjust:107.12%;ascent-override:90.44%;descent-override:22.52%;line-gap-override:0%}
+:root{
+ --sf-navy:#071b2c;--sf-navy-deep:#04121f;--sf-ink:#102b3f;--sf-muted:#415666;--sf-line:#d3dfe4;--sf-paper:#f3f5f5;
+ --sf-on-navy:#e3ebf1;--sf-on-navy-2:#c9d6e0;
+ --sf-gold:#f1b94f;--sf-gold-hover:#ffd280;--sf-gold-tint:#f8f1e5;
+ --sf-eyebrow-dark:#f5c569;--sf-eyebrow-light:#8a5a12;--sf-teal:#0b7773;--sf-link:#164c77;--sf-field:#6b8091;
+ --sf-focus-light:#164c77;--sf-focus-dark:#f5c569;--sf-focus-gold:#071b2c;--sf-focus:var(--sf-focus-light);
+ --sf-font:"Inter","Inter Fallback",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+ --sf-h1:clamp(1.875rem,1.25rem + 2.6vw,3.5rem);--sf-h2:clamp(1.625rem,1.2rem + 1.6vw,2.5rem);--sf-h3:1.25rem;
+ --sf-lead:clamp(1rem,.95rem + .25vw,1.125rem);--sf-small:.875rem;--sf-fine:.8125rem;
+ --sf-s1:4px;--sf-s2:8px;--sf-s3:12px;--sf-s4:16px;--sf-s5:24px;--sf-s6:32px;--sf-s7:48px;--sf-s8:64px;--sf-section:clamp(48px,6vw,88px);
+ --sf-shell:1180px;--sf-gutter:40px;--sf-header-h:80px;--sf-radius:8px;--sf-radius-card:16px;--sf-tap:44px;
+ --consent-reserve:0px;
+ --auto-navy:var(--sf-navy);--auto-navy-deep:var(--sf-navy-deep);--auto-gold:var(--sf-gold)}
+.automation-site{--au-navy:var(--sf-navy);--au-gold:var(--sf-gold)}
+@media (max-width:1100px){:root{--sf-gutter:28px;--sf-header-h:72px}}
+@media (max-width:650px){:root{--sf-gutter:20px;--sf-header-h:64px}}
+@media (max-width:360px){:root{--sf-gutter:16px;--sf-header-h:60px}}
+body,.automation-site,.westy-site{font-family:var(--sf-font)}
+:where(h1,h2,h3){text-wrap:balance}
+:root :is(.signup-intro,.au-hero,.ad-hero,.plenipo-hero) h1,body:not(.westy-site) :is(.hero,.signin-hero,.blog-hero,.blog-post-hero) h1{font-size:var(--sf-h1);line-height:1.1;letter-spacing:-.03em}
+.trial-heading h2,.product-pricing .wy-pricing-intro h2{font-size:var(--sf-h2);line-height:1.15;letter-spacing:-.03em}
+.sf-shell{width:min(var(--sf-shell),calc(100% - 2*var(--sf-gutter)));margin-inline:auto}
+.sf-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--sf-focus);outline-offset:3px}
+:is(.skip-link,.site-header,.site-footer,.sf-footer,.au-footer,.analytics-consent,.signup-intro,.au-hero,.au-accountability,.au-calculator,.ad-hero,.ad-closing,.plenipo-hero,.plenipo-closing,.hero,.signin-hero,.blog-post-hero,.wy-pricing-intro,.wy-contact-dark,.trail-page){--sf-focus:var(--sf-focus-dark)}
+:is(.signup-band,.trail-landing-panel){--sf-focus:var(--sf-focus-gold)}
+:is(.sf-start,.sf-paths,.trial-package,.contact-card,.blog-post-body){--sf-focus:var(--sf-focus-light)}
+.sf-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--sf-tap);padding:10px 18px;border:1px solid transparent;border-radius:var(--sf-radius);background:var(--sf-gold);color:var(--sf-navy);font:700 var(--sf-small)/1.2 var(--sf-font);text-decoration:none;white-space:nowrap;cursor:pointer}
+.sf-btn:hover{background:var(--sf-gold-hover)}
+.sf-btn--line{background:transparent;color:#fff;border-color:#ffffffb3}.sf-btn--line:hover{background:#ffffff1a}
+.automation-site :is(.au-button,.wy-button){border-radius:var(--sf-radius)}
+body:not(.westy-site) .button{border-radius:var(--sf-radius);font-weight:700;transform:none}
+body:not(.westy-site) .button-primary{background:var(--sf-gold);color:var(--sf-navy);box-shadow:none}
+.product-pricing .wy-button{border-color:transparent;border-radius:var(--sf-radius);background:var(--sf-gold);box-shadow:none;font-weight:700}
+.product-pricing .wy-button:hover{background:var(--sf-gold-hover)}
+@media (max-width:650px){:is(.au-hero,.ad-hero) .au-actions>.au-button,:is(.trial-package,.sf-start,.signup-band) .au-button{width:100%}}

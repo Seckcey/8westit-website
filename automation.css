@@ -18,8 +18,7 @@
 .automation-site button, .automation-site input, .automation-site select, .automation-site textarea { font: inherit; }
 .automation-site button, .automation-site summary { cursor: pointer; }
 .automation-site button:disabled { cursor: not-allowed; opacity: .5; }
-.automation-site :focus-visible { outline: 3px solid #078b92; outline-offset: 5px; }
-.automation-site .au-hero :focus-visible, .automation-site .au-header :focus-visible, .automation-site .au-footer :focus-visible { outline-color: #72e4df; }
+.automation-site :focus-visible { outline: 3px solid var(--sf-focus,#078b92); outline-offset: 5px; }
 .au-shell, .automation-site .wy-shell { width: min(1180px, calc(100% - 80px)); margin-inline: auto; }
 .au-section { padding: 88px 0; }
 .au-icon, .automation-site .wy-icon { width: 20px; height: 20px; flex: 0 0 20px; }
@@ -178,7 +177,6 @@
 .au-calculator { background: var(--au-navy); color: #fff; padding: 75px 0; }
 .automation-site .au-calculator p, .au-calculator-result small { color: #c8d8e5; }
 .au-calculator .au-plain { color: #c8d8e5; }
-.au-calculator :focus-visible { outline-color: #72e4df; }
 .au-calculator > .au-shell { display: grid; grid-template-columns: 1.5fr 1fr; gap: 95px; align-items: center; }
 .au-calculator-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 30px 0 6px; }
 .au-calculator-inputs label { display: flex; flex-direction: column; justify-content: flex-end; font-size: .78rem; }

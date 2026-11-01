@@ -27,6 +27,14 @@ APP_ASSETS={
 APP_ASSET_SIZES={'8-west-id':(512,512),'milepost':(1802,487),
  'coastmark':(1816,638),'safeharbor':(1851,513),'logbook':(1806,518),
  'cloudline':(1784,532),'control-panel':(1810,506)}
+# Self-hosted Inter (content-hashed, served immutable) and the shared frame head that ends every
+# page's <head>, so /site.css is always the last stylesheet.
+FONT='assets/fonts/inter-latin-wght-normal-3100e775.woff2'
+FRAME_HEAD='<link rel="preload" href="/'+FONT+'" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/site.css">'
+# Hand-written pages whose <!-- sf:region --> markers the generator fills, with their chrome type.
+FRAME_PAGES={'services.html':'customer','service-area.html':'customer','privacy.html':'customer',
+ '404.html':'customer','signin.html':'msp','trail/index.html':'msp'}
+BLOG_PAGES=['blog/index.html','blog/posts/*/index.html']
 GENERATED_BYTES={}
 
 def esc(value):return escape(str(value),quote=True)
@@ -52,9 +60,32 @@ def rsub(pattern, repl, source, n, flags=0):
     result, found = re.subn(pattern, repl, source, flags=flags)
     if found != n: raise SystemExit(f'rsub: expected {n} match(es) of {pattern[:70]!r}, found {found}')
     return result
+def splice(text, region, content):
+    start, end = f'<!-- sf:{region} -->', f'<!-- /sf:{region} -->'
+    if text.count(start) != 1 or text.count(end) != 1 or text.index(start) > text.index(end):
+        raise SystemExit(f'splice: expected exactly one {start}...{end} region')
+    before, rest = text.split(start)
+    return before + start + content + end + rest.split(end)[1]
+def check_font():
+    font = ROOT/FONT
+    if not font.is_file(): raise SystemExit(f'font: {FONT} is missing')
+    digest = hashlib.sha256(font.read_bytes()).hexdigest()[:8]
+    if not font.name.endswith(f'-{digest}.woff2'): raise SystemExit(f'font: {FONT} must carry its sha256[:8] ({digest}) in its name')
+    if '/'+FONT not in (ROOT/'site.css').read_text(encoding='utf-8'): raise SystemExit(f'font: site.css does not load /{FONT}')
 def finalize(name, html):
     if '@@' in html: raise SystemExit(f'{name}: unresolved @@ token')
+    # The site-frame partials are fragments for the blog tool, not pages.
+    if name.startswith('tools/site-frame/'): return html
     if html.count('</head>') != 1: raise SystemExit(f'{name}: expected one </head>')
+    # The retired Central notice keeps its bare head.
+    if name == 'central/index.html': return html
+    # Hand-written pages get the frame head from their sf:head region instead.
+    if name not in FRAME_PAGES: html = patch(html, '</head>', FRAME_HEAD+'</head>')
+    head = html.split('</head>')[0]
+    if head.count(FRAME_HEAD) != 1: raise SystemExit(f'{name}: expected the frame head once')
+    styles = re.findall(r'<link\b[^>]*\brel=["\']?stylesheet\b[^>]*>|<style\b', head)
+    if not styles or styles[-1] != '<link rel="stylesheet" href="/site.css">':
+        raise SystemExit(f'{name}: /site.css must be the last stylesheet before </head>')
     return html
 def central_template(name, road=''):
     values={'ARROW':arrow(), 'DARK':url('assets/brand/central/central-on-dark.png'),
@@ -105,7 +136,6 @@ def app_page(slug,app,apps):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="theme-color" content="#07172b"><link rel="canonical" href="{BASE}{route}">
 <link rel="icon" href="/assets/brand/corporate/8westit-square-20260907.png" type="image/png"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:site_name" content="8 West IT"><meta property="og:url" content="{BASE}{route}"><meta property="og:image" content="{image_url}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{image_url}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="{url('automation.css')}"><link rel="stylesheet" href="{url('app-pages.css')}">
 <script type="application/ld+json">{js(schema)}</script><script type="application/ld+json">{js(breadcrumb)}</script></head>
 <body class="automation-site app-discovery">{header_html}<main id="main" tabindex="-1">
@@ -134,7 +164,6 @@ def shell(body,product,data,extra_head=''):
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="theme-color" content="#07172b"><meta name="google-site-verification" content="W77Vf4sLzboqGHIn2HCyINqq4IM2fahChsLFxmsAo6I">
 <link rel="canonical" href="{BASE}{route}"><link rel="icon" href="{icon}" type="image/png"><link rel="apple-touch-icon" href="{icon}"><link rel="manifest" href="{manifest}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:site_name" content="{'8 West IT 365' if product else '8 West IT, LLC'}"><meta property="og:url" content="{BASE}{route}"><meta property="og:image" content="{BASE}{url(og)}"><meta property="og:image:width" content="{1200 if product else 1254}"><meta property="og:image:height" content="{630 if product else 1254}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}{url(og)}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="{url('automation.css')}"><link rel="stylesheet" href="{extra_css}">
 <script type="application/ld+json">{js(schema)}</script>{f'<script type="application/ld+json">{js(faq_schema(data["faqs"]))}</script>' if product else ''}
 {extra_head}</head><body class="{'product-landing' if product else 'business-home'} westy-site automation-site">{header_html}<main id="main" tabindex="-1">{body}</main>{footer_html}
@@ -216,7 +245,9 @@ def signup_page(template, route, title, description):
 <script src="{url('script.js')}" defer></script><script src="/analytics.js" defer></script></body></html>
 '''
 
+def stale_blog():return [p for pattern in BLOG_PAGES for p in sorted(ROOT.glob(pattern)) if FRAME_HEAD not in p.read_text(encoding='utf-8')]
 def build():
+    check_font()
     data=json.loads((SOURCE/'content.json').read_text(encoding='utf-8'))
     apps=json.loads((SOURCE/'app-pages.json').read_text(encoding='utf-8'))
     outputs={'automation-data.js':'/* Reviewed public sample content; no live customer data. */\nwindow.EightWestDemoData = '+js({'scenarios':data['scenarios']})+';\n'}
@@ -249,6 +280,10 @@ def build():
     pricing=rsub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*',r'\g<1>Compare Small Business Essentials from $87/month, FamilyCare from $39/month, and separate MSP plans. Customer plans include seven free days with a payment method at signup.',pricing,2)
     pricing=rsub(r'(<meta property="og:title" content=")[^"]*',r'\g<1>Small Business, FamilyCare & MSP Pricing | 8 West IT',pricing,1)
     outputs['pricing.html']=customer_signin_links(pricing,2)
+    # Hand-written pages stay hand-written; only their sf: regions are generated.
+    for name in FRAME_PAGES:outputs[name]=splice((ROOT/name).read_text(encoding='utf-8'),'head',FRAME_HEAD)
+    # The blog tool reads this partial (tools/ never ships).
+    outputs['tools/site-frame/head.html']=FRAME_HEAD+'\n'
     for name,html in outputs.items():
         if name.endswith('.html'):outputs[name]=finalize(name,html)
     return outputs
@@ -258,9 +293,11 @@ def main():
     changed=[p for p,s in outputs.items() if not (ROOT/p).exists() or (ROOT/p).read_text(encoding='utf-8')!=s]
     if args.check:
         if changed:raise SystemExit('Generated automation files are stale: '+', '.join(changed))
+        if stale_blog():raise SystemExit('blog chrome is stale: run the blog tool')
         print('Automation pages and demo data are current.');return
     for name,source in outputs.items():
         (ROOT/name).parent.mkdir(parents=True,exist_ok=True)
         (ROOT/name).write_text(source,encoding='utf-8',newline='\n')
     print('Built IT homepage, IT 365 platform, pricing FAQ, and local demo data.')
+    if stale_blog():print('blog chrome is stale: run the blog tool')
 if __name__=='__main__':main()
