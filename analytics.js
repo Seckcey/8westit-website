@@ -47,12 +47,14 @@
     if (!consentPrompt || !target || target === document.body || consentPrompt.contains(target)) return;
     if (document.activeElement !== target) return;
     if (window.getComputedStyle(consentPrompt).position !== "fixed") return;
-    const rect = target.getBoundingClientRect();
+    // A plan pick draws its focus ring around the whole tile, so keep the tile (and the ring) clear.
+    const box = target.closest(".sf-pick") || target;
+    const rect = box.getBoundingClientRect();
     const promptTop = consentPrompt.getBoundingClientRect().top;
-    if (rect.height === 0 || rect.bottom + 8 <= promptTop) return;
+    if (rect.height === 0 || rect.bottom + 14 <= promptTop) return;
     const header = document.querySelector("[data-header]");
     const headerBottom = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
-    const lift = Math.min(Math.ceil(rect.bottom + 8 - promptTop), Math.floor(rect.top - headerBottom - 8));
+    const lift = Math.min(Math.ceil(rect.bottom + 14 - promptTop), Math.floor(rect.top - headerBottom - 14));
     if (lift > 0) window.scrollBy(0, lift);
   }
 

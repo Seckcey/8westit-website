@@ -394,7 +394,7 @@ def build():
     pricing=patch(pricing,'@@SITE_HEADER@@',site_header('/pricing.html'))
     pricing=patch(pricing,'@@SITE_FOOTER@@',site_footer('/pricing.html'))
     pricing=patch(pricing,'</head>',f'<link rel="stylesheet" href="{url("automation.css")}"><link rel="stylesheet" href="{url("signup.css")}"></head>')
-    pricing=patch(pricing,'<main id="main">','<main id="main"><div class="automation-site">'+customer_template('pricing-customer.html','pricing')+'</div>')
+    pricing=patch(pricing,'<main id="main">','<main id="main" tabindex="-1"><div class="automation-site">'+customer_template('pricing-customer.html','pricing')+'</div>')
     pricing=rsub(r'<title>.*?</title>','<title>Small Business, FamilyCare & MSP Pricing | 8 West IT</title>',pricing,1)
     pricing=rsub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*',r'\g<1>Compare Small Business Essentials from $87/month, FamilyCare from $39/month, and separate MSP plans. Customer plans include seven free days with a payment method at signup.',pricing,2)
     pricing=rsub(r'(<meta property="og:title" content=")[^"]*',r'\g<1>Small Business, FamilyCare & MSP Pricing | 8 West IT',pricing,1)

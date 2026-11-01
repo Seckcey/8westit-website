@@ -391,7 +391,7 @@ function renderLayout({ title, description, canonicalPath, ogType = 'website', b
   <a class="skip-link" href="#main">Skip to content</a>
 ${renderSiteHeader()}
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 ${body}
   </main>
 ${renderSiteFooter()}

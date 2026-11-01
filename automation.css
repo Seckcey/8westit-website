@@ -327,3 +327,5 @@
 }
 /* 365: the plans and the app directory share white, so the directory drops its top padding. */
 .product-landing #pricing + #app-directory { padding-top: 0; }
+/* The suite panel's "Open app" link meets the 24px target size. */
+.au-suite-panel a[target="_blank"] { display: inline-block; padding-block: 3px; }
