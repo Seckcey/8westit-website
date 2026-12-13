@@ -1,8 +1,7 @@
 # 8westit.com
 
 The public website for **8 West IT, LLC**, with separate customer, managed-service
-and MSP offerings. The customer trial pages in this candidate are **release-held**
-until the matching ID signup and licensed service delivery are verified. See
+and MSP offerings. For the status of the public customer trial pages, see the
 [customer launch notes](docs/CUSTOMER_TRIAL_LAUNCH.md).
 
 | Path | Audience | Job |
@@ -11,6 +10,7 @@ until the matching ID signup and licensed service delivery are verified. See
 | `/start-here/` | Small businesses and families | Free Trial plan comparison; retains the existing inbound URL |
 | `/business-signup/`, `/family-signup/` | Employees or households | Explain the selected package and link to the matching ID selection |
 | `/services.html`, `/service-area.html` | Small and medium-sized businesses in North America | San Diego County roots and remote coverage across the United States, Canada and Mexico |
+| `/business-it` or `/business-it.html` | Small businesses from paid search | Request a free IT, security and AI audit. Successful requests go to `/thank-you.html`. |
 | `/8-west-it-365/` | MSP owners and IT support businesses | Sell **8 West IT 365**, the suite built and used inside the 8 West IT MSP |
 | `/pricing.html` | Customers and MSPs | Customer plans first, distinct MSP technician plans at `#msp-plans` |
 | `/trail/` | MSP owners and technicians | Playable product tour that connects the 8 West Trail to the real workflow |
@@ -47,6 +47,31 @@ blog/               GENERATED — do not hand-edit, see BLOG_ADMIN.md
 tools/              LOCAL ONLY — never deployed
 tests/              Privacy, sign-up link and contact-form tests; run in CI
 ```
+
+## Business IT search campaign
+
+Edit `business-it.html` and `thank-you.html` directly. Both use the shared Inter font,
+logo, consent controls and `site.css`, with a dedicated header and no main navigation.
+Both are marked `noindex` and intentionally omitted from the sitemap. Apache serves
+`/business-it` internally from the HTML file, preserving query parameters.
+
+The existing `westy.js` consultation flow sends the visitor's phone, goal and up to
+250 characters each of `utm_source`, `utm_medium`, `utm_campaign`, `utm_term` and
+`gclid` in the private message to info@8westit.com. Queue acceptance triggers the
+redirect. It does not confirm mail delivery or book a time.
+
+Google Ads hooks in `business-it.js` are dormant with placeholders. Before enabling,
+review the consent notice and privacy policy for the new measurement, then set
+`adsId`, `formLabel` and `callLabel` from the two manual website conversion actions.
+Use the existing Google tag only. The campaign listens for the production analytics
+opt-in and leaves advertising storage and personalization disabled. A phone click
+measures intent. The thank-you page consumes a two-minute, single-use session marker
+after acceptance. Direct visits, reloads and blocked storage skip the lead event.
+
+Run `node --test tests/business-it.test.cjs` and the checks below. In an isolated
+preview, check a tagged URL, form validation, failed and accepted submissions,
+the queued message and both mobile and desktop layouts. Verify the public routes,
+phone links and inquiry GET after release without sending test leads to production.
 
 ## Working on it
 
@@ -164,8 +189,7 @@ Signup, Checkout and subscription state are all in **8 West ID**, not here.
 Customer plan links use `id.8westit.com/customer-signup.php` with ID-owned offer
 selection fields. MSP links continue to use `id.8westit.com/signup.php`.
 Browser copy and query strings never establish price, payment, trial or access
-authority. Family/trial URLs are prospective until the ID launch is verified;
-the website draft alone must not be deployed as a working offer.
+authority.
 
 ## Documentation index
 

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 660" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="crest">
+      <stop stop-color="#097bff" stop-opacity=".6"/>
+      <stop offset=".31" stop-color="#197bff" stop-opacity=".18"/>
+      <stop offset=".51" stop-color="#45acff" stop-opacity=".85"/>
+      <stop offset=".78" stop-color="#0470ff" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#50beff"/>
+    </linearGradient>
+    <pattern id="stars" width="42" height="42" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#509fff"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".4" stop-color="white" stop-opacity=".03"/>
+      <stop offset=".6" stop-color="white" stop-opacity=".33"/>
+      <stop offset="1" stop-color="white" stop-opacity=".56"/>
+    </linearGradient>
+    <mask id="right"><path fill="url(#fade)" d="M0 0h1440v660H0z"/></mask>
+    <filter id="glow" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <path fill="url(#stars)" mask="url(#right)" d="M0 0h1440v660H0z"/>
+  <path d="M-20 540C205 630 445 789 765 496S1200 503 1470 200" stroke="#076bff" stroke-width="36" opacity=".47" filter="url(#glow)"/>
+  <g stroke="url(#crest)" stroke-width=".95" opacity=".85">
+    <path d="M-20 480C185 690 465 779 735 526S1250 443 1470 110"/>
+    <path d="M-20 486C187 684 463 780 738 523S1245 449 1470 119"/>
+    <path d="M-20 492C189 678 461 781 741 520S1240 455 1470 128"/>
+    <path d="M-20 498C191 672 459 782 744 517S1235 461 1470 137"/>
+    <path d="M-20 504C193 666 457 783 747 514S1230 467 1470 146"/>
+    <path d="M-20 510C195 660 455 784 750 511S1225 473 1470 155"/>
+    <path d="M-20 516C197 654 453 785 753 508S1220 479 1470 164"/>
+    <path d="M-20 522C199 648 451 786 756 505S1215 485 1470 173"/>
+    <path d="M-20 528C201 642 449 787 759 502S1210 491 1470 182"/>
+    <path d="M-20 534C203 636 447 788 762 499S1205 497 1470 191"/>
+    <path d="M-20 540C205 630 445 789 765 496S1200 503 1470 200"/>
+    <path d="M-20 546C207 624 443 790 768 493S1195 509 1470 209"/>
+    <path d="M-20 552C209 618 441 791 771 490S1190 515 1470 218"/>
+    <path d="M-20 558C211 612 439 792 774 487S1185 521 1470 227"/>
+    <path d="M-20 564C213 606 437 793 777 484S1180 527 1470 236"/>
+    <path d="M-20 570C215 600 435 794 780 481S1175 533 1470 245"/>
+    <path d="M-20 576C217 594 433 795 783 478S1170 539 1470 254"/>
+    <path d="M-20 582C219 588 431 796 786 475S1165 545 1470 263"/>
+    <path d="M-20 588C221 582 429 797 789 472S1160 551 1470 272"/>
+    <path d="M-20 594C223 576 427 798 792 469S1155 557 1470 281"/>
+    <path d="M-20 600C225 570 425 799 795 466S1150 563 1470 290"/>
+    <path d="M-20 606C227 564 423 800 798 463S1145 569 1470 299"/>
+    <path d="M-20 612C229 558 421 801 801 460S1140 575 1470 308"/>
+    <path d="M-20 618C231 552 419 802 804 457S1135 581 1470 317"/>
+    <path d="M-20 624C233 546 417 803 807 454S1130 587 1470 326"/>
+    <path d="M-20 630C235 540 415 804 810 451S1125 593 1470 335"/>
+    <path d="M-20 636C237 534 413 805 813 448S1120 599 1470 344"/>
+    <path d="M-20 642C239 528 411 806 816 445S1115 605 1470 353"/>
+    <path d="M-20 648C241 522 409 807 819 442S1110 611 1470 362"/>
+    <path d="M-20 654C243 516 407 808 822 439S1105 617 1470 371"/>
+    <path d="M-20 660C245 510 405 809 825 436S1100 623 1470 380"/>
+    <path d="M-20 666C247 504 403 810 828 433S1095 629 1470 389"/>
+    <path d="M-20 672C249 498 401 811 831 430S1090 635 1470 398"/>
+    <path d="M-20 678C251 492 399 812 834 427S1085 641 1470 407"/>
+    <path d="M-20 684C253 486 397 813 837 424S1080 647 1470 416"/>
+    <path d="M-20 690C255 480 395 814 840 421S1075 653 1470 425"/>
+    <path d="M-20 696C257 474 393 815 843 418S1070 659 1470 434"/>
+  </g>
+  <path d="M-20 540C205 630 445 789 765 496S1200 503 1470 200" stroke="#86cfff" stroke-width="1.6" opacity=".68"/>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .pulse { animation: travel 3s ease-out .3s; }
+      @keyframes travel {
+        0% { stroke-dashoffset: 180; opacity: 0; }
+        20%, 80% { opacity: 1; }
+        100% { stroke-dashoffset: -1730; opacity: 0; }
+      }
+    }
+  </style>
+  <path class="pulse" d="M-20 540C205 630 445 789 765 496S1200 503 1470 200" stroke="#d5f2ff" stroke-width="2" stroke-dasharray="125 1900" opacity="0"/>
+</svg>
