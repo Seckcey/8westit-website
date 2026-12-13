@@ -21,6 +21,9 @@ DirectoryIndex index.html
   # their attribution intact.
   RewriteRule ^365/?$ /8-west-it-365/ [R=301,L]
 
+  # Serve the ad URL directly and preserve the campaign query string.
+  RewriteRule ^business-it/?$ business-it.html [END]
+
   # Retired product marketing, including old deep links and index.html.
   RewriteRule ^central(/.*)?$ / [R=301,L,NC]
 

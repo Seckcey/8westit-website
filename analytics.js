@@ -173,6 +173,8 @@
     }
     if (path === "/pricing.html") return PAGE_CONTEXTS.pricing;
     if (path === "/services.html") return PAGE_CONTEXTS.services;
+    if (path === "/business-it") return { category: "business_it" };
+    if (path === "/thank-you.html") return { category: "audit_received" };
     if (path === "/service-area.html") return PAGE_CONTEXTS.serviceArea;
     if (path === "/signin.html") return PAGE_CONTEXTS.signin;
     if (path === "/privacy.html") return PAGE_CONTEXTS.privacy;
@@ -305,6 +307,9 @@
       page_title: page.category
     });
     sendPageView(page, referrer, canonicalPage);
+    document.dispatchEvent(new CustomEvent("8west:analytics-ready", {
+      detail: { location: canonicalPage.location, referrer: referrer.location }
+    }));
   }
 
   function trackEvent(name, data) {
@@ -564,12 +569,13 @@
     body.appendChild(copy);
     body.appendChild(actions);
     panel.appendChild(body);
-    // Always a direct child of body, right after the skip link, so the Tab order runs skip link, prompt,
-    // header, and no transformed or clipped ancestor can move the fixed bar. The control that opened it
-    // (privacy.html) is remembered only to return focus there.
+    // The campaign has an inline slot on small screens so the bar never
+    // obscures the form. Other pages put the fixed bar after the skip link.
     consentOpener = opener || null;
+    const slot = document.querySelector("[data-analytics-slot]");
     const skip = document.querySelector("body > .skip-link");
-    if (skip) skip.insertAdjacentElement("afterend", panel);
+    if (slot) slot.appendChild(panel);
+    else if (skip) skip.insertAdjacentElement("afterend", panel);
     else document.body.insertBefore(panel, document.body.firstChild);
     consentPrompt = panel;
     reserveConsentSpace();

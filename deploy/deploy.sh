@@ -31,6 +31,7 @@ CHECK_TEXT='8 West IT'
 PUBLIC_PATHS=(
   .htaccess 404.html index.html robots.txt sitemap.xml site.webmanifest site-365.webmanifest
   pricing.html privacy.html service-area.html services.html signin.html
+  business-it.html thank-you.html business-it.css business-it.js
   styles.css site.css script.js analytics.js westy.css westy.js signup.css app-pages.css central.css plenipo.css
   automation.css automation-theme.css automation.js automation-data.js api/inquiries.php
   start-here/index.html business-signup/index.html family-signup/index.html central/index.html

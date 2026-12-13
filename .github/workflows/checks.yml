@@ -29,6 +29,8 @@ jobs:
           node --check automation-data.js
           node --check westy.js
           node --check analytics.js
+          node --check business-it.js
+          node --test tests/business-it.test.cjs
           php -l api/inquiries.php
           php -l ops/inquiries.php
           php -l ops/deliver-inquiries.php
