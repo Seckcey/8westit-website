@@ -26,7 +26,7 @@
       ["Alerts and diagnostics", "Investigate monitored signals and collect context for the support team."],
       ["Guarded operations", "Authorized operators can use supported jobs and remote support paths under their permissions."]
     ],
-    "boundary": "Automatic repair is limited to a narrow internal Windows service pilot. A genuine eligible repair with sustained recovery is still a proof point, not a general customer promise.",
+    "boundary": "Automatic repair covers a fixed list of reviewed fixes for enrolled Windows computers. Each client’s settings decide which ones run and which ask first. Westy does not restart computers automatically.",
     "availability": "Milepost is in operational use. Device enrollment, features, and actions depend on the customer's setup and operator authority.",
     "access_url": "https://support.8westit.com/login.php",
     "access_label": "Open Milepost sign-in"
@@ -62,38 +62,6 @@
     "availability": "Safeharbor is live for 8 West IT operations and selected customer workflows. Access and portal features depend on the customer's rollout.",
     "access_url": "https://safeharbor.8westit.com/",
     "access_label": "Open Safeharbor sign-in"
-  },
-  "logbook": {
-    "name": "Logbook",
-    "label": "Documentation",
-    "headline": "Keep useful knowledge close to the work.",
-    "description": "Logbook organizes customer documentation, relationships, diagrams, and credential records for authorized 8 West IT 365 teams.",
-    "summary": "Turn service knowledge into reviewed records that the right team can find and maintain.",
-    "capabilities": [
-      ["Customer records", "Organize documentation, relationships, diagrams, and search results."],
-      ["Reviewed knowledge", "Prepare drafts from eligible solved support work for a person to review and publish."],
-      ["Credential records", "Store and use supported credential types through authorized access workflows."]
-    ],
-    "boundary": "Imported knowledge stays a draft until reviewed. Some signed-in credential and customer-pairing acceptance steps remain open; access is limited to authorized users.",
-    "availability": "Logbook runs in production for controlled use. Availability for a customer depends on onboarding and entitlement.",
-    "access_url": "https://logbook.8westit.com/auth/login",
-    "access_label": "Open Logbook sign-in"
-  },
-  "cloudline": {
-    "name": "Cloudline",
-    "label": "Microsoft 365 licensing",
-    "headline": "A focused view of connected Microsoft 365 tenants.",
-    "description": "Cloudline is an invited-operator workspace for connected Microsoft 365 tenants, users, and license administration. Resale and Coastmark invoicing are still in development.",
-    "summary": "Authorized MSP operators can work with connected tenant and license information in a limited production workspace.",
-    "capabilities": [
-      ["Tenant context", "View connected Microsoft 365 tenant and customer context within assigned access."],
-      ["License administration", "View users and licenses and use the supported assignment or removal controls for connected tenants."],
-      ["Suite entry", "Use 8 West ID access where the operator and organization are entitled."]
-    ],
-    "boundary": "Cloudline does not currently sell licenses or invoice them through Coastmark. It is not an email product, and wider self-service rollout has not been announced.",
-    "availability": "Limited production use for invited operators. Connection setup, entitlements, and customer readiness are reviewed individually.",
-    "access_url": "https://cloudline.8westit.com/",
-    "access_label": "Open Cloudline sign-in"
   },
   "control-panel": {
     "name": "Control Panel",

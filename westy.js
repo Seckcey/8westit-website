@@ -66,10 +66,10 @@
     onboarding: {
       problem: 'A new technician wants to find their way through the suite.',
       label: 'Westy’s guide',
-      output: 'Start with your assigned workspace in 8 West ID. Find the client’s documentation in Logbook, then open their support history in Safeharbor. Ask your administrator if an app or customer is missing.',
+      output: 'Start with your assigned workspace in 8 West ID. Find the client’s computers in Milepost, then open their support history in Safeharbor. Ask your administrator if an app or customer is missing.',
       action: 'Review the guide',
       instructions: 'Explore this example checklist. Your real access comes from the workspace and permissions assigned by your administrator.',
-      checks: ['Confirm the correct workspace in 8 West ID.', 'Find the client’s documentation in Logbook.', 'Review the support history in Safeharbor.']
+      checks: ['Confirm the correct workspace in 8 West ID.', 'Find the client’s computers in Milepost.', 'Review the support history in Safeharbor.']
     }
   };
   let currentExample = 'reply';

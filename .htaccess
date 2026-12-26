@@ -27,6 +27,10 @@ DirectoryIndex index.html
   # Retired product marketing, including old deep links and index.html.
   RewriteRule ^central(/.*)?$ / [R=301,L,NC]
 
+  # Retired apps, including old deep links and index.html. Deploys never delete the old files,
+  # so this rule also keeps the copies left on the server from opening.
+  RewriteRule ^(logbook|cloudline)(/.*)?$ /8-west-it-365/ [R=301,L,NC]
+
   # Defense-in-depth: local tooling and app workspaces should never be public.
   RewriteRule ^(tools|web_app|ops|docs|tests|private)(/|$) - [R=404,L]
 
