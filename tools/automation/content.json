@@ -1,21 +1,21 @@
 {
-  "reviewedAt": "2026-09-18",
-  "heroDescription": "Bring monitoring, support, billing, and documentation into a connected workflow. Westy helps gather context and prepare the next step, with approvals and evidence built in.",
+  "reviewedAt": "2026-12-26",
+  "heroDescription": "Bring monitoring, support, and billing into a connected workflow. Westy helps gather context and prepare the next step, with approvals and evidence built in.",
   "status": [
     {
       "label": "Available",
       "title": "The operating foundation is live",
-      "text": "Device alerts, guided diagnostics, support cases, approved-time billing, covered-service records, identity, and reviewed documentation already work across the suite."
+      "text": "Device alerts, guided diagnostics, support cases, approved-time billing, covered-service records, and identity already work across the suite."
     },
     {
-      "label": "Internal pilot",
-      "title": "One approved repair path is active",
-      "text": "Westy can coordinate one exact Windows service recipe on one internal pilot computer, with current approval, schedule, duplicate-prevention, and human-takeover checks."
+      "label": "Automatic repair",
+      "title": "A fixed list of reviewed fixes",
+      "text": "Westy can restart a stopped print, audio, or Windows Search service, re-enable disabled Windows Update services, clear temporary files and old Recycle Bin items, update Defender signatures, clear a stuck print queue, clean up Windows component files, and restart three Windows helper programs that use too much memory or processor time."
     },
     {
-      "label": "Next proof point",
-      "title": "A genuine repair with sustained recovery",
-      "text": "The remaining milestone is a naturally occurring eligible incident that runs the approved repair once and proves fresh, lasting recovery before closure."
+      "label": "You set the limits",
+      "title": "Settings decide what runs",
+      "text": "Which fixes run, and whether Westy asks first, depends on your setup and each client’s settings. Print queue and component cleanup ask first by default, and temporary-file cleanup must be allowed for each client. Westy does not restart computers automatically."
     }
   ],
   "apps": [
@@ -26,7 +26,7 @@
       "description": "Monitor enrolled computers, open alerts, collect diagnostics, and keep every job tied to the right device and operator authority.",
       "capability": "Live monitoring and diagnostics, with guarded scripts and verified recovery rules.",
       "status": "Available",
-      "note": "Automatic repair remains limited to the internal Spooler pilot; a healthy device is never changed just to demonstrate it.",
+      "note": "Automatic repair uses a fixed list of reviewed fixes for enrolled Windows computers. Your settings decide which ones run and which ask first.",
       "url": "https://support.8westit.com/login.php"
     },
     {
@@ -48,16 +48,6 @@
       "status": "Available",
       "note": "A service receipt does not post or send an invoice. Financial posting and delivery remain separately authorized actions.",
       "url": "https://coastmark.8westit.com/auth/suite"
-    },
-    {
-      "key": "knowledge",
-      "name": "Logbook",
-      "label": "Knowledge",
-      "description": "Turn useful support history into customer documentation with source facts, review, versioning, and clear ownership.",
-      "capability": "Live customer records, relationships, diagrams, search, and reviewable drafts from eligible solved tickets.",
-      "status": "Available",
-      "note": "Imported support knowledge remains a draft until a person reviews and publishes it.",
-      "url": "https://logbook.8westit.com/auth/login"
     },
     {
       "key": "identity",
@@ -86,8 +76,8 @@
       "answer": "Westy can connect supported context across the suite, guide diagnostics, prepare drafts, coordinate approved work inside guarded workflows, and wait for fresh evidence before recording an outcome. Availability still depends on the app, permissions, customer setup, and current policy."
     },
     {
-      "question": "What does internal pilot mean?",
-      "answer": "The approved repair path is deliberately narrow: one internal computer, one exact Windows service symptom, and one reviewed recipe. Every run still checks current scope, approval, maintenance hours, limits, duplicate protection, and human takeover. Broader customer automation is not implied."
+      "question": "What can Westy repair automatically?",
+      "answer": "Westy can restart a stopped print, audio, or Windows Search service, re-enable disabled Windows Update services, clear temporary files and old Recycle Bin items, update Defender signatures, clear a stuck print queue, clean up Windows component files, and restart three Windows helper programs that use too much memory or processor time. It works from this fixed list for enrolled Windows computers; AI cannot add a fix to it. Which fixes run, and whether Westy asks first, depends on your setup and each client’s settings. Print queue and component cleanup ask first by default, and temporary-file cleanup must be allowed for each client. Westy does not restart computers automatically."
     },
     {
       "question": "What happens between support and billing?",
@@ -106,8 +96,8 @@
       "answer": "No. The interactive examples use generic, illustrative data. They mirror reviewed product rules and verified releases without exposing a customer, device, ticket, tenant, or private operational record."
     },
     {
-      "question": "What remains on the roadmap?",
-      "answer": "The next proof point is a genuine eligible repair with sustained recovery, followed by repeatable customer onboarding and exception handling. Cloudline has a limited production workspace for invited operators to administer connected Microsoft 365 tenants and licenses; license resale and Coastmark invoicing are not complete. Broader repair coverage, patch rollback, backup drills, and automatic customer delivery need separate proof before they are advertised as complete."
+      "question": "What is not included today?",
+      "answer": "Automatic repair covers only the listed fixes; other alerts still need a person. Automatic computer restarts, patch rollback, backup drills, and automatic customer delivery are not advertised as complete."
     }
   ],
   "scenarios": {
@@ -206,34 +196,34 @@
       ]
     },
     "repair": {
-      "label": "Approved repair pilot",
-      "intro": "Explore the active internal pilot as a synthetic walkthrough. The safeguards are deployed; the first genuine repair and sustained recovery proof are still pending.",
+      "label": "Automatic repair",
+      "intro": "Walk through one reviewed fix, a stopped print service, with sample data. Nothing real is repaired.",
       "steps": [
         {
           "title": "One eligible symptom starts the review.",
-          "text": "A synthetic stopped-service signal represents the one exact symptom admitted by the pilot.",
+          "text": "A sample stopped-service alert matches one of the reviewed fixes.",
           "app": "Milepost",
-          "status": "Internal pilot",
+          "status": "Available",
           "evidence": [
             {
               "label": "Symptom",
-              "value": "Spooler not running"
+              "value": "Print Spooler not running"
             },
             {
               "label": "Scope",
-              "value": "One approved internal computer"
+              "value": "One enrolled Windows computer"
             }
           ]
         },
         {
           "title": "Check the exact action and authority.",
-          "text": "Westy confirms the current alert, device, support case, sponsor authority, and exact reviewed recipe before offering a repair.",
+          "text": "Westy confirms the current alert, device, support case, client settings, and the exact reviewed fix before anything runs.",
           "app": "Milepost + Safeharbor",
           "status": "Guarded",
           "evidence": [
             {
-              "label": "Recipe",
-              "value": "Exact server-selected script"
+              "label": "Fix",
+              "value": "Reviewed script from the fixed list"
             },
             {
               "label": "Takeover",
@@ -247,9 +237,9 @@
         },
         {
           "title": "A decision stays with you.",
-          "text": "The pilot rechecks the script fingerprint, current approval, restart window, cooldown, attempt limits, and durable device lock. A failed check stops the action.",
+          "text": "Client settings decide whether Westy asks first. This example asks. Westy rechecks the script, the authority, and the attempt limits before it runs. A failed check stops the action.",
           "app": "Milepost",
-          "status": "Approval required",
+          "status": "Approval in this example",
           "evidence": [
             {
               "label": "Command",
@@ -260,28 +250,24 @@
               "value": "Blocked"
             },
             {
-              "label": "Daytime restarts",
-              "value": "Blocked"
+              "label": "Restart hours",
+              "value": "Follow client settings"
             }
           ]
         },
         {
           "title": "A completed command is not recovery.",
-          "text": "A successful command is only the start. The service must remain healthy through the full fresh monitoring window with the original alert resolved and no recurrence.",
+          "text": "A successful command is only the start. Fresh monitoring must show the service running before the repair counts as recovered.",
           "app": "Milepost",
-          "status": "Real proof pending",
+          "status": "Checking recovery",
           "evidence": [
-            {
-              "label": "Monitoring window",
-              "value": "15 minutes"
-            },
             {
               "label": "Fresh samples",
               "value": "Required"
             },
             {
-              "label": "Real repair",
-              "value": "Not yet observed"
+              "label": "Command result",
+              "value": "Not enough on its own"
             }
           ]
         },
@@ -289,7 +275,7 @@
           "title": "Close only with verified recovery.",
           "text": "Verified recovery can close the case and record covered service. Failure, recurrence, or uncertainty keeps the case with a person and never invents a successful repair.",
           "app": "Safeharbor + Coastmark",
-          "status": "Pilot outcome",
+          "status": "Verified outcome",
           "evidence": [
             {
               "label": "Success",

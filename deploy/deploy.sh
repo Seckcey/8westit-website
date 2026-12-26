@@ -36,7 +36,7 @@ PUBLIC_PATHS=(
   automation.css automation-theme.css automation.js automation-data.js api/inquiries.php
   start-here/index.html business-signup/index.html family-signup/index.html central/index.html
   plenipo/index.html 8-west-id/index.html milepost/index.html coastmark/index.html safeharbor/index.html
-  logbook/index.html cloudline/index.html control-panel/index.html 8-west-it-365/index.html trail/index.html
+  control-panel/index.html 8-west-it-365/index.html trail/index.html
   assets blog/index.html blog/blog.js blog/posts.json blog/rss.xml blog/posts
 )
 
